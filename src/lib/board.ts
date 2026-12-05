@@ -1,10 +1,13 @@
 export type ColumnAccent = "slate" | "indigo" | "amber" | "teal";
+export type CardPriority = "low" | "medium" | "high";
 
 export interface Card {
   id: string;
   title: string;
   details: string;
   assignee: string;
+  priority: CardPriority;
+  dueDate: string;
 }
 
 export interface Column {
@@ -14,10 +17,12 @@ export interface Column {
   cards: Card[];
 }
 
-export interface NewCardInput {
+export interface CardInput {
   title: string;
   details: string;
   assignee: string;
+  priority: CardPriority;
+  dueDate: string;
 }
 
 export function findColumnByCardId(
@@ -52,11 +57,12 @@ export function renameColumn(
 export function addCard(
   columns: Column[],
   columnId: string,
-  input: NewCardInput
+  input: CardInput
 ): Column[] {
   const title = input.title.trim();
   const details = input.details.trim();
   const assignee = input.assignee.trim();
+  const dueDate = input.dueDate.trim();
 
   if (!title || !assignee) {
     return columns;
@@ -67,11 +73,49 @@ export function addCard(
     title,
     details,
     assignee,
+    priority: input.priority,
+    dueDate,
   };
 
   return columns.map((column) =>
     column.id === columnId
       ? { ...column, cards: [...column.cards, newCard] }
+      : column
+  );
+}
+
+export function updateCard(
+  columns: Column[],
+  columnId: string,
+  cardId: string,
+  input: CardInput
+): Column[] {
+  const title = input.title.trim();
+  const details = input.details.trim();
+  const assignee = input.assignee.trim();
+  const dueDate = input.dueDate.trim();
+
+  if (!title || !assignee) {
+    return columns;
+  }
+
+  return columns.map((column) =>
+    column.id === columnId
+      ? {
+          ...column,
+          cards: column.cards.map((card) =>
+            card.id === cardId
+              ? {
+                  ...card,
+                  title,
+                  details,
+                  assignee,
+                  priority: input.priority,
+                  dueDate,
+                }
+              : card
+          ),
+        }
       : column
   );
 }
@@ -113,7 +157,6 @@ export function moveCard(
 
   const movingCard = source.column.cards[source.cardIndex];
 
-  // Reorder within the same column
   if (source.columnIndex === overColumnIndex) {
     const targetIndex = overCardLocation
       ? overCardLocation.cardIndex
@@ -132,7 +175,6 @@ export function moveCard(
     );
   }
 
-  // Move across columns
   return columns.map((column, index) => {
     if (index === source.columnIndex) {
       return {
@@ -155,6 +197,64 @@ export function moveCard(
 
     return column;
   });
+}
+
+export function filterCards(
+  cards: Card[],
+  searchQuery: string,
+  assigneeFilter: string
+): Card[] {
+  const query = searchQuery.trim().toLowerCase();
+  const normalizedAssignee = assigneeFilter.trim();
+
+  return cards.filter((card) => {
+    if (
+      normalizedAssignee &&
+      normalizedAssignee !== "all" &&
+      card.assignee !== normalizedAssignee
+    ) {
+      return false;
+    }
+
+    if (!query) {
+      return true;
+    }
+
+    return (
+      card.title.toLowerCase().includes(query) ||
+      card.details.toLowerCase().includes(query) ||
+      card.assignee.toLowerCase().includes(query)
+    );
+  });
+}
+
+export function getUniqueAssignees(columns: Column[]): string[] {
+  const names = new Set<string>();
+  for (const column of columns) {
+    for (const card of column.cards) {
+      const trimmed = card.assignee.trim();
+      if (trimmed) {
+        names.add(trimmed);
+      }
+    }
+  }
+  return Array.from(names).sort((a, b) => a.localeCompare(b));
+}
+
+export function formatDueDate(dueDate: string): string {
+  const trimmed = dueDate.trim();
+  if (!trimmed) {
+    return "";
+  }
+  const parsed = new Date(`${trimmed}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) {
+    return trimmed;
+  }
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
 }
 
 export function getInitials(name: string): string {

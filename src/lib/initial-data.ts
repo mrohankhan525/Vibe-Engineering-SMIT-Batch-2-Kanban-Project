@@ -12,6 +12,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Review OAuth session lifetime defaults and document edge cases for mobile web clients.",
         assignee: "Elena Vance",
+        priority: "medium",
+        dueDate: "2026-12-18",
       },
       {
         id: "card-2",
@@ -19,6 +21,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Standardize event names for workspace latency and client-side render timings.",
         assignee: "Marcus Chen",
+        priority: "low",
+        dueDate: "2026-12-22",
       },
       {
         id: "card-3",
@@ -26,6 +30,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Measure p95 query latency under peak morning traffic across two regional replicas.",
         assignee: "David Ross",
+        priority: "high",
+        dueDate: "2026-12-14",
       },
     ],
   },
@@ -40,6 +46,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Create a compact reference layout for navigation and quick card creation.",
         assignee: "Sofia Reyes",
+        priority: "low",
+        dueDate: "2026-12-19",
       },
       {
         id: "card-5",
@@ -47,6 +55,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Verify HMAC SHA-256 headers on incoming billing events with constant-time comparison.",
         assignee: "Priya Nair",
+        priority: "high",
+        dueDate: "2026-12-12",
       },
     ],
   },
@@ -61,6 +71,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Tighten column gutters and card padding so five columns stay legible at 1280px.",
         assignee: "Sofia Reyes",
+        priority: "medium",
+        dueDate: "2026-12-11",
       },
       {
         id: "card-7",
@@ -68,6 +80,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Move synchronous rendering into a queued background job with retry backoff.",
         assignee: "Marcus Chen",
+        priority: "high",
+        dueDate: "2026-12-10",
       },
     ],
   },
@@ -82,6 +96,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Tune burst allowances for authenticated API keys and add structured 429 headers.",
         assignee: "David Ross",
+        priority: "high",
+        dueDate: "2026-12-09",
       },
       {
         id: "card-9",
@@ -89,6 +105,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Ensure focus trapping and Escape key dismissal restore focus to the trigger control.",
         assignee: "Elena Vance",
+        priority: "medium",
+        dueDate: "2026-12-15",
       },
     ],
   },
@@ -103,6 +121,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Finalize pre-deployment smoke checks for core API routes and static assets.",
         assignee: "Priya Nair",
+        priority: "low",
+        dueDate: "2026-12-06",
       },
       {
         id: "card-11",
@@ -110,6 +130,8 @@ export const INITIAL_COLUMNS: Column[] = [
         details:
           "Verify WCAG AA contrast ratios across both Day and Night surface palettes.",
         assignee: "Sofia Reyes",
+        priority: "medium",
+        dueDate: "2026-12-07",
       },
     ],
   },

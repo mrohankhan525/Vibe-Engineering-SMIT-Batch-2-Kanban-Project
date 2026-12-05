@@ -2,22 +2,55 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import type { NewCardInput } from "@/lib/board";
+import type { CardInput, CardPriority } from "@/lib/board";
 
-interface AddCardModalProps {
+const PRIORITY_OPTIONS: {
+  value: CardPriority;
+  label: string;
+  activeClass: string;
+}[] = [
+  {
+    value: "low",
+    label: "Low",
+    activeClass:
+      "border-teal-500 bg-teal-50 text-teal-800 ring-1 ring-teal-500/30 dark:border-teal-400 dark:bg-teal-500/20 dark:text-teal-200",
+  },
+  {
+    value: "medium",
+    label: "Medium",
+    activeClass:
+      "border-indigo-500 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-500/30 dark:border-indigo-400 dark:bg-indigo-500/20 dark:text-indigo-200",
+  },
+  {
+    value: "high",
+    label: "High",
+    activeClass:
+      "border-amber-500 bg-amber-50 text-amber-900 ring-1 ring-amber-500/30 dark:border-amber-400 dark:bg-amber-500/20 dark:text-amber-200",
+  },
+];
+
+interface CardModalProps {
+  mode: "create" | "edit";
   columnTitle: string;
+  initialValues?: CardInput;
   onClose: () => void;
-  onSubmit: (input: NewCardInput) => void;
+  onSubmit: (input: CardInput) => void;
 }
 
-export function AddCardModal({
+export function CardModal({
+  mode,
   columnTitle,
+  initialValues,
   onClose,
   onSubmit,
-}: AddCardModalProps) {
-  const [title, setTitle] = useState("");
-  const [details, setDetails] = useState("");
-  const [assignee, setAssignee] = useState("");
+}: CardModalProps) {
+  const [title, setTitle] = useState(initialValues?.title ?? "");
+  const [details, setDetails] = useState(initialValues?.details ?? "");
+  const [assignee, setAssignee] = useState(initialValues?.assignee ?? "");
+  const [priority, setPriority] = useState<CardPriority>(
+    initialValues?.priority ?? "medium"
+  );
+  const [dueDate, setDueDate] = useState(initialValues?.dueDate ?? "");
   const [error, setError] = useState("");
   const titleInputRef = useRef<HTMLInputElement>(null);
 
@@ -45,8 +78,12 @@ export function AddCardModal({
       title,
       details,
       assignee,
+      priority,
+      dueDate,
     });
   };
+
+  const isEdit = mode === "edit";
 
   return (
     <div
@@ -56,20 +93,22 @@ export function AddCardModal({
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="add-card-modal-title"
+        aria-labelledby="card-modal-title"
         onClick={(event) => event.stopPropagation()}
         className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2
-              id="add-card-modal-title"
+              id="card-modal-title"
               className="text-base font-semibold text-slate-900 dark:text-slate-100"
             >
-              Add card to {columnTitle}
+              {isEdit
+                ? `Edit card in ${columnTitle}`
+                : `Add card to ${columnTitle}`}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              Provide a title, task details, and responsible owner.
+              Set the task details, owner, priority level, and optional due date.
             </p>
           </div>
           <button
@@ -121,24 +160,76 @@ export function AddCardModal({
             />
           </div>
 
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="card-assignee-input"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+              >
+                Responsible Person
+              </label>
+              <input
+                id="card-assignee-input"
+                type="text"
+                value={assignee}
+                onChange={(event) => {
+                  setAssignee(event.target.value);
+                  if (error) setError("");
+                }}
+                placeholder="e.g. Elena Vance"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:bg-slate-950"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="card-due-date-input"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+              >
+                Due Date (Optional)
+              </label>
+              <input
+                id="card-due-date-input"
+                type="date"
+                value={dueDate}
+                onChange={(event) => setDueDate(event.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:bg-slate-950"
+              />
+            </div>
+          </div>
+
           <div>
-            <label
-              htmlFor="card-assignee-input"
+            <span
+              id="card-priority-label"
               className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
             >
-              Responsible Person
-            </label>
-            <input
-              id="card-assignee-input"
-              type="text"
-              value={assignee}
-              onChange={(event) => {
-                setAssignee(event.target.value);
-                if (error) setError("");
-              }}
-              placeholder="e.g. Elena Vance"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:bg-slate-950"
-            />
+              Priority
+            </span>
+            <div
+              role="radiogroup"
+              aria-labelledby="card-priority-label"
+              className="grid grid-cols-3 gap-2"
+            >
+              {PRIORITY_OPTIONS.map((option) => {
+                const selected = priority === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setPriority(option.value)}
+                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
+                      selected
+                        ? option.activeClass
+                        : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {error && (
@@ -162,7 +253,7 @@ export function AddCardModal({
               type="submit"
               className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 dark:focus:ring-offset-slate-900"
             >
-              Create card
+              {isEdit ? "Save changes" : "Create card"}
             </button>
           </div>
         </form>

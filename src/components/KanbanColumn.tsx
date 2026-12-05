@@ -7,7 +7,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { Pencil, Plus } from "lucide-react";
-import type { Column, ColumnAccent } from "@/lib/board";
+import type { Card, Column, ColumnAccent } from "@/lib/board";
 import { KanbanCard } from "./KanbanCard";
 
 const ACCENT_DOT: Record<ColumnAccent, string> = {
@@ -36,15 +36,21 @@ const ACCENT_BADGE: Record<ColumnAccent, string> = {
 
 interface KanbanColumnProps {
   column: Column;
+  visibleCards: Card[];
+  isFiltering: boolean;
   onRename: (columnId: string, nextTitle: string) => void;
   onOpenAddCard: (columnId: string) => void;
+  onOpenEditCard: (columnId: string, card: Card) => void;
   onDeleteCard: (columnId: string, cardId: string) => void;
 }
 
 export function KanbanColumn({
   column,
+  visibleCards,
+  isFiltering,
   onRename,
   onOpenAddCard,
+  onOpenEditCard,
   onDeleteCard,
 }: KanbanColumnProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -147,7 +153,9 @@ export function KanbanColumn({
             data-testid={`count-${column.id}`}
             className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-[11px] font-semibold ${ACCENT_BADGE[column.accent]}`}
           >
-            {column.cards.length}
+            {isFiltering
+              ? `${visibleCards.length}/${column.cards.length}`
+              : column.cards.length}
           </span>
           <button
             type="button"
@@ -166,22 +174,23 @@ export function KanbanColumn({
         className="flex flex-1 flex-col gap-2.5 px-3 py-2"
       >
         <SortableContext
-          items={column.cards.map((card) => card.id)}
+          items={visibleCards.map((card) => card.id)}
           strategy={verticalListSortingStrategy}
         >
-          {column.cards.map((card) => (
+          {visibleCards.map((card) => (
             <KanbanCard
               key={card.id}
               card={card}
               columnId={column.id}
+              onEdit={onOpenEditCard}
               onDelete={onDeleteCard}
             />
           ))}
         </SortableContext>
 
-        {column.cards.length === 0 && (
+        {visibleCards.length === 0 && (
           <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-slate-300/80 p-4 text-center text-xs font-medium text-slate-400 dark:border-slate-700/80 dark:text-slate-500">
-            Drop a card here
+            {isFiltering ? "No matching cards" : "Drop a card here"}
           </div>
         )}
       </div>
