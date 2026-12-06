@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { CheckCircle2, Clock3, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { CheckCircle2, Clock3, Command, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -35,15 +35,17 @@ import { KanbanColumn } from "./KanbanColumn";
 import { ThemeToggle, type ThemeMode } from "./ThemeToggle";
 import { useBoardData } from "@/lib/use-board-data";
 import { supabase } from "@/lib/supabase";
+import { AiProjectBuilder } from "./AiProjectBuilder";
+import { CommandPalette } from "./CommandPalette";
 
 type ModalState =
   | { mode: "create"; columnId: string }
   | { mode: "edit"; columnId: string; card: Card }
   | null;
 
-type KanbanBoardProps = { userId?: string; email?: string };
+type KanbanBoardProps = { userId?: string; email?: string; guestMode?: boolean; onExitGuest?: () => void };
 
-export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
+export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
@@ -55,11 +57,21 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
   const [demoMessage, setDemoMessage] = useState("");
   const [celebration, setCelebration] = useState(false);
   const [saveToast, setSaveToast] = useState("");
+  const [builderOpen, setBuilderOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const reportSaveError = (message: string) => {
     setSaveToast(`Could not save changes: ${message}`);
     window.setTimeout(() => setSaveToast(""), 5000);
   };
-  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId, reportSaveError);
+  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId, guestMode, reportSaveError);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setPaletteOpen((open) => !open); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -169,7 +181,11 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
 
   const handlePopulateDemo = async () => {
     setDemoBusy(true); setDemoMessage("");
-    try { await populateDemoProject(); }
+    try {
+      if (guestMode) {
+        setColumns((current) => current.some((column) => column.cards.length) ? current : DEMO_GUEST_COLUMNS);
+      } else await populateDemoProject();
+    }
     catch (cause) { setDemoMessage(cause instanceof Error ? cause.message : "Could not add demo tasks."); }
     finally { setDemoBusy(false); }
   };
@@ -190,6 +206,11 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
     setModalState(null);
   };
 
+  const buildProject = (nextColumns: Column[]) => {
+    setColumns(nextColumns);
+    setBuilderOpen(false);
+  };
+
   const handleDeleteCard = (columnId: string, cardId: string) => {
     setColumns((prev) => deleteCard(prev, columnId, cardId));
   };
@@ -205,6 +226,7 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
       data-theme={theme}
       className={`${theme === "dark" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
     >
+      {guestMode && <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-indigo-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
       {saveToast && (
         <div role="status" className="fixed right-5 top-5 z-[70] max-w-sm rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-medium text-rose-700 shadow-xl dark:border-rose-500/30 dark:bg-slate-900 dark:text-rose-300">
           {saveToast}
@@ -232,6 +254,8 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex items-center gap-2 rounded-xl border border-violet-300/70 bg-violet-50/80 px-3 py-2 text-xs font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200"><Sparkles className="h-3.5 w-3.5" />AI Project Builder</button>
+            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command palette" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-500 shadow-sm hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Command className="h-3.5 w-3.5" /><span>Ctrl K</span></button>
             <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:shadow-indigo-500/35 disabled:cursor-not-allowed disabled:opacity-50">
               <Sparkles className="h-3.5 w-3.5" />{demoBusy ? "Adding tasks…" : "Populate Demo Project"}
             </button>
@@ -241,10 +265,10 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
               <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
               <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
-            {userId && (
+            {(userId || guestMode) && (
               <>
-                <span className="hidden text-xs text-slate-500 sm:block">{email}</span>
-                <button type="button" onClick={() => void supabase?.auth.signOut()} className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900">Sign out</button>
+                {!guestMode && <span className="hidden text-xs text-slate-500 sm:block">{email}</span>}
+                <button type="button" onClick={() => guestMode ? onExitGuest?.() : void supabase?.auth.signOut()} className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900">{guestMode ? "Exit preview" : "Sign out"}</button>
               </>
             )}
             <div className="relative">
@@ -392,9 +416,19 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
           onSubmit={handleModalSubmit}
         />
       )}
+      {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} onStartTimer={() => setTimerRunning(true)} />
     </div>
   );
 }
+
+const DEMO_GUEST_COLUMNS: Column[] = [
+  { id: "guest-backlog", title: "Backlog", accent: "slate", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Map onboarding journey", details: "Document the first-session flow and identify activation drop-offs.", assignee: "Maya Chen", priority: "medium", dueDate: "" }, { id: `guest-${crypto.randomUUID()}`, title: "Define API error contract", details: "Align error codes and response shapes across public endpoints.", assignee: "Jordan Lee", priority: "low", dueDate: "" }] },
+  { id: "guest-todo", title: "To Do", accent: "indigo", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Add workspace invitations", details: "Build invite links with role selection and clear expiry states.", assignee: "Avery Patel", priority: "high", dueDate: "" }, { id: `guest-${crypto.randomUUID()}`, title: "Create billing settings page", details: "Show plan, renewal date, and a link to manage payment details.", assignee: "Sam Rivera", priority: "medium", dueDate: "" }] },
+  { id: "guest-progress", title: "In Progress", accent: "amber", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Ship activity feed", details: "Record key workspace events and render a paginated timeline.", assignee: "Maya Chen", priority: "high", dueDate: "" }, { id: `guest-${crypto.randomUUID()}`, title: "Improve search indexing", details: "Index task titles and descriptions for fast cross-board search.", assignee: "Jordan Lee", priority: "medium", dueDate: "" }] },
+  { id: "guest-review", title: "In Review", accent: "indigo", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Add keyboard navigation", details: "Review accessible shortcuts for moving between board columns.", assignee: "Avery Patel", priority: "low", dueDate: "" }] },
+  { id: "guest-done", title: "Done", accent: "teal", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Set up CI checks", details: "Run lint, type checks, and unit tests on every pull request.", assignee: "Sam Rivera", priority: "low", dueDate: "" }] },
+];
 
 function Kpi({ icon, label, value, tint }: { icon: React.ReactNode; label: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" }) {
   const colors = { indigo: "bg-indigo-500/10 text-indigo-500", rose: "bg-rose-500/10 text-rose-500", emerald: "bg-emerald-500/10 text-emerald-500" };

@@ -8,17 +8,21 @@ import { supabase } from "@/lib/supabase";
 type ColumnRow = { id: string; title: string; accent: Column["accent"]; position: number };
 type CardRow = { id: string; column_id: string; title: string; details: string; assignee: string; priority: Card["priority"]; due_date: string | null; position: number };
 
-export function useBoardData(userId?: string, onSaveError?: (message: string) => void) {
+export function useBoardData(userId?: string, guestMode = false, onSaveError?: (message: string) => void) {
   const [columns, setColumnsState] = useState<Column[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const setColumns = (next: Column[] | ((current: Column[]) => Column[])) => {
-    setColumnsState((current) => typeof next === "function" ? next(current) : next);
+    setColumnsState((current) => {
+      const updated = typeof next === "function" ? next(current) : next;
+      if (guestMode && typeof window !== "undefined") window.localStorage.setItem("cadence-guest-board", JSON.stringify(updated));
+      return updated;
+    });
   };
 
   const populateDemoProject = async () => {
-    if (!userId || !supabase) {
-      setColumnsState(DEMO_COLUMNS);
+    if (!userId || !supabase || guestMode) {
+      setColumnsState((current) => current.length ? current : DEMO_COLUMNS);
       return;
     }
 
@@ -54,8 +58,14 @@ export function useBoardData(userId?: string, onSaveError?: (message: string) =>
   };
 
   useEffect(() => {
-    if (!supabase || !userId) {
-      setColumnsState(INITIAL_COLUMNS);
+    if (!supabase || !userId || guestMode) {
+      const saved = guestMode && typeof window !== "undefined" ? window.localStorage.getItem("cadence-guest-board") : null;
+      if (saved) {
+        try { setColumnsState(JSON.parse(saved) as Column[]); }
+        catch { setColumnsState(INITIAL_COLUMNS); }
+      } else {
+        setColumnsState(INITIAL_COLUMNS);
+      }
       setLoading(false);
       return;
     }
@@ -105,7 +115,7 @@ export function useBoardData(userId?: string, onSaveError?: (message: string) =>
   }, [userId]);
 
   useEffect(() => {
-    if (!supabase || !userId || loading || error || !columns.length) return;
+    if (guestMode || !supabase || !userId || loading || error || !columns.length) return;
     const sync = async () => {
       const { error: updateError } = await supabase!.rpc("save_kanban_board", {
         p_columns: columns.map((column, position) => ({
@@ -125,7 +135,7 @@ export function useBoardData(userId?: string, onSaveError?: (message: string) =>
     };
     const timeout = window.setTimeout(() => { void sync(); }, 350);
     return () => window.clearTimeout(timeout);
-  }, [columns, loading, error, userId, onSaveError]);
+  }, [columns, loading, error, userId, guestMode, onSaveError]);
 
   return { columns, setColumns, loading, error, populateDemoProject };
 }

@@ -11,6 +11,7 @@ export function AuthGate() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [guestMode, setGuestMode] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -35,6 +36,7 @@ export function AuthGate() {
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
             Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to frontend/.env.local, then restart the development server.
           </p>
+          <button type="button" onClick={() => setGuestMode(true)} className="mt-6 w-full rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/30 transition hover:-translate-y-0.5">⚡ Launch Live Demo (No Sign Up)</button>
         </section>
       </main>
     );
@@ -43,6 +45,8 @@ export function AuthGate() {
   if (loading) {
     return <main className="p-10 text-center text-sm text-slate-500">Loading your workspace…</main>;
   }
+
+  if (guestMode) return <KanbanBoard guestMode onExitGuest={() => setGuestMode(false)} />;
 
   if (session) return <KanbanBoard userId={session.user.id} email={session.user.email ?? ""} />;
 
@@ -67,6 +71,9 @@ export function AuthGate() {
           <h1 className="mt-2 text-2xl font-bold">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
           <p className="mt-2 text-sm text-slate-500">Sign in to open your private project board.</p>
         </div>
+        <button type="button" onClick={() => setGuestMode(true)} className="mb-6 w-full rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2">
+          ⚡ Launch Live Demo (No Sign Up)
+        </button>
         <label className="mb-4 block text-sm font-medium">Email
           <input name="email" type="email" required autoComplete="email" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950" />
         </label>
