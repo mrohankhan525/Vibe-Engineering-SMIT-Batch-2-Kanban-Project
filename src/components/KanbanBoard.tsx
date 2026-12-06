@@ -41,7 +41,9 @@ type ModalState =
   | { mode: "edit"; columnId: string; card: Card }
   | null;
 
-export function KanbanBoard({ userId, email }: { userId: string; email: string }) {
+type KanbanBoardProps = { userId?: string; email?: string };
+
+export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
   const { columns, setColumns, loading, error } = useBoardData(userId);
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
@@ -187,8 +189,12 @@ export function KanbanBoard({ userId, email }: { userId: string; email: string }
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="hidden text-xs text-slate-500 sm:block">{email}</span>
-            <button type="button" onClick={() => void supabase?.auth.signOut()} className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900">Sign out</button>
+            {userId && (
+              <>
+                <span className="hidden text-xs text-slate-500 sm:block">{email}</span>
+                <button type="button" onClick={() => void supabase?.auth.signOut()} className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900">Sign out</button>
+              </>
+            )}
             <div className="relative">
               <Search
                 aria-hidden="true"

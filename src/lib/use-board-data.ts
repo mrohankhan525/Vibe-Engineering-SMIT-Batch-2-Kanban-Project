@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 type ColumnRow = { id: string; title: string; accent: Column["accent"]; position: number };
 type CardRow = { id: string; column_id: string; title: string; details: string; assignee: string; priority: Card["priority"]; due_date: string | null; position: number };
 
-export function useBoardData(userId: string) {
+export function useBoardData(userId?: string) {
   const [columns, setColumnsState] = useState<Column[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -17,7 +17,7 @@ export function useBoardData(userId: string) {
   };
 
   useEffect(() => {
-    if (!supabase) {
+    if (!supabase || !userId) {
       setColumnsState(INITIAL_COLUMNS);
       setLoading(false);
       return;
@@ -68,7 +68,7 @@ export function useBoardData(userId: string) {
   }, [userId]);
 
   useEffect(() => {
-    if (!supabase || loading || error || !columns.length) return;
+    if (!supabase || !userId || loading || error || !columns.length) return;
     const sync = async () => {
       const { error: updateError } = await supabase!.rpc("save_kanban_board", {
         p_columns: columns.map((column, position) => ({
