@@ -12,18 +12,92 @@ body {
   height: 100%;
 }
 
+html {
+  color-scheme: light;
+  background: #f5f7fb;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background-color: #f5f7fb;
   background-image: radial-gradient(ellipse at 50% -20%, rgb(99 102 241 / 0.07), transparent 55%);
 }
 
+body::before,
+body::after {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  content: "";
+}
+
+body::before {
+  opacity: 0.34;
+  background-image: radial-gradient(rgb(71 85 105 / 0.28) 0.65px, transparent 0.65px);
+  background-size: 25px 25px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+body::after {
+  inset: -24%;
+  opacity: 0.62;
+  filter: blur(70px);
+  background:
+    radial-gradient(ellipse at 18% 24%, rgb(99 102 241 / 0.16), transparent 28%),
+    radial-gradient(ellipse at 76% 20%, rgb(20 184 166 / 0.13), transparent 25%),
+    radial-gradient(ellipse at 55% 83%, rgb(168 85 247 / 0.10), transparent 28%);
+  animation: aurora-drift 32s ease-in-out infinite alternate;
+}
+
 .dark body {
-  background-image:
-    radial-gradient(ellipse at 12% 0%, rgb(79 70 229 / 0.16), transparent 35%),
-    radial-gradient(ellipse at 88% 6%, rgb(20 184 166 / 0.09), transparent 32%);
+  background-color: #080a12;
+  background-image: radial-gradient(ellipse at 50% -20%, rgb(79 70 229 / 0.12), transparent 55%);
+}
+
+html[data-theme="daylight"] body::after {
+  background:
+    radial-gradient(ellipse at 12% 22%, rgb(56 189 248 / 0.16), transparent 28%),
+    radial-gradient(ellipse at 83% 18%, rgb(129 140 248 / 0.15), transparent 28%),
+    radial-gradient(ellipse at 55% 83%, rgb(45 212 191 / 0.12), transparent 30%);
+}
+
+html[data-theme="midnight"] body::after {
+  background:
+    radial-gradient(ellipse at 12% 22%, rgb(99 102 241 / 0.28), transparent 30%),
+    radial-gradient(ellipse at 83% 18%, rgb(20 184 166 / 0.17), transparent 28%),
+    radial-gradient(ellipse at 58% 83%, rgb(124 58 237 / 0.18), transparent 32%);
+}
+
+html[data-theme="cyber"] body::after {
+  background:
+    radial-gradient(ellipse at 12% 22%, rgb(6 182 212 / 0.27), transparent 30%),
+    radial-gradient(ellipse at 83% 18%, rgb(217 70 239 / 0.21), transparent 28%),
+    radial-gradient(ellipse at 58% 83%, rgb(16 185 129 / 0.13), transparent 32%);
+}
+
+html[data-theme="gold"] body::after {
+  background:
+    radial-gradient(ellipse at 12% 22%, rgb(217 119 6 / 0.24), transparent 30%),
+    radial-gradient(ellipse at 83% 18%, rgb(234 179 8 / 0.20), transparent 28%),
+    radial-gradient(ellipse at 58% 83%, rgb(180 83 9 / 0.16), transparent 32%);
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50% { transform: translate3d(1%, 1.5%, 0) scale(1.04); }
+  100% { transform: translate3d(1.5%, -1.2%, 0) scale(1.02); }
 }
 
 [data-testid="kanban-app"][data-theme="midnight"] {
   --theme-glow: rgb(99 102 241 / 0.2);
+  background-color: transparent;
   background-image: radial-gradient(ellipse at 50% -10%, var(--theme-glow), transparent 48%);
 }
 
@@ -42,6 +116,40 @@ body {
 [data-testid="kanban-app"][data-theme="gold"] {
   background-color: #110e0a;
   background-image: radial-gradient(ellipse at 50% -10%, rgb(202 138 4 / 0.22), transparent 46%);
+}
+
+[data-vortex-backdrop]::before,
+[data-vortex-backdrop]::after {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+[data-vortex-backdrop]::before {
+  opacity: 0.4;
+  background-image: radial-gradient(rgb(71 85 105 / 0.32) 0.7px, transparent 0.7px);
+  background-size: 25px 25px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+[data-vortex-backdrop]::after {
+  inset: -20%;
+  filter: blur(72px);
+  background:
+    radial-gradient(ellipse at 20% 24%, rgb(99 102 241 / 0.20), transparent 30%),
+    radial-gradient(ellipse at 80% 22%, rgb(20 184 166 / 0.15), transparent 28%),
+    radial-gradient(ellipse at 55% 82%, rgb(168 85 247 / 0.13), transparent 30%);
+  animation: aurora-drift 32s ease-in-out infinite alternate;
+}
+
+html[data-theme="cyber"] [data-vortex-backdrop]::after {
+  background: radial-gradient(ellipse at 20% 24%, rgb(6 182 212 / 0.24), transparent 30%), radial-gradient(ellipse at 80% 22%, rgb(217 70 239 / 0.19), transparent 28%);
+}
+
+html[data-theme="gold"] [data-vortex-backdrop]::after {
+  background: radial-gradient(ellipse at 20% 24%, rgb(217 119 6 / 0.22), transparent 30%), radial-gradient(ellipse at 80% 22%, rgb(234 179 8 / 0.18), transparent 28%);
 }
 
 [data-theme="gold"] header,

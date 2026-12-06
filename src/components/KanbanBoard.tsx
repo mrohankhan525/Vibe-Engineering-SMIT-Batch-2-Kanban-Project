@@ -40,6 +40,7 @@ import { AiProjectBuilder } from "./AiProjectBuilder";
 import { CommandPalette } from "./CommandPalette";
 import { ExecutiveAnalytics } from "./ExecutiveAnalytics";
 import { CardDetailsDrawer } from "./CardDetailsDrawer";
+import { VortexMark } from "./VortexMark";
 
 type ModalState =
   | { mode: "create"; columnId: string }
@@ -405,20 +406,19 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-sm">
-              <Layers className="h-4.5 w-4.5" aria-hidden="true" />
-            </div>
+            <VortexMark className="h-11 w-11" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
-                  Cadence
+                  Vortex OS
                 </h1>
-                <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                  Board
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 shadow-sm dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300">
+                  <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"/><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"/></span>
+                  System Online
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Delivery workflow across five stages
+              <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
+                Executive AI Command Center
               </p>
             </div>
           </div>
@@ -606,7 +606,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
-      <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-600">Cadence Executive Workspace <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Built by Rohan Khan</footer>
+      <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-600">Vortex OS <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Executive AI Command Center <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Built by Rohan Khan</footer>
     </div>
   );
 }

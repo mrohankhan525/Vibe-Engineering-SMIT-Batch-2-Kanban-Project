@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cadence | Project Kanban Board",
-  description:
-    "Focused five-column Kanban board for managing project tasks and owners.",
+  title: "Vortex OS | Executive AI Command Center",
+  description: "Executive AI Command Center for projects, delivery, and focused work.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

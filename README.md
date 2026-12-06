@@ -1,6 +1,6 @@
-# Cadence — Executive Kanban & Productivity Workspace
+# Vortex OS — Executive AI Command Center
 
-Cadence is a polished workspace for planning software projects, tracking delivery, and protecting focus time.
+Vortex OS is a polished workspace for planning software projects, tracking delivery, and protecting focus time.
 
 **Live demo:** [vibe-engineering-smit-batch-2-kanba-pink.vercel.app](https://vibe-engineering-smit-batch-2-kanba-pink.vercel.app)
 

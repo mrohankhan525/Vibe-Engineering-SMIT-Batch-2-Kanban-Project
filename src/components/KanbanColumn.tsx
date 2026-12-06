@@ -98,10 +98,10 @@ export function KanbanColumn({
     <section
       aria-label={column.title}
       data-testid={`column-${column.id}`}
-      className={`flex h-full min-h-[540px] flex-col overflow-hidden rounded-2xl border transition-colors ${
+      className={`relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white/90 after:to-transparent after:content-[''] ${
         isOver
-          ? "border-indigo-400 bg-indigo-50/50 ring-2 ring-indigo-500/20 dark:border-indigo-500 dark:bg-indigo-950/30"
-          : "border-slate-200/90 bg-slate-100/80 dark:border-slate-800/90 dark:bg-slate-900/65"
+          ? "border-indigo-400/70 bg-indigo-50/55 shadow-[0_18px_48px_-24px_rgba(99,102,241,0.55)] ring-2 ring-indigo-500/20 dark:border-indigo-400/50 dark:bg-indigo-950/35"
+          : "border-white/80 bg-white/40 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.55)] hover:border-white dark:border-white/[0.09] dark:bg-slate-900/35 dark:shadow-[0_22px_60px_-34px_rgba(0,0,0,0.9)] dark:hover:border-white/20"
       }`}
     >
       <div className={`h-1 w-full ${ACCENT_TOP_BAR[column.accent]}`} />

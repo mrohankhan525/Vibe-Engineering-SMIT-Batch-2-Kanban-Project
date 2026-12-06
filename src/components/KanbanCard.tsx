@@ -68,10 +68,10 @@ export function CardSurface({
 
   return (
     <div
-      className={`group relative flex flex-col gap-2.5 rounded-xl border bg-white/90 p-3.5 transition-all duration-200 dark:bg-slate-900/85 ${
+      className={`group relative flex flex-col gap-2.5 rounded-xl border bg-white/55 p-3.5 shadow-[0_12px_28px_-20px_rgba(15,23,42,0.55)] backdrop-blur-xl transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:bg-slate-950/38 dark:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.95)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : `border-slate-200/90 shadow-xs hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg dark:border-white/[0.08] dark:hover:border-indigo-400/40 ${card.priority === "high" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-500 before:shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-amber-400 before:shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-emerald-500 before:shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`
+          : `border-white/75 hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-[0_20px_42px_-22px_rgba(79,70,229,0.42)] dark:border-white/[0.09] dark:hover:border-indigo-300/30 dark:hover:shadow-[0_24px_44px_-22px_rgba(79,70,229,0.25)] ${card.priority === "high" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-500 before:shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-amber-400 before:shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-emerald-500 before:shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`
       }`}
     >
       <div className="flex items-center justify-between gap-2">
