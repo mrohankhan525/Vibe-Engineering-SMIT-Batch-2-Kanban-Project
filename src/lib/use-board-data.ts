@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 type ColumnRow = { id: string; title: string; accent: Column["accent"]; position: number };
 type CardRow = { id: string; column_id: string; title: string; details: string; assignee: string; priority: Card["priority"]; due_date: string | null; position: number };
 
-export function useBoardData(userId?: string) {
+export function useBoardData(userId?: string, onSaveError?: (message: string) => void) {
   const [columns, setColumnsState] = useState<Column[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -111,16 +111,21 @@ export function useBoardData(userId?: string) {
         p_columns: columns.map((column, position) => ({
           id: column.id, title: column.title, accent: column.accent, position,
           cards: column.cards.map((card, cardPosition) => ({
-            id: card.id, title: card.title, details: card.details, assignee: card.assignee,
-            priority: card.priority, due_date: card.dueDate || null, position: cardPosition,
+            id: isDatabaseId(card.id) ? card.id : null,
+            title: card.title,
+            details: card.details,
+            assignee: card.assignee,
+            priority: card.priority,
+            due_date: card.dueDate.trim() || null,
+            position: cardPosition,
           })),
         })),
       });
-      if (updateError) setError("Could not save the board. Refresh to retry.");
+      if (updateError) onSaveError?.(updateError.message);
     };
     const timeout = window.setTimeout(() => { void sync(); }, 350);
     return () => window.clearTimeout(timeout);
-  }, [columns, loading, error, userId]);
+  }, [columns, loading, error, userId, onSaveError]);
 
   return { columns, setColumns, loading, error, populateDemoProject };
 }
@@ -145,3 +150,7 @@ const DEMO_COLUMNS: Column[] = [
     { id: "demo-h", title: "Set up CI checks", details: "Run lint, type checks, and unit tests on every pull request.", assignee: "Sam Rivera", priority: "low", dueDate: "2026-07-08" },
   ] },
 ];
+
+function isDatabaseId(id: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+}

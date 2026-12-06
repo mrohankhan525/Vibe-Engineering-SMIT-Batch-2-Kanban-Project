@@ -72,11 +72,32 @@ begin
     update public.board_columns set title = col->>'title', accent = col->>'accent', position = (col->>'position')::integer
       where id = column_uuid and board_id = board_uuid;
     if not found then raise exception 'Column not found'; end if;
-    delete from public.cards where column_id = column_uuid;
+    -- Delete cards removed from the client state before moving/upserting the rest.
+    delete from public.cards
+      where column_id = column_uuid
+        and id not in (
+          select (item->>'id')::uuid
+          from jsonb_array_elements(coalesce(col->'cards', '[]'::jsonb)) item
+          where nullif(item->>'id', '') is not null
+        );
     for card in select value from jsonb_array_elements(coalesce(col->'cards', '[]'::jsonb)) loop
-      insert into public.cards(id, column_id, title, details, assignee, priority, due_date, position)
-      values ((card->>'id')::uuid, column_uuid, card->>'title', coalesce(card->>'details',''), card->>'assignee',
-        card->>'priority', nullif(card->>'due_date','')::date, (card->>'position')::integer);
+      if nullif(card->>'id', '') is null then
+        insert into public.cards(column_id, title, details, assignee, priority, due_date, position)
+        values (column_uuid, card->>'title', coalesce(card->>'details',''), card->>'assignee',
+          card->>'priority', nullif(card->>'due_date','')::date, (card->>'position')::integer);
+      else
+        insert into public.cards(id, column_id, title, details, assignee, priority, due_date, position)
+        values ((card->>'id')::uuid, column_uuid, card->>'title', coalesce(card->>'details',''), card->>'assignee',
+          card->>'priority', nullif(card->>'due_date','')::date, (card->>'position')::integer)
+        on conflict (id) do update set
+          column_id = excluded.column_id,
+          title = excluded.title,
+          details = excluded.details,
+          assignee = excluded.assignee,
+          priority = excluded.priority,
+          due_date = excluded.due_date,
+          position = excluded.position;
+      end if;
     end loop;
   end loop;
 end;

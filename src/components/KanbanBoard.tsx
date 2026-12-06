@@ -44,7 +44,6 @@ type ModalState =
 type KanbanBoardProps = { userId?: string; email?: string };
 
 export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
-  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId);
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
@@ -55,6 +54,12 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
   const [demoBusy, setDemoBusy] = useState(false);
   const [demoMessage, setDemoMessage] = useState("");
   const [celebration, setCelebration] = useState(false);
+  const [saveToast, setSaveToast] = useState("");
+  const reportSaveError = (message: string) => {
+    setSaveToast(`Could not save changes: ${message}`);
+    window.setTimeout(() => setSaveToast(""), 5000);
+  };
+  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId, reportSaveError);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -200,6 +205,11 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
       data-theme={theme}
       className={`${theme === "dark" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
     >
+      {saveToast && (
+        <div role="status" className="fixed right-5 top-5 z-[70] max-w-sm rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-medium text-rose-700 shadow-xl dark:border-rose-500/30 dark:bg-slate-900 dark:text-rose-300">
+          {saveToast}
+        </div>
+      )}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
@@ -229,7 +239,7 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
               <Clock3 className="mr-1 h-3.5 w-3.5 text-indigo-500" />
               <span className="min-w-[38px] font-mono font-semibold tabular-nums">{String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:{String(secondsLeft % 60).padStart(2, "0")}</span>
               <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
-              <button type="button" aria-label="Reset focus timer" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
+              <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
             {userId && (
               <>
