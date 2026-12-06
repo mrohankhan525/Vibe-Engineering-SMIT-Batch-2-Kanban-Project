@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   closestCorners,
   DndContext,
@@ -57,9 +57,12 @@ type SpeechRecognitionLike = {
   start: () => void;
 };
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
+type WorkspaceBoard = { id: string; name: string; columns: Column[] };
+
+const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
-  const [theme, setTheme] = useState<ThemeMode>("light");
+  const [theme, setTheme] = useState<ThemeMode>("daylight");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -75,6 +78,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const [detailCardId, setDetailCardId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
+  const [workspaces, setWorkspaces] = useState<WorkspaceBoard[]>([]);
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState("");
+  const [workspaceName, setWorkspaceName] = useState("");
+  const subtasksHydrated = useRef(false);
   const [view, setView] = useState<"board" | "analytics">("board");
   const [ambientOn, setAmbientOn] = useState(false);
   const [audioError, setAudioError] = useState("");
@@ -83,7 +90,37 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     setSaveToast(`Could not save changes: ${message}`);
     window.setTimeout(() => setSaveToast(""), 5000);
   };
-  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId, guestMode, reportSaveError);
+  const { columns: boardColumns, setColumns: setBoardColumns, loading, error, populateDemoProject } = useBoardData(userId, guestMode, reportSaveError);
+  const columns = activeWorkspaceId ? workspaces.find((item) => item.id === activeWorkspaceId)?.columns ?? boardColumns : boardColumns;
+  const setColumns = (next: Column[] | ((current: Column[]) => Column[])) => {
+    if (!activeWorkspaceId) { setBoardColumns(next); return; }
+    setWorkspaces((current) => {
+      const updated = current.map((workspace) => workspace.id === activeWorkspaceId
+        ? { ...workspace, columns: typeof next === "function" ? next(workspace.columns) : next }
+        : workspace);
+      if (guestMode && typeof window !== "undefined") window.localStorage.setItem("cadence-workspaces", JSON.stringify(updated));
+      return updated;
+    });
+  };
+
+  useEffect(() => {
+    if (loading || subtasksHydrated.current || !columns.length) return;
+    const key = `cadence-subtasks-${userId ?? "guest"}`;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(key) ?? "{}") as Record<string, Subtask[]>;
+      if (Object.keys(saved).length) setColumns((current) => current.map((column) => ({
+        ...column,
+        cards: column.cards.map((card) => saved[card.id] ? { ...card, subtasks: saved[card.id] } : card),
+      })));
+    } catch { window.localStorage.removeItem(key); }
+    subtasksHydrated.current = true;
+  }, [loading, columns.length, userId]);
+
+  useEffect(() => {
+    if (!subtasksHydrated.current) return;
+    const saved = Object.fromEntries(columns.flatMap((column) => column.cards.filter((card) => card.subtasks?.length).map((card) => [card.id, card.subtasks])));
+    window.localStorage.setItem(`cadence-subtasks-${userId ?? "guest"}`, JSON.stringify(saved));
+  }, [columns, userId]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -94,8 +131,40 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.toggle("dark", theme !== "daylight");
+    document.documentElement.dataset.theme = theme;
+    if (typeof window !== "undefined") window.localStorage.setItem("cadence-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("cadence-theme") as ThemeMode | null;
+    if (savedTheme && ["daylight", "midnight", "cyber", "gold"].includes(savedTheme)) setTheme(savedTheme);
+    const savedWorkspaces = window.localStorage.getItem(`cadence-workspaces-${userId ?? "guest"}`) ?? window.localStorage.getItem("cadence-workspaces");
+    if (savedWorkspaces) {
+      try {
+        const parsed = JSON.parse(savedWorkspaces) as WorkspaceBoard[];
+        if (parsed.length) { setWorkspaces(parsed); setActiveWorkspaceId(parsed[0].id); return; }
+      } catch { window.localStorage.removeItem("cadence-workspaces"); }
+    }
+    if (!userId && !guestMode) {
+      const initial = STARTER_WORKSPACES.map((name, index) => ({ id: `workspace-${index}`, name, columns: index === 0 ? INITIAL_COLUMNS : emptyWorkspaceColumns() }));
+      setWorkspaces(initial); setActiveWorkspaceId(initial[0].id);
+    }
+  }, [userId, guestMode]);
+
+  useEffect(() => {
+    if (!workspaces.length) return;
+    const key = `cadence-workspaces-${userId ?? "guest"}`;
+    window.localStorage.setItem(key, JSON.stringify(workspaces));
+    if (guestMode) window.localStorage.setItem("cadence-workspaces", JSON.stringify(workspaces));
+  }, [workspaces, userId, guestMode]);
+
+  useEffect(() => {
+    if (!workspaces.length && boardColumns.length) {
+      const initial = STARTER_WORKSPACES.map((name, index) => ({ id: `workspace-${userId}-${index}`, name, columns: index === 0 ? boardColumns : emptyWorkspaceColumns() }));
+      setWorkspaces(initial); setActiveWorkspaceId(initial[0].id);
+    }
+  }, [userId, boardColumns, workspaces.length]);
 
   useEffect(() => {
     if (!timerRunning) return;
@@ -325,7 +394,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     <div
       data-testid="kanban-app"
       data-theme={theme}
-      className={`${theme === "dark" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
+      className={`${theme !== "daylight" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
     >
       {guestMode && <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-indigo-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
       {saveToast && (
@@ -355,6 +424,12 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2 py-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]">
+              <select aria-label="Switch workspace" value={activeWorkspaceId} onChange={(event) => setActiveWorkspaceId(event.target.value)} className="max-w-40 bg-transparent text-xs font-semibold text-slate-700 outline-none dark:text-slate-200">
+                {(workspaces.length ? workspaces : [{ id: "default", name: "Product Launch" }]).map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
+              </select>
+              <button type="button" aria-label="Create workspace" onClick={() => setWorkspaceName("New Workspace")} className="rounded-md px-1.5 text-sm font-bold text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-white/10">+</button>
+            </div>
             <div role="group" aria-label="Workspace view" className="flex rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
               <button type="button" onClick={() => setView("board")} aria-pressed={view === "board"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "board" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>Board View</button>
               <button type="button" onClick={() => setView("analytics")} aria-pressed={view === "analytics"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "analytics" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>📊 Executive Analytics</button>
@@ -528,11 +603,16 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         />
       )}
       {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
+      {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} onStartTimer={() => setTimerRunning(true)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
       <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-600">Cadence Executive Workspace <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Built by Rohan Khan</footer>
     </div>
   );
+}
+
+function emptyWorkspaceColumns(): Column[] {
+  return INITIAL_COLUMNS.map((column) => ({ ...column, cards: [] }));
 }
 
 const DEMO_GUEST_COLUMNS: Column[] = [

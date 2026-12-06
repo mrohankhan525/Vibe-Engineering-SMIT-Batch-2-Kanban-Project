@@ -1,8 +1,15 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Crown, Moon, Sun, Zap } from "lucide-react";
 
-export type ThemeMode = "light" | "dark";
+export type ThemeMode = "daylight" | "midnight" | "cyber" | "gold";
+
+const THEMES: { id: ThemeMode; label: string; icon: typeof Sun; accent: string }[] = [
+  { id: "daylight", label: "Daylight", icon: Sun, accent: "text-amber-500" },
+  { id: "midnight", label: "Midnight Obsidian", icon: Moon, accent: "text-indigo-400" },
+  { id: "cyber", label: "Cyber Neon", icon: Zap, accent: "text-cyan-400" },
+  { id: "gold", label: "Royal Gold", icon: Crown, accent: "text-yellow-500" },
+];
 
 interface ThemeToggleProps {
   theme: ThemeMode;
@@ -11,37 +18,12 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ theme, onChange }: ThemeToggleProps) {
   return (
-    <div
-      role="group"
-      aria-label="Color theme"
-      className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900"
-    >
-      <button
-        type="button"
-        onClick={() => onChange("light")}
-        aria-pressed={theme === "light"}
-        className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
-          theme === "light"
-            ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300"
-            : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-        }`}
-      >
-        <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Day</span>
-      </button>
-      <button
-        type="button"
-        onClick={() => onChange("dark")}
-        aria-pressed={theme === "dark"}
-        className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
-          theme === "dark"
-            ? "bg-slate-800 text-amber-400 shadow-sm"
-            : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-        }`}
-      >
-        <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Night</span>
-      </button>
-    </div>
+    <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-1.5 text-xs font-semibold shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]">
+      {(() => { const selected = THEMES.find((item) => item.id === theme) ?? THEMES[0]; const Icon = selected.icon; return <Icon className={`h-3.5 w-3.5 ${selected.accent}`} aria-hidden="true" />; })()}
+      <span className="sr-only">Appearance</span>
+      <select value={theme} onChange={(event) => onChange(event.target.value as ThemeMode)} aria-label="Choose workspace theme" className="max-w-28 bg-transparent text-slate-700 outline-none dark:text-slate-200">
+        {THEMES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+      </select>
+    </label>
   );
 }

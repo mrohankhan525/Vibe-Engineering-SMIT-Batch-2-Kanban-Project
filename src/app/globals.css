@@ -22,6 +22,38 @@ body {
     radial-gradient(ellipse at 88% 6%, rgb(20 184 166 / 0.09), transparent 32%);
 }
 
+[data-testid="kanban-app"][data-theme="midnight"] {
+  --theme-glow: rgb(99 102 241 / 0.2);
+  background-image: radial-gradient(ellipse at 50% -10%, var(--theme-glow), transparent 48%);
+}
+
+[data-testid="kanban-app"][data-theme="cyber"] {
+  --theme-glow: rgb(6 182 212 / 0.2);
+  background-color: #061018;
+  background-image: radial-gradient(ellipse at 12% 0%, var(--theme-glow), transparent 40%), radial-gradient(ellipse at 90% 90%, rgb(217 70 239 / 0.12), transparent 38%);
+}
+
+[data-theme="cyber"] header,
+[data-theme="cyber"] [data-testid^="column-"] {
+  border-color: rgb(34 211 238 / 0.25);
+  box-shadow: 0 0 28px rgb(6 182 212 / 0.06);
+}
+
+[data-testid="kanban-app"][data-theme="gold"] {
+  background-color: #110e0a;
+  background-image: radial-gradient(ellipse at 50% -10%, rgb(202 138 4 / 0.22), transparent 46%);
+}
+
+[data-theme="gold"] header,
+[data-theme="gold"] [data-testid^="column-"] {
+  border-color: rgb(234 179 8 / 0.22);
+}
+
+[data-theme="gold"] [data-testid="kanban-app"] h1,
+[data-theme="gold"] [data-testid="kanban-app"] h2 {
+  text-shadow: 0 0 18px rgb(234 179 8 / 0.18);
+}
+
 /* Subtle custom scrollbars for Day and Night modes */
 ::-webkit-scrollbar {
   width: 6px;
