@@ -18,10 +18,18 @@ const ACCENT_DOT: Record<ColumnAccent, string> = {
 };
 
 const ACCENT_TOP_BAR: Record<ColumnAccent, string> = {
-  slate: "bg-slate-300 dark:bg-slate-700",
-  indigo: "bg-indigo-600 dark:bg-indigo-500",
-  amber: "bg-amber-500 dark:bg-amber-500",
-  teal: "bg-teal-600 dark:bg-teal-500",
+  slate: "from-sky-300 via-indigo-400 to-sky-300 shadow-[0_0_20px_rgba(56,189,248,0.65)]",
+  indigo: "from-indigo-400 via-violet-400 to-indigo-400 shadow-[0_0_20px_rgba(129,140,248,0.7)]",
+  amber: "from-amber-300 via-orange-400 to-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.62)]",
+  teal: "from-teal-300 via-emerald-400 to-teal-300 shadow-[0_0_20px_rgba(45,212,191,0.65)]",
+};
+
+const COLUMN_BEAMS: Record<string, string> = {
+  "col-backlog": "from-sky-300 via-indigo-400 to-sky-300 shadow-[0_0_22px_rgba(56,189,248,0.7)]",
+  "col-todo": "from-indigo-400 via-violet-400 to-indigo-400 shadow-[0_0_22px_rgba(129,140,248,0.72)]",
+  "col-progress": "from-amber-300 via-orange-400 to-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.65)]",
+  "col-review": "from-fuchsia-300 via-pink-400 to-fuchsia-300 shadow-[0_0_22px_rgba(232,121,249,0.65)]",
+  "col-done": "from-teal-300 via-emerald-400 to-teal-300 shadow-[0_0_22px_rgba(45,212,191,0.7)]",
 };
 
 const ACCENT_BADGE: Record<ColumnAccent, string> = {
@@ -104,7 +112,7 @@ export function KanbanColumn({
           : "border-white/80 bg-white/40 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.55)] hover:border-white dark:border-white/[0.09] dark:bg-slate-900/35 dark:shadow-[0_22px_60px_-34px_rgba(0,0,0,0.9)] dark:hover:border-white/20"
       }`}
     >
-      <div className={`h-1 w-full ${ACCENT_TOP_BAR[column.accent]}`} />
+      <div aria-hidden="true" className={`h-[2px] w-full bg-gradient-to-r ${COLUMN_BEAMS[column.id] ?? ACCENT_TOP_BAR[column.accent]}`} />
 
       <header className="flex items-center justify-between gap-2 px-3.5 pt-3.5 pb-2.5">
         <div className="flex min-w-0 flex-1 items-center gap-2">

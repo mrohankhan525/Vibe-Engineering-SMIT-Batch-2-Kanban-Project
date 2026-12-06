@@ -40,9 +40,14 @@ body::after {
 
 body::before {
   opacity: 0.34;
-  background-image: radial-gradient(rgb(71 85 105 / 0.28) 0.65px, transparent 0.65px);
-  background-size: 25px 25px;
+  background-image:
+    radial-gradient(rgb(71 85 105 / 0.28) 0.65px, transparent 0.65px),
+    radial-gradient(circle, rgb(255 255 255 / 0.78) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgb(99 102 241 / 0.38) 0 1px, transparent 2px);
+  background-size: 25px 25px, 181px 157px, 239px 211px;
+  background-position: 0 0, 31px 41px, 117px 83px;
   mask-image: linear-gradient(to bottom, black, transparent 88%);
+  animation: particle-drift 48s linear infinite;
 }
 
 body::after {
@@ -95,27 +100,63 @@ html[data-theme="gold"] body::after {
   100% { transform: translate3d(1.5%, -1.2%, 0) scale(1.02); }
 }
 
+@keyframes particle-drift {
+  to { background-position: 0 0, 90px -80px, -60px 110px; }
+}
+
+[data-testid="kanban-app"] {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+
+[data-testid="kanban-app"][data-theme="daylight"] {
+  background-image:
+    linear-gradient(rgb(91 108 145 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(91 108 145 / 0.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 10%, rgb(56 189 248 / 0.13), transparent 33%),
+    radial-gradient(ellipse at 88% 9%, rgb(129 140 248 / 0.12), transparent 32%),
+    radial-gradient(ellipse at 56% 92%, rgb(45 212 191 / 0.09), transparent 35%);
+  background-size: 52px 52px, 52px 52px, auto, auto, auto;
+}
+
 [data-testid="kanban-app"][data-theme="midnight"] {
-  --theme-glow: rgb(99 102 241 / 0.2);
-  background-color: transparent;
-  background-image: radial-gradient(ellipse at 50% -10%, var(--theme-glow), transparent 48%);
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(rgb(148 163 184 / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.028) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 10%, rgb(99 102 241 / 0.21), transparent 36%),
+    radial-gradient(ellipse at 88% 8%, rgb(20 184 166 / 0.14), transparent 34%),
+    radial-gradient(ellipse at 55% 92%, rgb(124 58 237 / 0.14), transparent 38%);
+  background-size: 52px 52px, 52px 52px, auto, auto, auto;
 }
 
 [data-testid="kanban-app"][data-theme="cyber"] {
-  --theme-glow: rgb(6 182 212 / 0.2);
-  background-color: #061018;
-  background-image: radial-gradient(ellipse at 12% 0%, var(--theme-glow), transparent 40%), radial-gradient(ellipse at 90% 90%, rgb(217 70 239 / 0.12), transparent 38%);
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 211 238 / 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 10%, rgb(6 182 212 / 0.2), transparent 36%),
+    radial-gradient(ellipse at 88% 8%, rgb(217 70 239 / 0.16), transparent 34%),
+    radial-gradient(ellipse at 55% 92%, rgb(16 185 129 / 0.10), transparent 38%);
+  background-size: 52px 52px, 52px 52px, auto, auto, auto;
+}
+
+[data-testid="kanban-app"][data-theme="gold"] {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(rgb(234 179 8 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(234 179 8 / 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 10%, rgb(217 119 6 / 0.19), transparent 36%),
+    radial-gradient(ellipse at 88% 8%, rgb(234 179 8 / 0.14), transparent 34%),
+    radial-gradient(ellipse at 55% 92%, rgb(180 83 9 / 0.12), transparent 38%);
+  background-size: 52px 52px, 52px 52px, auto, auto, auto;
 }
 
 [data-theme="cyber"] header,
 [data-theme="cyber"] [data-testid^="column-"] {
   border-color: rgb(34 211 238 / 0.25);
   box-shadow: 0 0 28px rgb(6 182 212 / 0.06);
-}
-
-[data-testid="kanban-app"][data-theme="gold"] {
-  background-color: #110e0a;
-  background-image: radial-gradient(ellipse at 50% -10%, rgb(202 138 4 / 0.22), transparent 46%);
 }
 
 [data-vortex-backdrop]::before,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Calendar, CheckSquare, GripVertical, Pencil, Trash2 } from "lucide-react";
@@ -14,10 +15,10 @@ import {
 
 const AVATAR_STYLES: Record<Exclude<ColumnAccent, "slate">, string> = {
   indigo:
-    "bg-indigo-100 text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-indigo-500/30",
-  teal: "bg-teal-100 text-teal-700 ring-1 ring-teal-200 dark:bg-teal-500/20 dark:text-teal-300 dark:ring-teal-500/30",
+    "bg-gradient-to-br from-indigo-500 to-violet-600 p-[2px] text-white shadow-[0_0_14px_rgba(99,102,241,0.3)]",
+  teal: "bg-gradient-to-br from-teal-400 to-cyan-600 p-[2px] text-white shadow-[0_0_14px_rgba(20,184,166,0.3)]",
   amber:
-    "bg-amber-100 text-amber-800 ring-1 ring-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-500/30",
+    "bg-gradient-to-br from-amber-400 to-orange-600 p-[2px] text-white shadow-[0_0_14px_rgba(245,158,11,0.3)]",
 };
 
 const PRIORITY_STYLES: Record<
@@ -65,18 +66,42 @@ export function CardSurface({
   const initials = getInitials(card.assignee);
   const priorityStyle = PRIORITY_STYLES[card.priority];
   const formattedDate = formatDueDate(card.dueDate);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (isOverlay || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const tiltX = ((y / bounds.height) - 0.5) * -4;
+    const tiltY = ((x / bounds.width) - 0.5) * 4;
+    surfaceRef.current?.style.setProperty("--pointer-x", `${x}px`);
+    surfaceRef.current?.style.setProperty("--pointer-y", `${y}px`);
+    surfaceRef.current?.style.setProperty("--tilt-x", `${tiltX}deg`);
+    surfaceRef.current?.style.setProperty("--tilt-y", `${tiltY}deg`);
+  };
+
+  const resetPointer = () => {
+    surfaceRef.current?.style.setProperty("--tilt-x", "0deg");
+    surfaceRef.current?.style.setProperty("--tilt-y", "0deg");
+  };
 
   return (
     <div
-      className={`group relative flex flex-col gap-2.5 rounded-xl border bg-white/55 p-3.5 shadow-[0_12px_28px_-20px_rgba(15,23,42,0.55)] backdrop-blur-xl transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:bg-slate-950/38 dark:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.95)] ${
+      ref={surfaceRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+      style={{ transform: "perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))" }}
+      className={`group relative isolate flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/50 p-4 shadow-[0_16px_38px_-24px_rgba(15,23,42,0.58)] backdrop-blur-2xl transition-[transform,box-shadow,border-color] duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] before:pointer-events-none before:absolute before:inset-0 before:z-0 before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] before:[background:radial-gradient(240px_circle_at_var(--pointer-x,50%)_var(--pointer-y,50%),rgba(99,102,241,0.18),transparent_72%)] hover:before:opacity-100 dark:border-white/[0.1] dark:bg-slate-950/40 dark:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.92)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : `border-white/75 hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-[0_20px_42px_-22px_rgba(79,70,229,0.42)] dark:border-white/[0.09] dark:hover:border-indigo-300/30 dark:hover:shadow-[0_24px_44px_-22px_rgba(79,70,229,0.25)] ${card.priority === "high" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-500 before:shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-amber-400 before:shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-emerald-500 before:shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`
+          : "border-white/75 hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-[0_24px_48px_-22px_rgba(79,70,229,0.42)] dark:hover:border-indigo-300/30 dark:hover:shadow-[0_24px_50px_-22px_rgba(79,70,229,0.25)]"
       }`}
     >
-      <div className="flex items-center justify-between gap-2">
+      <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
+      <div className="relative z-[1] flex items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${priorityStyle.badgeClass}`}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-md ${priorityStyle.badgeClass}`}
         >
           <span
             aria-hidden="true"
@@ -117,23 +142,23 @@ export function CardSurface({
         </div>
       </div>
 
-      <button type="button" onClick={onOpenDetails} className="text-left text-sm font-semibold leading-snug text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300">
+      <button type="button" onClick={onOpenDetails} className="relative z-[1] text-left text-[13px] font-semibold leading-relaxed tracking-[-0.01em] text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300">
         {card.title}
       </button>
 
       {card.details && (
-        <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="relative z-[1] text-xs leading-[1.65] text-slate-600 dark:text-slate-400">
           {card.details}
         </p>
       )}
 
-      <div className="flex items-center justify-between gap-2 pt-1">
+      <div className="relative z-[1] flex items-center justify-between gap-2 pt-1.5">
         <div className="flex min-w-0 items-center gap-2">
           <span
             aria-hidden="true"
-            className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tracking-tight ${AVATAR_STYLES[accent]}`}
+            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-tight ${AVATAR_STYLES[accent]}`}
           >
-            {initials}
+            <span className="flex h-full w-full items-center justify-center rounded-full bg-white/85 dark:bg-slate-950/85">{initials}</span>
           </span>
           <span className="truncate text-xs font-medium text-slate-700 dark:text-slate-300">
             {card.assignee}
@@ -142,7 +167,7 @@ export function CardSurface({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {formattedDate && (
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/80 bg-white/45 px-2 py-1 font-mono text-[10px] font-medium text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
               <Calendar className="h-3 w-3" aria-hidden="true" />
               <span>{formattedDate}</span>
             </span>
@@ -157,7 +182,7 @@ export function CardSurface({
           </button>
         </div>
       </div>
-      {card.subtasks && card.subtasks.length > 0 && <div className="flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
+      {card.subtasks && card.subtasks.length > 0 && <div className="relative z-[1] flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
     </div>
   );
 }
