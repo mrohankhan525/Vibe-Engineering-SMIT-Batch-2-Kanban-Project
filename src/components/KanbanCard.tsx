@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Calendar, CheckSquare, GripVertical, Pencil, Trash2 } from "lucide-react";
@@ -66,42 +65,18 @@ export function CardSurface({
   const initials = getInitials(card.assignee);
   const priorityStyle = PRIORITY_STYLES[card.priority];
   const formattedDate = formatDueDate(card.dueDate);
-  const surfaceRef = useRef<HTMLDivElement>(null);
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (isOverlay || event.pointerType !== "mouse") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
-    const tiltX = ((y / bounds.height) - 0.5) * -4;
-    const tiltY = ((x / bounds.width) - 0.5) * 4;
-    surfaceRef.current?.style.setProperty("--pointer-x", `${x}px`);
-    surfaceRef.current?.style.setProperty("--pointer-y", `${y}px`);
-    surfaceRef.current?.style.setProperty("--tilt-x", `${tiltX}deg`);
-    surfaceRef.current?.style.setProperty("--tilt-y", `${tiltY}deg`);
-  };
-
-  const resetPointer = () => {
-    surfaceRef.current?.style.setProperty("--tilt-x", "0deg");
-    surfaceRef.current?.style.setProperty("--tilt-y", "0deg");
-  };
-
   return (
     <div
-      ref={surfaceRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
-      style={{ transform: "perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))" }}
-      className={`group relative isolate flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/75 p-4 shadow-[0_16px_38px_-24px_rgba(15,23,42,0.58)] ring-1 ring-white/40 backdrop-blur-2xl transition-[transform,box-shadow,border-color] duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] before:pointer-events-none before:absolute before:inset-0 before:z-0 before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] before:[background:radial-gradient(260px_circle_at_var(--pointer-x,50%)_var(--pointer-y,50%),rgba(99,102,241,0.22),transparent_72%)] hover:before:opacity-100 dark:border-white/[0.14] dark:bg-slate-900/75 dark:ring-white/[0.08] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_22px_48px_-24px_rgba(0,0,0,0.95)] ${
+      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-[transform,border-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-white/[0.12] dark:bg-[#0d1424] dark:ring-white/[0.05] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-white/90 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_24px_48px_-22px_rgba(79,70,229,0.48)] hover:ring-indigo-200/70 dark:hover:border-cyan-300/45 dark:hover:ring-cyan-300/15 dark:hover:shadow-[0_24px_54px_-22px_rgba(34,211,238,0.22)]"
+          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:border-cyan-300/60 dark:hover:ring-cyan-300/25"
       }`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
       <div className="relative z-[1] flex items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm backdrop-blur-md ${priorityStyle.badgeClass}`}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}
         >
           <span
             aria-hidden="true"
@@ -167,7 +142,7 @@ export function CardSurface({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {formattedDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/80 bg-white/45 px-2 py-1 font-mono text-[10px] font-medium text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/80 bg-white/70 px-2 py-1 font-mono text-[10px] font-medium text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
               <Calendar className="h-3 w-3" aria-hidden="true" />
               <span>{formattedDate}</span>
             </span>
