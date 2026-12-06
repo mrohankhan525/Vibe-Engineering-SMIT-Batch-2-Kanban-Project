@@ -8,6 +8,13 @@ export interface Card {
   assignee: string;
   priority: CardPriority;
   dueDate: string;
+  subtasks?: Subtask[];
+}
+
+export interface Subtask {
+  id: string;
+  title: string;
+  completed: boolean;
 }
 
 export interface Column {

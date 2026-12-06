@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { CheckCircle2, Clock3, Command, Headphones, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { CheckCircle2, Clock3, Command, Download, Headphones, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -27,6 +27,7 @@ import {
   type Card,
   type CardInput,
   type Column,
+  type Subtask,
 } from "@/lib/board";
 import { INITIAL_COLUMNS } from "@/lib/initial-data";
 import { CardModal } from "./CardModal";
@@ -38,6 +39,7 @@ import { supabase } from "@/lib/supabase";
 import { AiProjectBuilder } from "./AiProjectBuilder";
 import { CommandPalette } from "./CommandPalette";
 import { ExecutiveAnalytics } from "./ExecutiveAnalytics";
+import { CardDetailsDrawer } from "./CardDetailsDrawer";
 
 type ModalState =
   | { mode: "create"; columnId: string }
@@ -45,6 +47,16 @@ type ModalState =
   | null;
 
 type KanbanBoardProps = { userId?: string; email?: string; guestMode?: boolean; onExitGuest?: () => void };
+type SpeechResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  onresult: ((event: SpeechResultEvent) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
   const [theme, setTheme] = useState<ThemeMode>("light");
@@ -60,6 +72,9 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const [saveToast, setSaveToast] = useState("");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [detailCardId, setDetailCardId] = useState<string | null>(null);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceMessage, setVoiceMessage] = useState("");
   const [view, setView] = useState<"board" | "analytics">("board");
   const [ambientOn, setAmbientOn] = useState(false);
   const [audioError, setAudioError] = useState("");
@@ -173,6 +188,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const completedTasks = columns.find((column) => column.title.toLowerCase() === "done")?.cards.length ?? 0;
   const highPriorityTasks = columns.reduce((total, column) => total + column.cards.filter((card) => card.priority === "high").length, 0);
   const completion = totalCards ? Math.round((completedTasks / totalCards) * 100) : 0;
+  const detailLocation = detailCardId ? findColumnByCardId(columns, detailCardId) : null;
+  const detailCard = detailLocation?.column.cards.find((card) => card.id === detailCardId) ?? null;
 
   if (loading) return <main className="p-10 text-center text-sm text-slate-500">Loading your board…</main>;
   if (error) return <main role="alert" className="p-10 text-center text-sm text-red-600">{error}</main>;
@@ -257,6 +274,44 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     setBuilderOpen(false);
   };
 
+  const updateSubtasks = (subtasks: Subtask[]) => {
+    if (!detailCardId) return;
+    setColumns((current) => current.map((column) => ({
+      ...column,
+      cards: column.cards.map((card) => card.id === detailCardId ? { ...card, subtasks } : card),
+    })));
+  };
+
+  const startVoiceTask = () => {
+    setVoiceMessage("");
+    const speechWindow = window as Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor };
+    const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+    if (!Recognition) { setVoiceMessage("Voice input is not supported in this browser. Try a recent version of Chrome."); return; }
+    const recognition = new Recognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    setIsListening(true);
+    recognition.onresult = (event: SpeechResultEvent) => {
+      const title = event.results[0]?.[0]?.transcript.trim();
+      const todo = columns.find((column) => column.title.toLowerCase() === "to do") ?? columns[1];
+      if (title && todo) setColumns((current) => addCard(current, todo.id, { title, details: "", assignee: "Unassigned", priority: "medium", dueDate: "" }));
+      setIsListening(false);
+    };
+    recognition.onerror = () => { setIsListening(false); setVoiceMessage("Could not capture speech. Check microphone permission and try again."); };
+    recognition.onend = () => setIsListening(false);
+    recognition.start();
+  };
+
+  const exportCsv = () => {
+    const quote = (value: string) => `"${value.replaceAll('"', '""')}"`;
+    const rows = [["Task", "Stage", "Priority", "Owner", "Due Date"], ...columns.flatMap((column) => column.cards.map((card) => [card.title, column.title, card.priority, card.assignee, card.dueDate]))];
+    const csv = rows.map((row) => row.map((value) => quote(value ?? "")).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "cadence-task-report.csv"; link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleDeleteCard = (columnId: string, cardId: string) => {
     setColumns((prev) => deleteCard(prev, columnId, cardId));
   };
@@ -305,6 +360,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
               <button type="button" onClick={() => setView("analytics")} aria-pressed={view === "analytics"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "analytics" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>📊 Executive Analytics</button>
             </div>
             <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex items-center gap-2 rounded-xl border border-violet-300/70 bg-violet-50/80 px-3 py-2 text-xs font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200"><Sparkles className="h-3.5 w-3.5" />AI Project Builder</button>
+            <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Download className="h-3.5 w-3.5" />Export CSV Report</button>
+            <button type="button" onClick={startVoiceTask} aria-label={isListening ? "Listening for a task" : "Create task by voice"} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${isListening ? "animate-pulse border-rose-400 bg-rose-500/10 text-rose-600" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Mic className="h-3.5 w-3.5" />{isListening ? "Listening…" : "Voice task"}</button>
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command palette" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-500 shadow-sm hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Command className="h-3.5 w-3.5" /><span>Ctrl K</span></button>
             <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:shadow-indigo-500/35 disabled:cursor-not-allowed disabled:opacity-50">
               <Sparkles className="h-3.5 w-3.5" />{demoBusy ? "Adding tasks…" : "Populate Demo Project"}
@@ -404,6 +461,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
 
       <main className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-6 sm:px-6">
         {audioError && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{audioError}</p>}
+        {voiceMessage && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
         {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.035] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
           <Kpi icon={<Layers className="h-4 w-4" />} label="Total tasks" value={totalCards} tint="indigo" />
@@ -415,7 +473,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           </div>
         </section>}
         {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
-        {view === "analytics" ? <ExecutiveAnalytics columns={columns} /> : <DndContext
+        {view === "analytics" ? <ExecutiveAnalytics columns={columns} onExport={exportCsv} /> : <DndContext
           id="cadence-board-dnd"
           sensors={sensors}
           collisionDetection={closestCorners}
@@ -439,6 +497,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                   setModalState({ mode: "edit", columnId, card })
                 }
                 onDeleteCard={handleDeleteCard}
+                onOpenDetails={(card) => setDetailCardId(card.id)}
               />
             ))}
           </div>
@@ -469,6 +528,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         />
       )}
       {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
+      {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} onStartTimer={() => setTimerRunning(true)} />
       <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-600">Cadence Executive Workspace <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Built by Rohan Khan</footer>
     </div>

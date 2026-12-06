@@ -42,6 +42,7 @@ interface KanbanColumnProps {
   onOpenAddCard: (columnId: string) => void;
   onOpenEditCard: (columnId: string, card: Card) => void;
   onDeleteCard: (columnId: string, cardId: string) => void;
+  onOpenDetails: (card: Card) => void;
 }
 
 export function KanbanColumn({
@@ -52,6 +53,7 @@ export function KanbanColumn({
   onOpenAddCard,
   onOpenEditCard,
   onDeleteCard,
+  onOpenDetails,
 }: KanbanColumnProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(column.title);
@@ -184,6 +186,7 @@ export function KanbanColumn({
               columnId={column.id}
               onEdit={onOpenEditCard}
               onDelete={onDeleteCard}
+              onOpenDetails={onOpenDetails}
             />
           ))}
         </SortableContext>

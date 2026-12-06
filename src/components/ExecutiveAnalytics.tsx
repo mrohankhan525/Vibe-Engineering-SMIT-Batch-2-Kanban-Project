@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, CheckCircle2, CircleDot, Users } from "lucide-react";
+import { Activity, CheckCircle2, CircleDot, Download, Users } from "lucide-react";
 import type { Card, Column } from "@/lib/board";
 
 const PRIORITY_COLORS: Record<Card["priority"], string> = {
@@ -9,7 +9,7 @@ const PRIORITY_COLORS: Record<Card["priority"], string> = {
   low: "bg-emerald-500",
 };
 
-export function ExecutiveAnalytics({ columns }: { columns: Column[] }) {
+export function ExecutiveAnalytics({ columns, onExport }: { columns: Column[]; onExport: () => void }) {
   const cards = columns.flatMap((column) => column.cards);
   const priorities = (["high", "medium", "low"] as const).map((priority) => ({
     priority,
@@ -21,6 +21,7 @@ export function ExecutiveAnalytics({ columns }: { columns: Column[] }) {
   const velocity = [completed, Math.max(0, completed - 1), Math.max(0, completed - 2), Math.max(0, completed - 1), completed];
 
   return <section className="space-y-6" aria-label="Executive analytics dashboard">
+    <div className="flex justify-end"><button type="button" onClick={onExport} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Download className="h-3.5 w-3.5" />Export CSV Report</button></div>
     <div className="grid gap-4 sm:grid-cols-3">
       <Metric icon={<CircleDot className="h-4 w-4" />} label="Active portfolio" value={cards.length - completed} caption="tasks in motion" color="indigo" />
       <Metric icon={<CheckCircle2 className="h-4 w-4" />} label="Completion rate" value={`${completionRate}%`} caption={`${completed} tasks delivered`} color="emerald" />

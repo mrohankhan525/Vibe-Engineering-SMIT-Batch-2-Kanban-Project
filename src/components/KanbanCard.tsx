@@ -2,7 +2,7 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Calendar, GripVertical, Pencil, Trash2 } from "lucide-react";
+import { Calendar, CheckSquare, GripVertical, Pencil, Trash2 } from "lucide-react";
 import {
   formatDueDate,
   getAssigneeAccent,
@@ -50,6 +50,7 @@ interface CardSurfaceProps {
   onEdit?: () => void;
   onDelete?: () => void;
   dragHandleProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
+  onOpenDetails?: () => void;
 }
 
 export function CardSurface({
@@ -58,6 +59,7 @@ export function CardSurface({
   onEdit,
   onDelete,
   dragHandleProps,
+  onOpenDetails,
 }: CardSurfaceProps) {
   const accent = getAssigneeAccent(card.assignee);
   const initials = getInitials(card.assignee);
@@ -115,9 +117,9 @@ export function CardSurface({
         </div>
       </div>
 
-      <h3 className="text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+      <button type="button" onClick={onOpenDetails} className="text-left text-sm font-semibold leading-snug text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300">
         {card.title}
-      </h3>
+      </button>
 
       {card.details && (
         <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -155,6 +157,7 @@ export function CardSurface({
           </button>
         </div>
       </div>
+      {card.subtasks && card.subtasks.length > 0 && <div className="flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
     </div>
   );
 }
@@ -164,6 +167,7 @@ interface KanbanCardProps {
   columnId: string;
   onEdit: (columnId: string, card: Card) => void;
   onDelete: (columnId: string, cardId: string) => void;
+  onOpenDetails: (card: Card) => void;
 }
 
 export function KanbanCard({
@@ -171,6 +175,7 @@ export function KanbanCard({
   columnId,
   onEdit,
   onDelete,
+  onOpenDetails,
 }: KanbanCardProps) {
   const {
     attributes,
@@ -206,6 +211,7 @@ export function KanbanCard({
         card={card}
         onEdit={() => onEdit(columnId, card)}
         onDelete={() => onDelete(columnId, card.id)}
+        onOpenDetails={() => onOpenDetails(card)}
         dragHandleProps={attributes}
       />
     </article>
