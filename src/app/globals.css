@@ -9,23 +9,27 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 
 html {
+  min-height: 100vh;
+  --vortex-canvas: #f5f7fb;
   color-scheme: light;
-  background: #f5f7fb;
+  background-color: var(--vortex-canvas) !important;
 }
 
 html.dark {
+  --vortex-canvas: #080a12;
   color-scheme: dark;
 }
 
 body {
   position: relative;
   isolation: isolate;
+  min-height: 100vh !important;
   overflow-x: hidden;
-  background-color: #f5f7fb;
+  background-color: var(--vortex-canvas) !important;
   background-image: radial-gradient(ellipse at 50% -20%, rgb(99 102 241 / 0.07), transparent 55%);
 }
 
@@ -73,6 +77,17 @@ html[data-theme="daylight"] body::after {
     radial-gradient(ellipse at 55% 83%, rgb(45 212 191 / 0.12), transparent 30%);
 }
 
+html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
+html[data-theme="midnight"] { --vortex-canvas: #080a12; }
+html[data-theme="cyber"] { --vortex-canvas: #050b13; }
+html[data-theme="gold"] { --vortex-canvas: #100d09; }
+
+html[data-theme="midnight"] body,
+html[data-theme="cyber"] body,
+html[data-theme="gold"] body {
+  background-color: var(--vortex-canvas) !important;
+}
+
 html[data-theme="midnight"] body::after {
   background:
     radial-gradient(ellipse at 12% 22%, rgb(99 102 241 / 0.28), transparent 30%),
@@ -107,7 +122,98 @@ html[data-theme="gold"] body::after {
 [data-testid="kanban-app"] {
   position: relative;
   isolation: isolate;
+  min-height: 100vh;
   background-color: transparent !important;
+}
+
+.vortex-cosmic-backdrop {
+  z-index: -1;
+  background-color: var(--vortex-canvas, #f5f7fb);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.08), transparent 50%),
+    linear-gradient(rgb(100 116 139 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(100 116 139 / 0.025) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.vortex-cosmic-backdrop::before,
+.vortex-cosmic-backdrop::after {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  content: "";
+}
+
+.vortex-cosmic-backdrop::before {
+  inset: -5% -20% 15%;
+  opacity: 0.62;
+  transform: perspective(900px) rotateX(57deg) scale(1.35);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 102 241 / 0.10) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 18%, rgb(34 211 238 / 0.17), transparent 56%);
+  background-size: 54px 54px, 54px 54px, auto;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 55%, transparent 100%);
+  animation: grid-breathe 14s ease-in-out infinite alternate;
+}
+
+.vortex-cosmic-backdrop::after {
+  inset: -25%;
+  opacity: 0.66;
+  filter: blur(72px);
+  background:
+    radial-gradient(ellipse at 17% 24%, rgb(6 182 212 / 0.19), transparent 27%),
+    radial-gradient(ellipse at 76% 20%, rgb(139 92 246 / 0.19), transparent 29%),
+    radial-gradient(ellipse at 53% 72%, rgb(16 185 129 / 0.13), transparent 31%),
+    radial-gradient(circle at 28% 44%, rgb(255 255 255 / 0.65) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 69% 63%, rgb(34 211 238 / 0.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 35%, rgb(196 181 253 / 0.7) 0 1px, transparent 2px);
+  background-size: auto, auto, auto, 177px 193px, 231px 211px, 283px 239px;
+  animation: aurora-drift 32s ease-in-out infinite alternate, particle-drift 54s linear infinite;
+}
+
+html[data-theme="daylight"] .vortex-cosmic-backdrop::before {
+  opacity: 0.25;
+  background-image: linear-gradient(rgb(100 116 139 / 0.075) 1px, transparent 1px), linear-gradient(90deg, rgb(100 116 139 / 0.075) 1px, transparent 1px), radial-gradient(ellipse at 50% 18%, rgb(56 189 248 / 0.10), transparent 56%);
+  background-size: 54px 54px, 54px 54px, auto;
+}
+
+html[data-theme="cyber"] .vortex-cosmic-backdrop::before {
+  opacity: 0.9;
+  background-image: linear-gradient(rgb(34 211 238 / 0.19) 1px, transparent 1px), linear-gradient(90deg, rgb(34 211 238 / 0.16) 1px, transparent 1px), radial-gradient(ellipse at 50% 18%, rgb(217 70 239 / 0.19), transparent 56%);
+  background-size: 54px 54px, 54px 54px, auto;
+}
+
+html[data-theme="cyber"] .vortex-cosmic-backdrop::after {
+  background:
+    radial-gradient(ellipse at 17% 24%, rgb(6 182 212 / 0.28), transparent 28%),
+    radial-gradient(ellipse at 76% 20%, rgb(217 70 239 / 0.25), transparent 29%),
+    radial-gradient(ellipse at 53% 72%, rgb(16 185 129 / 0.20), transparent 31%),
+    radial-gradient(circle at 28% 44%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 69% 63%, rgb(34 211 238 / 0.8) 0 1px, transparent 2px);
+  background-size: auto, auto, auto, 177px 193px, 231px 211px;
+}
+
+html[data-theme="gold"] .vortex-cosmic-backdrop::before {
+  opacity: 0.7;
+  background-image: linear-gradient(rgb(234 179 8 / 0.15) 1px, transparent 1px), linear-gradient(90deg, rgb(234 179 8 / 0.13) 1px, transparent 1px), radial-gradient(ellipse at 50% 18%, rgb(217 119 6 / 0.18), transparent 56%);
+  background-size: 54px 54px, 54px 54px, auto;
+}
+
+html[data-theme="gold"] .vortex-cosmic-backdrop::after {
+  background:
+    radial-gradient(ellipse at 17% 24%, rgb(217 119 6 / 0.28), transparent 28%),
+    radial-gradient(ellipse at 76% 20%, rgb(234 179 8 / 0.24), transparent 29%),
+    radial-gradient(ellipse at 53% 72%, rgb(180 83 9 / 0.20), transparent 31%),
+    radial-gradient(circle at 28% 44%, rgb(255 248 220 / 0.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 69% 63%, rgb(251 191 36 / 0.76) 0 1px, transparent 2px);
+  background-size: auto, auto, auto, 177px 193px, 231px 211px;
+}
+
+@keyframes grid-breathe {
+  from { opacity: 0.45; background-position: 0 0, 0 0, center; }
+  to { opacity: 0.85; background-position: 0 18px, 12px 0, center; }
 }
 
 [data-testid="kanban-app"][data-theme="daylight"] {

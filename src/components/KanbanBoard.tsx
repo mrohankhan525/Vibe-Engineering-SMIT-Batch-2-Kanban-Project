@@ -395,8 +395,9 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     <div
       data-testid="kanban-app"
       data-theme={theme}
-      className={`${theme !== "daylight" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
+      className={`${theme !== "daylight" ? "dark" : ""} relative isolate min-h-screen flex flex-col bg-transparent text-slate-900 transition-colors dark:text-slate-100`}
     >
+      <div aria-hidden="true" className="vortex-cosmic-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
       {guestMode && <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-indigo-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
       {saveToast && (
         <div role="status" className="fixed right-5 top-5 z-[70] max-w-sm rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-medium text-rose-700 shadow-xl dark:border-rose-500/30 dark:bg-slate-900 dark:text-rose-300">
