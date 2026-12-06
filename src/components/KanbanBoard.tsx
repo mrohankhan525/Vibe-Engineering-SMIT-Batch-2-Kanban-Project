@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { CheckCircle2, Clock3, Command, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { CheckCircle2, Clock3, Command, Headphones, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -37,6 +37,7 @@ import { useBoardData } from "@/lib/use-board-data";
 import { supabase } from "@/lib/supabase";
 import { AiProjectBuilder } from "./AiProjectBuilder";
 import { CommandPalette } from "./CommandPalette";
+import { ExecutiveAnalytics } from "./ExecutiveAnalytics";
 
 type ModalState =
   | { mode: "create"; columnId: string }
@@ -59,6 +60,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const [saveToast, setSaveToast] = useState("");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [view, setView] = useState<"board" | "analytics">("board");
+  const [ambientOn, setAmbientOn] = useState(false);
+  const [audioError, setAudioError] = useState("");
+  const audioRef = useState<{ context: AudioContext; nodes: AudioNode[] } | null>(null);
   const reportSaveError = (message: string) => {
     setSaveToast(`Could not save changes: ${message}`);
     window.setTimeout(() => setSaveToast(""), 5000);
@@ -85,6 +90,47 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     }), 1000);
     return () => window.clearInterval(interval);
   }, [timerRunning]);
+
+  useEffect(() => () => {
+    const audio = audioRef[0];
+    audio?.nodes.forEach((node) => { try { node.disconnect(); } catch { /* already disconnected */ } });
+    void audio?.context.close();
+  }, []);
+
+  const toggleAmbientAudio = async () => {
+    setAudioError("");
+    if (ambientOn) {
+      const audio = audioRef[0];
+      audio?.nodes.forEach((node) => { try { node.disconnect(); } catch { /* already disconnected */ } });
+      await audio?.context.close();
+      audioRef[1](null);
+      setAmbientOn(false);
+      return;
+    }
+    try {
+      const context = new AudioContext();
+      const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
+      const channel = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < channel.length; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.02 * white) / 1.02;
+        channel[i] = lastOut * 3.5;
+      }
+      const noise = context.createBufferSource(); noise.buffer = buffer; noise.loop = true;
+      const lowpass = context.createBiquadFilter(); lowpass.type = "lowpass"; lowpass.frequency.value = 320;
+      const gain = context.createGain(); gain.gain.value = 0.12;
+      const drone = context.createOscillator(); drone.type = "sine"; drone.frequency.value = 55;
+      const droneGain = context.createGain(); droneGain.gain.value = 0.025;
+      noise.connect(lowpass); lowpass.connect(gain); gain.connect(context.destination);
+      drone.connect(droneGain); droneGain.connect(context.destination);
+      noise.start(); drone.start();
+      audioRef[1]({ context, nodes: [noise, lowpass, gain, drone, droneGain] });
+      setAmbientOn(true);
+    } catch {
+      setAudioError("Ambient audio is unavailable in this browser.");
+    }
+  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -254,6 +300,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <div role="group" aria-label="Workspace view" className="flex rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
+              <button type="button" onClick={() => setView("board")} aria-pressed={view === "board"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "board" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>Board View</button>
+              <button type="button" onClick={() => setView("analytics")} aria-pressed={view === "analytics"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "analytics" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>📊 Executive Analytics</button>
+            </div>
             <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex items-center gap-2 rounded-xl border border-violet-300/70 bg-violet-50/80 px-3 py-2 text-xs font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200"><Sparkles className="h-3.5 w-3.5" />AI Project Builder</button>
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command palette" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-500 shadow-sm hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Command className="h-3.5 w-3.5" /><span>Ctrl K</span></button>
             <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:shadow-indigo-500/35 disabled:cursor-not-allowed disabled:opacity-50">
@@ -265,6 +315,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
               <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
               <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
+            <button type="button" aria-pressed={ambientOn} onClick={() => void toggleAmbientAudio()} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${ambientOn ? "border-violet-400 bg-violet-500/10 text-violet-700 shadow-[0_0_20px_rgba(139,92,246,0.22)] dark:text-violet-200" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Headphones className="h-3.5 w-3.5" />{ambientOn ? "Ambient On" : "Ambient Focus"}</button>
             {(userId || guestMode) && (
               <>
                 {!guestMode && <span className="hidden text-xs text-slate-500 sm:block">{email}</span>}
@@ -352,8 +403,9 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       </header>
 
       <main className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-6 sm:px-6">
+        {audioError && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{audioError}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
-        <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.035] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
+        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.035] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
           <Kpi icon={<Layers className="h-4 w-4" />} label="Total tasks" value={totalCards} tint="indigo" />
           <Kpi icon={<Target className="h-4 w-4" />} label="High priority" value={highPriorityTasks} tint="rose" />
           <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="Completed" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
@@ -361,9 +413,9 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
             <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Completion</span><span className="text-sm font-bold tabular-nums">{completion}%</span></div>
             <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div>
           </div>
-        </section>
+        </section>}
         {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
-        <DndContext
+        {view === "analytics" ? <ExecutiveAnalytics columns={columns} /> : <DndContext
           id="cadence-board-dnd"
           sensors={sensors}
           collisionDetection={closestCorners}
@@ -394,7 +446,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           <DragOverlay>
             {activeCard ? <CardSurface card={activeCard} isOverlay /> : null}
           </DragOverlay>
-        </DndContext>
+        </DndContext>}
       </main>
 
       {modalState && modalColumn && (
@@ -418,6 +470,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       )}
       {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} onStartTimer={() => setTimerRunning(true)} />
+      <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-600">Cadence Executive Workspace <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Built by Rohan Khan</footer>
     </div>
   );
 }
