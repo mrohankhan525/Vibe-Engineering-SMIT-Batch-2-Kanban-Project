@@ -27,20 +27,20 @@ const PRIORITY_STYLES: Record<
   low: {
     label: "Low",
     badgeClass:
-      "bg-teal-50 text-teal-700 ring-1 ring-teal-200/80 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/30",
-    dotClass: "bg-teal-500 dark:bg-teal-400",
+      "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30",
+    dotClass: "bg-emerald-500 dark:bg-emerald-400",
   },
   medium: {
     label: "Medium",
     badgeClass:
-      "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/30",
-    dotClass: "bg-indigo-500 dark:bg-indigo-400",
+      "bg-amber-50 text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30",
+    dotClass: "bg-amber-500 dark:bg-amber-400",
   },
   high: {
     label: "High",
     badgeClass:
-      "bg-amber-50 text-amber-800 ring-1 ring-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30",
-    dotClass: "bg-amber-500 dark:bg-amber-400",
+      "bg-rose-50 text-rose-700 ring-1 ring-rose-200/90 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30",
+    dotClass: "bg-rose-500 dark:bg-rose-400",
   },
 };
 
@@ -66,10 +66,10 @@ export function CardSurface({
 
   return (
     <div
-      className={`group relative flex flex-col gap-2.5 rounded-xl border bg-white p-3.5 transition-all dark:bg-slate-900 ${
+      className={`group relative flex flex-col gap-2.5 rounded-xl border bg-white/90 p-3.5 transition-all duration-200 dark:bg-slate-900/85 ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-slate-200/90 shadow-xs hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:hover:border-indigo-500/50"
+          : `border-slate-200/90 shadow-xs hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg dark:border-white/[0.08] dark:hover:border-indigo-400/40 ${card.priority === "high" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-500 before:shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-amber-400 before:shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-emerald-500 before:shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`
       }`}
     >
       <div className="flex items-center justify-between gap-2">

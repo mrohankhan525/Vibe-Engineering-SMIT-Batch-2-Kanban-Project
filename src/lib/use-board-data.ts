@@ -16,6 +16,43 @@ export function useBoardData(userId?: string) {
     setColumnsState((current) => typeof next === "function" ? next(current) : next);
   };
 
+  const populateDemoProject = async () => {
+    if (!userId || !supabase) {
+      setColumnsState(DEMO_COLUMNS);
+      return;
+    }
+
+    const { data: board, error: boardError } = await supabase
+      .from("boards").select("id").eq("owner_id", userId).single();
+    if (boardError) throw boardError;
+    const { data: existingColumns, error: columnsError } = await supabase
+      .from("board_columns").select("id,position").eq("board_id", board.id).order("position");
+    if (columnsError) throw columnsError;
+    if (!existingColumns || existingColumns.length !== 5) throw new Error("The board columns are not ready yet.");
+
+    const { data: existingCards, error: cardsError } = await supabase
+      .from("cards").select("id").in("column_id", existingColumns.map((column) => column.id)).limit(1);
+    if (cardsError) throw cardsError;
+    if (existingCards?.length) throw new Error("Demo tasks can only be added to an empty board.");
+
+    const { error: insertError } = await supabase.from("cards").insert(
+      DEMO_COLUMNS.flatMap((column, columnPosition) => column.cards.map((card, position) => ({
+        column_id: existingColumns.find((item) => item.position === columnPosition)!.id,
+        title: card.title,
+        details: card.details,
+        assignee: card.assignee,
+        priority: card.priority,
+        due_date: card.dueDate || null,
+        position,
+      }))),
+    );
+    if (insertError) throw insertError;
+    setColumnsState((current) => current.map((column, index) => ({
+      ...column,
+      cards: DEMO_COLUMNS[index].cards.map((card) => ({ ...card, id: `demo-${crypto.randomUUID()}` })),
+    })));
+  };
+
   useEffect(() => {
     if (!supabase || !userId) {
       setColumnsState(INITIAL_COLUMNS);
@@ -85,5 +122,26 @@ export function useBoardData(userId?: string) {
     return () => window.clearTimeout(timeout);
   }, [columns, loading, error, userId]);
 
-  return { columns, setColumns, loading, error };
+  return { columns, setColumns, loading, error, populateDemoProject };
 }
+
+const DEMO_COLUMNS: Column[] = [
+  { id: "demo-0", title: "Backlog", accent: "slate", cards: [
+    { id: "demo-a", title: "Map onboarding journey", details: "Document the first-session flow and identify activation drop-offs.", assignee: "Maya Chen", priority: "medium", dueDate: "2026-07-16" },
+    { id: "demo-b", title: "Define API error contract", details: "Align error codes and response shapes across public endpoints.", assignee: "Jordan Lee", priority: "low", dueDate: "2026-07-20" },
+  ] },
+  { id: "demo-1", title: "To Do", accent: "indigo", cards: [
+    { id: "demo-c", title: "Add workspace invitations", details: "Build invite links with role selection and clear expiry states.", assignee: "Avery Patel", priority: "high", dueDate: "2026-07-12" },
+    { id: "demo-d", title: "Create billing settings page", details: "Show plan, renewal date, and a link to manage payment details.", assignee: "Sam Rivera", priority: "medium", dueDate: "2026-07-18" },
+  ] },
+  { id: "demo-2", title: "In Progress", accent: "amber", cards: [
+    { id: "demo-e", title: "Ship activity feed", details: "Record key workspace events and render a paginated timeline.", assignee: "Maya Chen", priority: "high", dueDate: "2026-07-10" },
+    { id: "demo-f", title: "Improve search indexing", details: "Index task titles and descriptions for fast cross-board search.", assignee: "Jordan Lee", priority: "medium", dueDate: "2026-07-14" },
+  ] },
+  { id: "demo-3", title: "In Review", accent: "indigo", cards: [
+    { id: "demo-g", title: "Add keyboard navigation", details: "Review accessible shortcuts for moving between board columns.", assignee: "Avery Patel", priority: "low", dueDate: "2026-07-11" },
+  ] },
+  { id: "demo-4", title: "Done", accent: "teal", cards: [
+    { id: "demo-h", title: "Set up CI checks", details: "Run lint, type checks, and unit tests on every pull request.", assignee: "Sam Rivera", priority: "low", dueDate: "2026-07-08" },
+  ] },
+];

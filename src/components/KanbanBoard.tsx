@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { Layers, RotateCcw, Search, Users, X } from "lucide-react";
+import { CheckCircle2, Clock3, Layers, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -44,16 +44,30 @@ type ModalState =
 type KanbanBoardProps = { userId?: string; email?: string };
 
 export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
-  const { columns, setColumns, loading, error } = useBoardData(userId);
+  const { columns, setColumns, loading, error, populateDemoProject } = useBoardData(userId);
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [assigneeFilter, setAssigneeFilter] = useState("all");
+  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoMessage, setDemoMessage] = useState("");
+  const [celebration, setCelebration] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  useEffect(() => {
+    if (!timerRunning) return;
+    const interval = window.setInterval(() => setSecondsLeft((value) => {
+      if (value <= 1) { setTimerRunning(false); return 0; }
+      return value - 1;
+    }), 1000);
+    return () => window.clearInterval(interval);
+  }, [timerRunning]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -93,6 +107,9 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
     (sum, entry) => sum + entry.visibleCards.length,
     0
   );
+  const completedTasks = columns.find((column) => column.title.toLowerCase() === "done")?.cards.length ?? 0;
+  const highPriorityTasks = columns.reduce((total, column) => total + column.cards.filter((card) => card.priority === "high").length, 0);
+  const completion = totalCards ? Math.round((completedTasks / totalCards) * 100) : 0;
 
   if (loading) return <main className="p-10 text-center text-sm text-slate-500">Loading your board…</main>;
   if (error) return <main role="alert" className="p-10 text-center text-sm text-red-600">{error}</main>;
@@ -132,8 +149,24 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
     const overId = String(over.id);
 
     if (activeId !== overId) {
+      const target = columns.find((column) => column.id === overId)?.title ?? findColumnByCardId(columns, overId)?.column.title;
+      const source = findColumnByCardId(columns, activeId);
+      const movedIntoDone = target?.toLowerCase() === "done" && source?.column.title.toLowerCase() !== "done";
       setColumns((prev) => moveCard(prev, activeId, overId));
+      if (movedIntoDone) triggerCelebration();
     }
+  };
+
+  const triggerCelebration = () => {
+    setCelebration(true);
+    window.setTimeout(() => setCelebration(false), 1300);
+  };
+
+  const handlePopulateDemo = async () => {
+    setDemoBusy(true); setDemoMessage("");
+    try { await populateDemoProject(); }
+    catch (cause) { setDemoMessage(cause instanceof Error ? cause.message : "Could not add demo tasks."); }
+    finally { setDemoBusy(false); }
   };
 
   const handleRenameColumn = (columnId: string, nextTitle: string) => {
@@ -165,7 +198,7 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
     <div
       data-testid="kanban-app"
       data-theme={theme}
-      className={`${theme === "dark" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100`}
+      className={`${theme === "dark" ? "dark" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#090b13] dark:text-slate-100`}
     >
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -189,6 +222,15 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:shadow-indigo-500/35 disabled:cursor-not-allowed disabled:opacity-50">
+              <Sparkles className="h-3.5 w-3.5" />{demoBusy ? "Adding tasks…" : "Populate Demo Project"}
+            </button>
+            <div className="flex items-center gap-1 rounded-xl border border-slate-200/80 bg-white/70 px-2 py-1.5 text-xs shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04]">
+              <Clock3 className="mr-1 h-3.5 w-3.5 text-indigo-500" />
+              <span className="min-w-[38px] font-mono font-semibold tabular-nums">{String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:{String(secondsLeft % 60).padStart(2, "0")}</span>
+              <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
+              <button type="button" aria-label="Reset focus timer" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
+            </div>
             {userId && (
               <>
                 <span className="hidden text-xs text-slate-500 sm:block">{email}</span>
@@ -275,7 +317,18 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-6 sm:px-6">
+      <main className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-6 sm:px-6">
+        {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
+        <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.035] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
+          <Kpi icon={<Layers className="h-4 w-4" />} label="Total tasks" value={totalCards} tint="indigo" />
+          <Kpi icon={<Target className="h-4 w-4" />} label="High priority" value={highPriorityTasks} tint="rose" />
+          <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="Completed" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
+          <div className="rounded-2xl bg-slate-50/80 p-3.5 dark:bg-white/[0.035]">
+            <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Completion</span><span className="text-sm font-bold tabular-nums">{completion}%</span></div>
+            <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div>
+          </div>
+        </section>
+        {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
         <DndContext
           id="cadence-board-dnd"
           sensors={sensors}
@@ -331,4 +384,9 @@ export function KanbanBoard({ userId, email = "" }: KanbanBoardProps = {}) {
       )}
     </div>
   );
+}
+
+function Kpi({ icon, label, value, tint }: { icon: React.ReactNode; label: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" }) {
+  const colors = { indigo: "bg-indigo-500/10 text-indigo-500", rose: "bg-rose-500/10 text-rose-500", emerald: "bg-emerald-500/10 text-emerald-500" };
+  return <div className="flex items-center gap-3 rounded-2xl bg-slate-50/80 p-3.5 dark:bg-white/[0.035]"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span><span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span><span className="mt-0.5 block text-lg font-bold tracking-tight">{value}</span></span></div>;
 }
