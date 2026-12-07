@@ -92,6 +92,9 @@ export function AuthGate() {
         <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setMessage(""); }} className="mt-4 w-full text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300">
           {mode === "signin" ? "New to Vortex OS? Create an account" : "Already have an account? Sign in"}
         </button>
+        <p className="mt-6 border-t border-slate-200/70 pt-4 text-center text-[10px] font-medium tracking-wide text-slate-500 dark:border-white/10 dark:text-slate-400">
+          Engineered &amp; Owned by Rohan Khan <span className="mx-1">•</span> SMIT Vibe Engineering
+        </p>
       </form>
     </main>
   );
