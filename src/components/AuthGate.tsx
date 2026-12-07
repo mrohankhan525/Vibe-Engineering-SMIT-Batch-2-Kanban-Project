@@ -93,7 +93,7 @@ export function AuthGate() {
           {mode === "signin" ? "New to Vortex OS? Create an account" : "Already have an account? Sign in"}
         </button>
         <p className="mt-6 border-t border-slate-200/70 pt-4 text-center text-[10px] font-medium tracking-wide text-slate-500 dark:border-white/10 dark:text-slate-400">
-          Engineered &amp; Owned by Rohan Khan <span className="mx-1">•</span> SMIT Vibe Engineering
+          Engineered &amp; Owned by Mohammad Rohan <span className="mx-1">•</span> SMIT Vibe Engineering
         </p>
       </form>
     </main>

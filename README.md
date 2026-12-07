@@ -37,4 +37,4 @@ For cloud authentication and storage, configure the Supabase environment variabl
 
 ---
 
-**Built by Rohan Khan — SMIT Batch 2 (Vibe Engineering)**
+**Built by Mohammad Rohan — SMIT Batch 2 (Vibe Engineering)**
