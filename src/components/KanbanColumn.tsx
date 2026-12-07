@@ -12,23 +12,23 @@ import { KanbanCard } from "./KanbanCard";
 
 const ACCENT_DOT: Record<ColumnAccent, string> = {
   slate: "bg-slate-400 dark:bg-slate-400 dark:shadow-[0_0_10px_rgba(148,163,184,0.55)]",
-  indigo: "bg-indigo-600 dark:bg-indigo-400 dark:shadow-[0_0_10px_rgba(129,140,248,0.65)]",
+  indigo: "bg-blue-600 dark:bg-blue-400 dark:shadow-[0_0_10px_rgba(59,130,246,0.65)]",
   amber: "bg-orange-500 dark:bg-orange-400 dark:shadow-[0_0_10px_rgba(251,146,60,0.55)]",
   teal: "bg-teal-600 dark:bg-teal-400 dark:shadow-[0_0_10px_rgba(45,212,191,0.65)]",
 };
 
 const ACCENT_TOP_BAR: Record<ColumnAccent, string> = {
   slate: "from-sky-300 via-indigo-400 to-sky-300 shadow-[0_0_20px_rgba(56,189,248,0.65)]",
-  indigo: "from-indigo-400 via-violet-400 to-indigo-400 shadow-[0_0_20px_rgba(129,140,248,0.7)]",
+  indigo: "from-blue-400 via-blue-500 to-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.65)]",
   amber: "from-orange-300 via-rose-400 to-orange-300 shadow-[0_0_20px_rgba(251,146,60,0.5)]",
   teal: "from-teal-300 via-emerald-400 to-teal-300 shadow-[0_0_20px_rgba(45,212,191,0.65)]",
 };
 
 const COLUMN_BEAMS: Record<string, string> = {
-  "col-backlog": "from-sky-300 via-indigo-400 to-sky-300 shadow-[0_0_22px_rgba(56,189,248,0.7)]",
-  "col-todo": "from-indigo-400 via-violet-400 to-indigo-400 shadow-[0_0_22px_rgba(129,140,248,0.72)]",
-  "col-progress": "from-orange-300 via-rose-400 to-orange-300 shadow-[0_0_22px_rgba(251,146,60,0.55)]",
-  "col-review": "from-fuchsia-300 via-pink-400 to-fuchsia-300 shadow-[0_0_22px_rgba(232,121,249,0.65)]",
+  "col-backlog": "from-slate-200 via-blue-400 to-slate-200 shadow-[0_0_22px_rgba(59,130,246,0.55)]",
+  "col-todo": "from-blue-300 via-blue-500 to-sky-300 shadow-[0_0_22px_rgba(59,130,246,0.72)]",
+  "col-progress": "from-rose-300 via-red-500 to-rose-300 shadow-[0_0_22px_rgba(239,68,68,0.62)]",
+  "col-review": "from-rose-300 via-blue-400 to-rose-300 shadow-[0_0_22px_rgba(59,130,246,0.55)]",
   "col-done": "from-teal-300 via-emerald-400 to-teal-300 shadow-[0_0_22px_rgba(45,212,191,0.7)]",
 };
 
@@ -36,7 +36,7 @@ const ACCENT_BADGE: Record<ColumnAccent, string> = {
   slate:
     "bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
   indigo:
-    "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
+    "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
   amber:
     "bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300",
   teal: "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
@@ -109,7 +109,7 @@ export function KanbanColumn({
       className={`relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-2xl border transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white/90 after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:backdrop-blur-2xl ${
         isOver
           ? "border-indigo-400/70 bg-indigo-50/55 shadow-[0_18px_48px_-24px_rgba(99,102,241,0.55)] ring-2 ring-indigo-500/20 dark:border-indigo-400/50 dark:bg-indigo-950/35"
-          : "border-white/80 bg-white/40 shadow-[0_12px_34px_-28px_rgba(15,23,42,0.6)] hover:border-rose-200 dark:border-white/[0.08] dark:bg-[#0E1017]/90 dark:shadow-[0_14px_38px_-28px_rgba(0,0,0,0.9)] dark:hover:-translate-y-1 dark:hover:border-sky-300/30 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.12)]"
+          : "border-white/80 bg-white/40 shadow-[0_12px_34px_-28px_rgba(15,23,42,0.6)] hover:border-rose-200 dark:border-white/[0.08] dark:bg-[#0A1124]/92 dark:shadow-[0_14px_38px_-28px_rgba(0,0,0,0.9)] dark:hover:-translate-y-1 dark:hover:border-sky-300/30 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.12)]"
       }`}
     >
       <div aria-hidden="true" className={`h-[2px] w-full bg-gradient-to-r ${COLUMN_BEAMS[column.id] ?? ACCENT_TOP_BAR[column.accent]}`} />

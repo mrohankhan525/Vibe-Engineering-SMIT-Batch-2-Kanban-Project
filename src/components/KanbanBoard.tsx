@@ -69,7 +69,7 @@ type FocusFilter = "all" | "high" | "mine";
 const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
-  const [theme, setTheme] = useState<ThemeMode>("stealth");
+  const [theme, setTheme] = useState<ThemeMode>("spider");
   const [themeReady, setThemeReady] = useState(false);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
@@ -150,8 +150,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("cadence-theme");
-    if (savedTheme === "gold") setTheme("stealth");
-    else if (savedTheme && ["daylight", "midnight", "cyber", "stealth"].includes(savedTheme)) setTheme(savedTheme as ThemeMode);
+    if (savedTheme === "gold" || savedTheme === "stealth") setTheme("spider");
+    else if (savedTheme && ["daylight", "midnight", "cyber", "spider"].includes(savedTheme)) setTheme(savedTheme as ThemeMode);
     setThemeReady(true);
     const savedWorkspaces = window.localStorage.getItem(`cadence-workspaces-${userId ?? "guest"}`) ?? window.localStorage.getItem("cadence-workspaces");
     if (savedWorkspaces) {
@@ -391,15 +391,15 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       data-theme={theme}
       className={`${theme !== "daylight" ? "dark" : ""} relative isolate min-h-screen max-w-full overflow-x-hidden flex flex-col bg-transparent text-slate-900 transition-colors dark:text-slate-100`}
     >
-      <div aria-hidden="true" className="vortex-cosmic-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
-      {guestMode && <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-indigo-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
+      <div aria-hidden="true" className="vortex-cosmic-backdrop spider-tech-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
+      {guestMode && <div className="bg-gradient-to-r from-rose-600 via-blue-700 to-blue-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-blue-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
       {saveToast && (
         <div role="status" className="fixed right-5 top-5 z-[70] max-w-sm rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-medium text-rose-700 shadow-xl dark:border-rose-500/30 dark:bg-slate-900 dark:text-rose-300">
           {saveToast}
         </div>
       )}
       <header className="sticky top-0 z-30 bg-transparent px-3 pt-3">
-        <div className="mx-auto max-w-[1600px] overflow-visible rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-3 shadow-[0_16px_45px_-34px_rgba(15,23,42,0.55)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#080911]/90 dark:shadow-[0_18px_50px_-32px_rgba(0,0,0,0.9)] sm:px-4">
+        <div className="mx-auto max-w-[1600px] overflow-visible rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-3 shadow-[0_16px_45px_-34px_rgba(15,23,42,0.55)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#0A1124]/95 dark:shadow-[0_18px_50px_-32px_rgba(0,0,0,0.9)] sm:px-4">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
               <div className="flex min-w-0 items-center gap-3">
                 <VortexWordmark markClassName="h-11 w-11" />
@@ -457,7 +457,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       <main className="relative mx-auto flex w-full max-w-full flex-1 flex-col overflow-x-hidden px-4 py-6 sm:max-w-[1600px] sm:px-6">
         {voiceMessage && <p role="status" className="mb-3 text-xs text-rose-700 dark:text-rose-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
-        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl transition-all duration-300 sm:grid-cols-2 lg:grid-cols-4 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0E1017]/90 dark:backdrop-blur-2xl dark:shadow-[0_20px_80px_-35px_rgba(56,189,248,0.1)]">
+        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl transition-all duration-300 sm:grid-cols-2 lg:grid-cols-4 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/90 dark:backdrop-blur-2xl dark:shadow-[0_20px_80px_-35px_rgba(59,130,246,0.12)]">
           <Kpi icon={<Layers className="h-4 w-4" />} label="ACTIVE MISSIONS" subtitle="Across 5 execution stages" value={totalCards} tint="indigo" />
           <Kpi icon={<Target className="h-4 w-4" />} label="CRITICAL FOCUS" subtitle="Requires immediate attention" value={highPriorityTasks} tint="rose" />
           <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="SHIPPED & DONE" subtitle="Verified deliverables" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
@@ -521,14 +521,14 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
       {briefingOpen && <ExecutiveBriefing columns={columns} onClose={() => setBriefingOpen(false)} />}
       {notesOpen && <NotesDrawer notes={notes} onChange={setNotes} onClose={() => setNotesOpen(false)} onConvert={convertNoteToTask} />}
-      {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
+      {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-gradient-to-r from-rose-600 to-blue-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
       <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-500">
         <span>© 2026 Vortex OS</span><span className="mx-2 text-slate-300 dark:text-slate-700">•</span>
         <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/footer inline-flex items-center gap-1.5 rounded-full p-px align-middle transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
           <span className="rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-px shadow-[0_0_14px_rgba(139,92,246,0.2)] transition-shadow group-hover/footer:shadow-[0_0_18px_rgba(139,92,246,0.4)] dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm dark:bg-[#0b1020]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm dark:bg-[#0A1124]">
               <span className="text-slate-500 dark:text-slate-400">Crafted by</span>
               <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-sm font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
               <BadgeCheck aria-hidden="true" className="h-4 w-4 text-violet-500 dark:text-cyan-300" />
@@ -555,5 +555,5 @@ const DEMO_GUEST_COLUMNS: Column[] = [
 function Kpi({ icon, label, subtitle, value, tint, children }: { icon: React.ReactNode; label: string; subtitle: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" | "cyan"; children?: React.ReactNode }) {
   const colors = { indigo: "bg-rose-500/10 text-rose-600 dark:bg-rose-400/10 dark:text-rose-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300", cyan: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300" };
   const values = { indigo: "from-red-500 to-rose-600 dark:from-rose-200 dark:to-red-100", rose: "from-rose-600 to-red-500 dark:from-rose-200 dark:to-cyan-100", emerald: "from-emerald-600 to-cyan-500 dark:from-emerald-200 dark:to-cyan-100", cyan: "from-sky-600 to-cyan-500 dark:from-sky-100 dark:to-cyan-200" };
-  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0E1017]/90 dark:backdrop-blur-2xl dark:hover:border-sky-300/25 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.16)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
+  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/90 dark:backdrop-blur-2xl dark:hover:border-sky-300/25 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.16)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
 }

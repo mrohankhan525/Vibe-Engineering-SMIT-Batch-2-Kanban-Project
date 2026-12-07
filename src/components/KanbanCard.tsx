@@ -77,10 +77,10 @@ export function CardSurface({
           : "EXECUTION";
   return (
     <div
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0D0E12]/95 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
+      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/95 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-white/90 hover:-translate-y-0.5 hover:border-rose-300 hover:ring-1 hover:ring-rose-300/30 dark:hover:-translate-y-1 dark:hover:border-sky-400/40 dark:hover:bg-[#131620] dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.18)] dark:hover:ring-sky-300/15"
+          : "border-white/90 hover:-translate-y-0.5 hover:border-rose-300 hover:ring-1 hover:ring-rose-300/30 dark:hover:-translate-y-1 dark:hover:border-sky-400/40 dark:hover:bg-[#111B32] dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.18)] dark:hover:ring-sky-300/15"
       }`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-gradient-to-b from-rose-200 via-rose-500 to-rose-950 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-gradient-to-b from-orange-100 via-orange-400 to-rose-900 shadow-[0_0_12px_rgba(251,146,60,0.5)]" : "bg-gradient-to-b from-emerald-100 via-emerald-400 to-cyan-900 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
