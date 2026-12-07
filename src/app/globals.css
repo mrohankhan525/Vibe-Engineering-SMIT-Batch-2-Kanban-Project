@@ -374,6 +374,8 @@ html[data-theme="daylight"] section[aria-label="Project progress"] { color: #0F1
 html[data-theme="daylight"] .spider-kpi-value { color: #0F172A !important; background-image: none !important; -webkit-text-fill-color: #0F172A; }
 html[data-theme="daylight"] .vortex-logo { background: #fff; border-color: #CBD5E1; }
 html[data-theme="daylight"] .vortex-logo-aura { opacity: .35; }
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > button.text-left { color: #0F172A !important; }
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > p { color: #475569 !important; }
 
 html[data-theme="midnight"] .vortex-cosmic-backdrop,
 html[data-theme="midnight"] .spider-tech-backdrop { background-color: #050508; background-image: radial-gradient(ellipse at 85% 5%, rgb(245 158 11 / .07), transparent 38%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .035) .7px, transparent .9px); }
@@ -396,6 +398,13 @@ html[data-theme="cyber"] [data-testid^="column-"] > div:first-child { background
 html[data-theme="cyber"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { background: linear-gradient(90deg, #00F5D4, #FF2A85); }
 html[data-theme="cyber"] .spider-kpi-value { background-image: linear-gradient(110deg, #00F5D4, #FF2A85) !important; }
 html[data-theme="cyber"] .vortex-logo { background: #13092E; border-color: rgb(0 245 212 / .4); }
+
+html[data-theme="midnight"] [data-testid^="card-"] .spider-card-surface > button.text-left,
+html[data-theme="cyber"] [data-testid^="card-"] .spider-card-surface > button.text-left,
+html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface > button.text-left { color: #fff !important; }
+html[data-theme="midnight"] [data-testid^="card-"] .spider-card-surface > p,
+html[data-theme="cyber"] [data-testid^="card-"] .spider-card-surface > p { color: #CBD5E1 !important; }
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-web-accent { display: none; }
 
 @keyframes spider-boot-spin { to { transform: rotate(360deg); } }
 @keyframes spider-boot-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }

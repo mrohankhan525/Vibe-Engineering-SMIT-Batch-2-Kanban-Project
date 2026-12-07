@@ -3,17 +3,24 @@ import { useId } from "react";
 export function VortexLogo({ className = "h-11 w-11" }: { className?: string }) {
   const gradientId = useId().replaceAll(":", "");
   return (
-    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-2xl border ${className}`}>
-      <svg aria-hidden="true" viewBox="0 0 64 64" className="h-full w-full">
-        <defs><linearGradient id={`vortex-blade-${gradientId}`} x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop stopColor="var(--vortex-blade-start, #E62429)"/><stop offset="1" stopColor="var(--vortex-blade-end, #38BDF8)"/></linearGradient><radialGradient id={`vortex-core-${gradientId}`}><stop stopColor="white"/><stop offset=".35" stopColor="var(--vortex-blade-end, #38BDF8)"/><stop offset="1" stopColor="var(--vortex-blade-end, #38BDF8)" stopOpacity="0"/></radialGradient></defs>
-        <g fill={`url(#vortex-blade-${gradientId})`} stroke="rgba(255,255,255,.35)" strokeWidth=".7" strokeLinejoin="round">
-          <path d="M31 7C42 8 51 16 53 27c1 7-3 13-10 17 2-8-1-15-7-18-6-3-13-1-18 5-2-10 3-20 13-24Z"/>
-          <path d="M57 31C56 42 48 51 37 53c-7 1-13-3-17-10 8 2 15-1 18-7 3-6 1-13-5-18 10-2 20 3 24 13Z"/>
-          <path d="M33 57C22 56 13 48 11 37c-1-7 3-13 10-17-2 8 1 15 7 18 6 3 13 1 18-5 2 10-3 20-13 24Z"/>
-          <path d="M7 33C8 22 16 13 27 11c7-1 13 3 17 10-8-2-15 1-18 7-3 6-1 13 5 18-10 2-20-3-24-13Z"/>
-        </g>
-        <circle cx="32" cy="32" r="7.5" fill={`url(#vortex-core-${gradientId})`} className="vortex-core-pulse"/>
-        <circle cx="32" cy="32" r="2.1" fill="white"/>
+    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-xl border ${className}`}>
+      <svg aria-hidden="true" viewBox="0 0 42 42" className="h-full w-full p-[3px]">
+        <defs>
+          <linearGradient id={`vortex-blade-${gradientId}`} x1="5" y1="5" x2="37" y2="37" gradientUnits="userSpaceOnUse">
+            <stop stopColor="var(--vortex-blade-start, #E62429)" />
+            <stop offset="1" stopColor="var(--vortex-blade-end, #38BDF8)" />
+          </linearGradient>
+          <linearGradient id={`vortex-facet-${gradientId}`} x1="21" y1="6" x2="21" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stopColor="white" stopOpacity=".85" />
+            <stop offset=".52" stopColor="white" stopOpacity=".12" />
+            <stop offset="1" stopColor="#020617" stopOpacity=".5" />
+          </linearGradient>
+        </defs>
+        <path d="M5 7 13 9 21 27 29 9 37 7 24 34 21 37 18 34Z" fill={`url(#vortex-blade-${gradientId})`} stroke="rgba(255,255,255,.68)" strokeWidth=".7" strokeLinejoin="round" />
+        <path d="m5 7 8 2 8 18-5-4Z" fill={`url(#vortex-facet-${gradientId})`} opacity=".72" />
+        <path d="m37 7-8 2-8 18 5-4Z" fill="#020617" opacity=".28" />
+        <path d="M13 9 21 27 29 9" fill="none" stroke="white" strokeOpacity=".62" strokeWidth=".8" strokeLinejoin="round" />
+        <path d="m18 34 3-7 3 7-3 3Z" fill={`url(#vortex-blade-${gradientId})`} stroke="white" strokeOpacity=".6" strokeWidth=".55" />
       </svg>
       <span aria-hidden="true" className="vortex-logo-aura pointer-events-none absolute inset-0 rounded-2xl"/>
     </span>
