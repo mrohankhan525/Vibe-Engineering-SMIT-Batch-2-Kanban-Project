@@ -417,13 +417,13 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                   <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"/><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"/></span>
                   System Online
                 </span>
-                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/founder relative inline-flex items-center gap-1.5 rounded-full p-px text-[10px] transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
-                  <span aria-hidden="true" className="absolute -inset-px rounded-full bg-gradient-to-r from-cyan-400/75 via-violet-500/75 to-fuchsia-400/75 opacity-70 blur-[3px] transition-opacity group-hover/founder:opacity-100 data-[theme=gold]:from-amber-400/80 data-[theme=gold]:via-yellow-300/80 data-[theme=gold]:to-orange-500/80" />
-                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 p-px dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 dark:bg-[#0b1020]">
-                      <span className="text-slate-500 dark:text-slate-400">Built by</span>
-                      <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text font-extrabold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
-                      <BadgeCheck aria-hidden="true" className="h-3 w-3 text-violet-500 dark:text-cyan-300" />
+                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/founder relative inline-flex items-center gap-1.5 rounded-full p-px text-sm transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
+                  <span aria-hidden="true" className="absolute -inset-px rounded-full bg-gradient-to-r from-cyan-300 via-violet-400 to-fuchsia-300 opacity-90 blur-[4px] transition-opacity group-hover/founder:opacity-100 data-[theme=gold]:from-amber-300 data-[theme=gold]:via-yellow-300 data-[theme=gold]:to-orange-300" />
+                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-[1.5px] shadow-[0_0_16px_rgba(139,92,246,0.28)] dark:from-cyan-300 dark:via-violet-400 dark:to-fuchsia-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 dark:bg-[#0b1020]">
+                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Built by</span>
+                      <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-sm font-extrabold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
+                      <BadgeCheck aria-hidden="true" className="h-4 w-4 text-violet-500 dark:text-cyan-300" />
                     </span>
                   </span>
                 </a>
@@ -621,10 +621,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         <span>© 2026 Vortex OS</span><span className="mx-2 text-slate-300 dark:text-slate-700">•</span>
         <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/footer inline-flex items-center gap-1.5 rounded-full p-px align-middle transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
           <span className="rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-px shadow-[0_0_14px_rgba(139,92,246,0.2)] transition-shadow group-hover/footer:shadow-[0_0_18px_rgba(139,92,246,0.4)] dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 dark:bg-[#0b1020]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm dark:bg-[#0b1020]">
               <span className="text-slate-500 dark:text-slate-400">Created by</span>
-              <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
-              <BadgeCheck aria-hidden="true" className="h-3 w-3 text-violet-500 dark:text-cyan-300" />
+              <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-sm font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
+              <BadgeCheck aria-hidden="true" className="h-4 w-4 text-violet-500 dark:text-cyan-300" />
             </span>
           </span>
         </a>
