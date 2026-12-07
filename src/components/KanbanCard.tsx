@@ -65,25 +65,33 @@ export function CardSurface({
   const initials = getInitials(card.assignee);
   const priorityStyle = PRIORITY_STYLES[card.priority];
   const formattedDate = formatDueDate(card.dueDate);
+  const searchableCardText = `${card.title} ${card.details}`;
+  const category = /\b(ai|model|neural|prompt)\b/i.test(searchableCardText)
+    ? "AI ENGINE"
+    : /\b(architecture|infrastructure|system design)\b/i.test(searchableCardText)
+      ? "ARCHITECTURE"
+      : /\b(design|brand|visual|ux|interface)\b/i.test(searchableCardText)
+        ? "DESIGN"
+        : /\b(api|endpoint|backend|service)\b/i.test(searchableCardText)
+          ? "CORE API"
+          : "EXECUTION";
   return (
     <div
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0B0D18]/75 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
+      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0D0E12]/95 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:-translate-y-1 dark:hover:border-cyan-300/50 dark:hover:bg-[#131526] dark:hover:shadow-[0_12px_32px_-8px_rgba(99,102,241,0.28)] dark:hover:ring-cyan-300/20"
+          : "border-white/90 hover:-translate-y-0.5 hover:border-amber-300 hover:ring-1 hover:ring-amber-300/40 dark:hover:-translate-y-1 dark:hover:border-amber-400/40 dark:hover:bg-[#15130f] dark:hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.15)] dark:hover:ring-amber-300/15"
       }`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-gradient-to-b from-rose-200 via-rose-500 to-rose-950 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-gradient-to-b from-amber-100 via-amber-400 to-orange-900 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-gradient-to-b from-emerald-100 via-emerald-400 to-cyan-900 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
       <div className="relative z-[1] flex items-center justify-between gap-2">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${priorityStyle.dotClass}`}
-          />
-          {priorityStyle.label}
-        </span>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}>
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${priorityStyle.dotClass}`} />
+            {priorityStyle.label}
+          </span>
+          <span className="truncate rounded-full border border-slate-200/80 bg-slate-100/70 px-2 py-1 text-[8px] font-bold tracking-[0.12em] text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.035] dark:text-slate-400">{category}</span>
+        </div>
 
         <div className="flex items-center gap-0.5">
           {onEdit && (
@@ -95,7 +103,7 @@ export function CardSurface({
                 onEdit();
               }}
               aria-label={`Edit ${card.title}`}
-              className="rounded-lg p-1 text-slate-400 opacity-75 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 group-hover:opacity-100 dark:text-slate-500 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300"
+              className="rounded-lg p-1 text-slate-400 opacity-75 transition-colors hover:bg-amber-50 hover:text-amber-700 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-amber-500 group-hover:opacity-100 dark:text-slate-500 dark:hover:bg-amber-500/15 dark:hover:text-amber-200"
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -117,7 +125,7 @@ export function CardSurface({
         </div>
       </div>
 
-      <button type="button" onClick={onOpenDetails} className="relative z-[1] text-left text-[13px] font-semibold leading-relaxed tracking-[-0.01em] text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300">
+      <button type="button" onClick={onOpenDetails} className="relative z-[1] text-left text-[13px] font-semibold leading-relaxed tracking-[-0.01em] text-slate-900 hover:text-amber-700 dark:text-slate-100 dark:hover:text-amber-200">
         {card.title}
       </button>
 
@@ -157,7 +165,7 @@ export function CardSurface({
           </button>
         </div>
       </div>
-      {card.subtasks && card.subtasks.length > 0 && <div className="relative z-[1] flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
+      {card.subtasks && card.subtasks.length > 0 && <div className="relative z-[1] flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
     </div>
   );
 }

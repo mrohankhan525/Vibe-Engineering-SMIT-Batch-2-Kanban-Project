@@ -116,11 +116,11 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
   return (
     <section id="top" className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
       <div className="relative">
-        <div className="inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-violet-200">
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-amber-100/90">
           <Sparkles className="h-3.5 w-3.5 text-cyan-300" /> VORTEX OS <span className="text-slate-600">•</span> EXECUTIVE AI WORKSPACE
         </div>
         <h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
-          Command Your Vision.<br /><span className="bg-gradient-to-r from-slate-100 via-violet-200 to-cyan-200 bg-clip-text text-transparent">Ship With Precision.</span>
+          Command Your Vision.<br /><span className="bg-gradient-to-r from-[#FFF8E7] via-[#FBBF24] to-[#E9D5FF] bg-clip-text text-transparent">Ship With Precision.</span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
           An AI-native executive command center engineered for founders and builders—combining neural task orchestration, deep-focus soundscapes, and real-time velocity analytics.
@@ -176,6 +176,6 @@ function FeaturePill({ icon, label }: { icon: React.ReactNode; label: string }) 
 
 function CreatorCredit() {
   return <footer className="relative z-10 mx-auto mt-8 w-full max-w-7xl border-t border-white/[0.07] pt-5 text-center">
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-white/20 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300"/></a>
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-amber-200/25 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-amber-300"/></a>
   </footer>;
 }

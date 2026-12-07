@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, ChevronDown, Pause, Play, Volume2 } from "lucide-react";
+import { createPortal } from "react-dom";
+import { AudioLines, ChevronDown, Pause, Play, Volume2, X } from "lucide-react";
 
 const SOUNDS = [
   { id: "rain", name: "Soft Rain on Glass", note: "Warm filtered rain" },
@@ -12,6 +13,7 @@ const SOUNDS = [
 ] as const;
 type SoundId = (typeof SOUNDS)[number]["id"];
 type Engine = { context: AudioContext; master: GainNode; sources: AudioScheduledSourceNode[]; nodes: AudioNode[] };
+type PopoverPosition = { top: number; left: number; maxHeight: number };
 
 export function AmbientSoundStudio() {
   const [open, setOpen] = useState(false);
@@ -20,6 +22,20 @@ export function AmbientSoundStudio() {
   const [volume, setVolume] = useState(0.24);
   const [error, setError] = useState("");
   const engine = useRef<Engine | null>(null);
+  const anchorRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLElement>(null);
+  const [position, setPosition] = useState<PopoverPosition | null>(null);
+
+  const placePopover = () => {
+    const anchor = anchorRef.current;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const width = Math.min(352, window.innerWidth - 32);
+    const left = Math.max(16, Math.min(rect.left, window.innerWidth - width - 16));
+    const belowSpace = window.innerHeight - rect.bottom - 16;
+    const top = belowSpace > 220 ? rect.bottom + 8 : Math.max(16, rect.top - Math.min(500, window.innerHeight - 32) - 8);
+    setPosition({ top, left, maxHeight: Math.min(500, window.innerHeight - top - 16) });
+  };
 
   const stop = async () => {
     const current = engine.current;
@@ -36,10 +52,10 @@ export function AmbientSoundStudio() {
     setPlaying(false);
   };
 
-  const start = async (selected: SoundId = sound) => {
+  const start = async (selected: SoundId = sound, audioCtx?: AudioContext) => {
     setError("");
     try {
-      const context = new AudioContext();
+      const context = audioCtx ?? new AudioContext();
       await context.resume();
       const master = context.createGain();
       master.gain.setValueAtTime(0.0001, context.currentTime);
@@ -135,8 +151,38 @@ export function AmbientSoundStudio() {
 
   const chooseSound = async (id: SoundId) => {
     setSound(id);
-    if (playing) { await stop(); window.setTimeout(() => void start(id), 120); }
+    try {
+      // Resume in the track's click gesture to satisfy browser audio-unlock rules.
+      const audioCtx = new AudioContext();
+      await audioCtx.resume();
+      if (playing) await stop();
+      await start(id, audioCtx);
+    } catch {
+      setError("Audio could not start. Try again after interacting with the page.");
+      setPlaying(false);
+    }
   };
+
+  useEffect(() => {
+    if (!open) return;
+    placePopover();
+    const reposition = () => placePopover();
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!popoverRef.current?.contains(target) && !anchorRef.current?.contains(target)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("resize", reposition);
+    window.addEventListener("scroll", reposition, true);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("resize", reposition);
+      window.removeEventListener("scroll", reposition, true);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   useEffect(() => {
     const current = engine.current;
@@ -148,16 +194,16 @@ export function AmbientSoundStudio() {
     if (current) { current.sources.forEach((source) => { try { source.stop(); } catch { /* already stopped */ } }); void current.context.close(); }
   }, []);
 
-  return <div className="relative">
-    <button type="button" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((value) => !value)} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${playing ? "border-violet-400/30 bg-violet-500/10 text-violet-700 dark:text-violet-200" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}>
+  return <div className="relative z-50 shrink-0">
+    <button ref={anchorRef} type="button" aria-expanded={open} aria-haspopup="dialog" onClick={() => { if (!open) placePopover(); setOpen((value) => !value); }} className={`relative z-50 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${playing ? "border-amber-400/30 bg-amber-500/10 text-amber-700 dark:text-amber-200" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}>
       {playing ? <span className="sound-equalizer" aria-hidden="true"><i/><i/><i/><i/></span> : <AudioLines className="h-3.5 w-3.5" aria-hidden="true" />}
       <span>Ambient Studio</span><ChevronDown className="h-3 w-3 opacity-60" aria-hidden="true" />
     </button>
-    {open && <section role="dialog" aria-label="Ambient Sound Studio" className="absolute right-0 top-full z-[60] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#0b0c16]/95 p-4 text-slate-100 shadow-2xl shadow-black/40 backdrop-blur-xl">
-      <div className="mb-3 flex items-start justify-between gap-3"><div><h2 className="text-sm font-bold">Ambient Sound Studio</h2><p className="mt-1 text-[11px] text-slate-400">Procedural soundscapes, generated live</p></div><button type="button" onClick={() => void toggle()} aria-label={playing ? "Fade out ambient sound" : "Play ambient sound"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-400/10 text-violet-200 hover:bg-violet-400/20">{playing ? <Pause className="h-4 w-4"/> : <Play className="h-4 w-4"/>}</button></div>
-      <div className="space-y-1.5">{SOUNDS.map((item) => <button key={item.id} type="button" onClick={() => void chooseSound(item.id)} className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition ${sound === item.id ? "border-violet-300/25 bg-violet-400/[0.09]" : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.035]"}`}><span><span className="block text-xs font-semibold text-slate-200">{item.name}</span><span className="mt-0.5 block text-[10px] text-slate-500">{item.note}</span></span>{sound === item.id && playing && <span className="sound-equalizer" aria-label="Playing"><i/><i/><i/><i/></span>}</button>)}</div>
-      <label className="mt-4 flex items-center gap-3 border-t border-white/[0.08] pt-3"><Volume2 className="h-4 w-4 text-slate-400" aria-hidden="true"/><span className="text-[11px] font-medium text-slate-400">Volume</span><input aria-label="Ambient volume" type="range" min="0" max="0.6" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} className="h-1 flex-1 accent-violet-400"/><span className="w-8 text-right font-mono text-[10px] text-slate-500">{Math.round(volume / 0.6 * 100)}%</span></label>
+    {open && position && createPortal(<section ref={popoverRef} role="dialog" aria-label="Ambient Sound Studio" style={{ top: position.top, left: position.left, maxHeight: position.maxHeight }} className="fixed z-[9999] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-amber-200/15 bg-[#0b0c10]/[0.98] p-4 text-slate-100 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85),0_0_30px_rgba(245,158,11,0.08)] backdrop-blur-2xl">
+      <div className="mb-3 flex items-start justify-between gap-3"><div><h2 className="text-sm font-bold">Ambient Sound Studio</h2><p className="mt-1 text-[11px] text-slate-400">Procedural soundscapes, generated live</p></div><div className="flex gap-1.5"><button type="button" onClick={() => void toggle()} aria-label={playing ? "Mute ambient sound" : "Play ambient sound"} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-300/20 bg-amber-400/[0.08] text-amber-200 hover:bg-amber-400/[0.14]">{playing ? <Pause className="h-3.5 w-3.5"/> : <Play className="h-3.5 w-3.5"/>}</button><button type="button" onClick={() => setOpen(false)} aria-label="Close sound studio" className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-slate-400 hover:bg-white/[0.05] hover:text-white"><X className="h-3.5 w-3.5"/></button></div></div>
+      <div className="space-y-1.5">{SOUNDS.map((item) => <button key={item.id} type="button" onClick={() => void chooseSound(item.id)} className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3 py-2 text-left transition ${sound === item.id ? "border-amber-300/25 bg-amber-400/[0.07]" : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.035]"}`}><span><span className="block text-xs font-semibold text-slate-200">{item.name}</span><span className="mt-0.5 block text-[10px] text-slate-500">{item.note}</span></span>{sound === item.id && playing && <span className="sound-equalizer" aria-label="Playing"><i/><i/><i/><i/></span>}</button>)}</div>
+      <label className="mt-4 flex items-center gap-3 border-t border-white/[0.08] pt-3"><Volume2 className="h-4 w-4 text-slate-400" aria-hidden="true"/><span className="text-[11px] font-medium text-slate-400">Volume</span><input aria-label="Ambient volume" type="range" min="0" max="0.6" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} className="h-1 flex-1 accent-amber-400"/><span className="w-8 text-right font-mono text-[10px] text-slate-500">{Math.round(volume / 0.6 * 100)}%</span></label>
       {error && <p role="status" className="mt-3 text-[11px] text-amber-300">{error}</p>}
-    </section>}
+    </section>, document.body)}
   </div>;
 }
