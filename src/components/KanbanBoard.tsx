@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { BadgeCheck, CheckCircle2, Clock3, Command, Download, Headphones, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { BadgeCheck, CalendarDays, CheckCircle2, Clock3, Command, Download, FileText, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -41,6 +41,10 @@ import { CommandPalette } from "./CommandPalette";
 import { ExecutiveAnalytics } from "./ExecutiveAnalytics";
 import { CardDetailsDrawer } from "./CardDetailsDrawer";
 import { VortexMark } from "./VortexMark";
+import { AmbientSoundStudio } from "./AmbientSoundStudio";
+import { ExecutiveBriefing } from "./ExecutiveBriefing";
+import { TimelineView } from "./TimelineView";
+import { NotesDrawer } from "./NotesDrawer";
 
 type ModalState =
   | { mode: "create"; columnId: string }
@@ -59,6 +63,8 @@ type SpeechRecognitionLike = {
 };
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 type WorkspaceBoard = { id: string; name: string; columns: Column[] };
+type WorkspaceView = "board" | "analytics" | "timeline";
+type FocusFilter = "all" | "high" | "mine";
 
 const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
 
@@ -83,16 +89,19 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const [activeWorkspaceId, setActiveWorkspaceId] = useState("");
   const [workspaceName, setWorkspaceName] = useState("");
   const subtasksHydrated = useRef(false);
-  const [view, setView] = useState<"board" | "analytics">("board");
-  const [ambientOn, setAmbientOn] = useState(false);
-  const [audioError, setAudioError] = useState("");
-  const audioRef = useState<{ context: AudioContext; nodes: AudioNode[] } | null>(null);
+  const [view, setView] = useState<WorkspaceView>("board");
+  const [focusFilter, setFocusFilter] = useState<FocusFilter>("all");
+  const [briefingOpen, setBriefingOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [notesReadyKey, setNotesReadyKey] = useState("");
   const reportSaveError = (message: string) => {
     setSaveToast(`Could not save changes: ${message}`);
     window.setTimeout(() => setSaveToast(""), 5000);
   };
   const { columns: boardColumns, setColumns: setBoardColumns, loading, error, populateDemoProject } = useBoardData(userId, guestMode, reportSaveError);
   const columns = activeWorkspaceId ? workspaces.find((item) => item.id === activeWorkspaceId)?.columns ?? boardColumns : boardColumns;
+  const notesStorageKey = `vortex-notes-${userId ?? "guest"}-${activeWorkspaceId || "default"}`;
   const setColumns = (next: Column[] | ((current: Column[]) => Column[])) => {
     if (!activeWorkspaceId) { setBoardColumns(next); return; }
     setWorkspaces((current) => {
@@ -161,6 +170,17 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   }, [workspaces, userId, guestMode]);
 
   useEffect(() => {
+    if (!activeWorkspaceId) return;
+    setNotesReadyKey("");
+    setNotes(window.localStorage.getItem(notesStorageKey) ?? "");
+    setNotesReadyKey(notesStorageKey);
+  }, [notesStorageKey, activeWorkspaceId]);
+
+  useEffect(() => {
+    if (notesReadyKey === notesStorageKey) window.localStorage.setItem(notesStorageKey, notes);
+  }, [notes, notesReadyKey, notesStorageKey]);
+
+  useEffect(() => {
     if (!workspaces.length && boardColumns.length) {
       const initial = STARTER_WORKSPACES.map((name, index) => ({ id: `workspace-${userId}-${index}`, name, columns: index === 0 ? boardColumns : emptyWorkspaceColumns() }));
       setWorkspaces(initial); setActiveWorkspaceId(initial[0].id);
@@ -175,47 +195,6 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     }), 1000);
     return () => window.clearInterval(interval);
   }, [timerRunning]);
-
-  useEffect(() => () => {
-    const audio = audioRef[0];
-    audio?.nodes.forEach((node) => { try { node.disconnect(); } catch { /* already disconnected */ } });
-    void audio?.context.close();
-  }, []);
-
-  const toggleAmbientAudio = async () => {
-    setAudioError("");
-    if (ambientOn) {
-      const audio = audioRef[0];
-      audio?.nodes.forEach((node) => { try { node.disconnect(); } catch { /* already disconnected */ } });
-      await audio?.context.close();
-      audioRef[1](null);
-      setAmbientOn(false);
-      return;
-    }
-    try {
-      const context = new AudioContext();
-      const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
-      const channel = buffer.getChannelData(0);
-      let lastOut = 0;
-      for (let i = 0; i < channel.length; i++) {
-        const white = Math.random() * 2 - 1;
-        lastOut = (lastOut + 0.02 * white) / 1.02;
-        channel[i] = lastOut * 3.5;
-      }
-      const noise = context.createBufferSource(); noise.buffer = buffer; noise.loop = true;
-      const lowpass = context.createBiquadFilter(); lowpass.type = "lowpass"; lowpass.frequency.value = 320;
-      const gain = context.createGain(); gain.gain.value = 0.12;
-      const drone = context.createOscillator(); drone.type = "sine"; drone.frequency.value = 55;
-      const droneGain = context.createGain(); droneGain.gain.value = 0.025;
-      noise.connect(lowpass); lowpass.connect(gain); gain.connect(context.destination);
-      drone.connect(droneGain); droneGain.connect(context.destination);
-      noise.start(); drone.start();
-      audioRef[1]({ context, nodes: [noise, lowpass, gain, drone, droneGain] });
-      setAmbientOn(true);
-    } catch {
-      setAudioError("Ambient audio is unavailable in this browser.");
-    }
-  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -239,13 +218,17 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
     : null;
 
   const assignees = getUniqueAssignees(columns);
-  const isFiltering =
-    searchQuery.trim().length > 0 || assigneeFilter !== "all";
-
-  const filteredColumns = columns.map((column) => ({
-    column,
-    visibleCards: filterCards(column.cards, searchQuery, assigneeFilter),
-  }));
+  const isFiltering = searchQuery.trim().length > 0 || assigneeFilter !== "all" || focusFilter !== "all";
+  const focusAliases = [email.toLowerCase(), email.toLowerCase().split("@")[0]].filter(Boolean);
+  const filteredColumns = columns.map((column) => {
+    let visibleCards = filterCards(column.cards, searchQuery, assigneeFilter);
+    if (focusFilter === "high") visibleCards = visibleCards.filter((card) => card.priority === "high");
+    if (focusFilter === "mine") visibleCards = visibleCards.filter((card) => {
+      const owner = card.assignee.toLowerCase();
+      return focusAliases.length ? focusAliases.some((alias) => owner.includes(alias)) : owner === "unassigned";
+    });
+    return { column, visibleCards };
+  });
 
   const totalCards = columns.reduce(
     (sum, column) => sum + column.cards.length,
@@ -389,6 +372,13 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const handleClearFilters = () => {
     setSearchQuery("");
     setAssigneeFilter("all");
+    setFocusFilter("all");
+  };
+
+  const convertNoteToTask = (title: string) => {
+    const todo = columns.find((column) => /to do/i.test(column.title)) ?? columns[0];
+    if (!todo) return;
+    setColumns((current) => addCard(current, todo.id, { title, details: "Added from workspace notes.", assignee: email || "Unassigned", priority: "medium", dueDate: "" }));
   };
 
   return (
@@ -404,8 +394,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           {saveToast}
         </div>
       )}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <header className="sticky top-0 z-30 bg-transparent px-3 pt-3">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-3 shadow-[0_16px_45px_-34px_rgba(15,23,42,0.55)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#080911]/90 dark:shadow-[0_18px_50px_-32px_rgba(0,0,0,0.9)] sm:px-5">
           <div className="flex items-center gap-3">
             <VortexMark className="h-11 w-11" />
             <div>
@@ -437,9 +427,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
               <button type="button" aria-label="Create workspace" onClick={() => setWorkspaceName("New Workspace")} className="rounded-md px-1.5 text-sm font-bold text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-white/10">+</button>
             </div>
             <div role="group" aria-label="Workspace view" className="flex rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
-              <button type="button" onClick={() => setView("board")} aria-pressed={view === "board"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "board" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>Board View</button>
-              <button type="button" onClick={() => setView("analytics")} aria-pressed={view === "analytics"} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === "analytics" ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>📊 Executive Analytics</button>
+              {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${view === id ? "bg-white text-indigo-600 shadow-sm dark:bg-slate-800 dark:text-indigo-300" : "text-slate-500 hover:text-slate-900 dark:text-slate-400"}`}>{label}</button>)}
             </div>
+            <button type="button" onClick={() => setBriefingOpen(true)} className="inline-flex items-center gap-1.5 rounded-xl border border-violet-300/50 bg-violet-50/70 px-2.5 py-2 text-xs font-semibold text-violet-700 transition hover:bg-violet-100 dark:border-violet-300/15 dark:bg-violet-400/[0.06] dark:text-violet-200 dark:hover:bg-violet-400/10"><Sparkles className="h-3.5 w-3.5"/>Briefing</button>
+            <button type="button" onClick={() => setNotesOpen(true)} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.07]"><FileText className="h-3.5 w-3.5"/>Notes</button>
             <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex items-center gap-2 rounded-xl border border-violet-300/70 bg-violet-50/80 px-3 py-2 text-xs font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200"><Sparkles className="h-3.5 w-3.5" />AI Project Builder</button>
             <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Download className="h-3.5 w-3.5" />Export CSV Report</button>
             <button type="button" onClick={startVoiceTask} aria-label={isListening ? "Listening for a task" : "Create task by voice"} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${isListening ? "animate-pulse border-rose-400 bg-rose-500/10 text-rose-600" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Mic className="h-3.5 w-3.5" />{isListening ? "Listening…" : "Voice task"}</button>
@@ -453,13 +444,16 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
               <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
               <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
             </div>
-            <button type="button" aria-pressed={ambientOn} onClick={() => void toggleAmbientAudio()} className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${ambientOn ? "border-violet-400 bg-violet-500/10 text-violet-700 shadow-[0_0_20px_rgba(139,92,246,0.22)] dark:text-violet-200" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Headphones className="h-3.5 w-3.5" />{ambientOn ? "Ambient On" : "Ambient Focus"}</button>
+            <AmbientSoundStudio />
             {(userId || guestMode) && (
               <>
                 {!guestMode && <span className="hidden text-xs text-slate-500 sm:block">{email}</span>}
                 <button type="button" onClick={() => guestMode ? onExitGuest?.() : void supabase?.auth.signOut()} className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900">{guestMode ? "Exit preview" : "Sign out"}</button>
               </>
             )}
+            <div role="group" aria-label="Quick focus filters" className="flex items-center rounded-xl border border-slate-200 bg-white/60 p-1 dark:border-white/10 dark:bg-white/[0.035]">
+              {([["all", "All"], ["high", "High priority"], ["mine", "My focus"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setFocusFilter(id)} aria-pressed={focusFilter === id} className={`rounded-lg px-2 py-1.5 text-[10px] font-semibold transition ${focusFilter === id ? "bg-white text-indigo-600 shadow-sm dark:bg-white/10 dark:text-cyan-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"}`}>{label}</button>)}
+            </div>
             <div className="relative">
               <Search
                 aria-hidden="true"
@@ -541,7 +535,6 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       </header>
 
       <main className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-6 sm:px-6">
-        {audioError && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{audioError}</p>}
         {voiceMessage && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
         {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
@@ -554,7 +547,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           </div>
         </section>}
         {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
-        {view === "analytics" ? <ExecutiveAnalytics columns={columns} onExport={exportCsv} /> : <DndContext
+        {view === "analytics" ? <ExecutiveAnalytics columns={columns} onExport={exportCsv} /> : view === "timeline" ? <TimelineView columns={columns} onOpenCard={(card) => setDetailCardId(card.id)} /> : <DndContext
           id="cadence-board-dnd"
           sensors={sensors}
           collisionDetection={closestCorners}
@@ -609,6 +602,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         />
       )}
       {builderOpen && <AiProjectBuilder onClose={() => setBuilderOpen(false)} onBuild={buildProject} />}
+      {briefingOpen && <ExecutiveBriefing columns={columns} onClose={() => setBriefingOpen(false)} />}
+      {notesOpen && <NotesDrawer notes={notes} onChange={setNotes} onClose={() => setNotesOpen(false)} onConvert={convertNoteToTask} />}
       {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
