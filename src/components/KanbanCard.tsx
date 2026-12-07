@@ -27,14 +27,14 @@ const PRIORITY_STYLES: Record<
   low: {
     label: "Low",
     badgeClass:
-      "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/40 dark:shadow-[0_0_12px_rgba(16,185,129,0.16)]",
-    dotClass: "bg-emerald-500 dark:bg-emerald-400",
+      "bg-slate-100 text-slate-700 ring-1 ring-slate-200/80 dark:bg-white/10 dark:text-slate-200 dark:ring-white/20",
+    dotClass: "bg-slate-500 dark:bg-slate-200",
   },
   medium: {
     label: "Medium",
     badgeClass:
-      "bg-orange-50 text-orange-800 ring-1 ring-orange-200/80 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-400/40 dark:shadow-[0_0_12px_rgba(251,146,60,0.14)]",
-    dotClass: "bg-orange-500 dark:bg-orange-400",
+      "bg-blue-50 text-blue-800 ring-1 ring-blue-200/80 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/40 dark:shadow-[0_0_12px_rgba(59,130,246,0.2)]",
+    dotClass: "bg-blue-500 dark:bg-blue-400",
   },
   high: {
     label: "High",
@@ -77,12 +77,13 @@ export function CardSurface({
           : "EXECUTION";
   return (
     <div
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/95 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
+      className={`spider-card-surface group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/95 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
           : "border-white/90 hover:-translate-y-0.5 hover:border-rose-300 hover:ring-1 hover:ring-rose-300/30 dark:hover:-translate-y-1 dark:hover:border-sky-400/40 dark:hover:bg-[#111B32] dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.18)] dark:hover:ring-sky-300/15"
       }`}
     >
+      <span aria-hidden="true" className="spider-card-ticks" />
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-gradient-to-b from-rose-200 via-rose-500 to-rose-950 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-gradient-to-b from-orange-100 via-orange-400 to-rose-900 shadow-[0_0_12px_rgba(251,146,60,0.5)]" : "bg-gradient-to-b from-emerald-100 via-emerald-400 to-cyan-900 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
       <div className="relative z-[1] flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -211,7 +212,7 @@ export function KanbanCard({
       style={style}
       data-testid={`card-${card.id}`}
       {...listeners}
-      className={`cursor-grab touch-none rounded-xl active:cursor-grabbing ${
+      className={`relative cursor-grab touch-none rounded-xl active:cursor-grabbing ${
         isDragging ? "opacity-35" : "opacity-100"
       }`}
     >

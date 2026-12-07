@@ -14,13 +14,13 @@ body {
 }
 
 html {
-  --vortex-canvas: #060B19;
+  --vortex-canvas: #06122E;
   color-scheme: light;
   background-color: var(--vortex-canvas) !important;
 }
 
 html.dark {
-  --vortex-canvas: #060B19;
+  --vortex-canvas: #06122E;
   color-scheme: dark;
 }
 
@@ -31,7 +31,7 @@ body {
 }
 
 html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
-html[data-theme="spider"] { --vortex-canvas: #071430; }
+html[data-theme="amazing"] { --vortex-canvas: #06122E; }
 html[data-theme="midnight"] { --vortex-canvas: #060609; }
 html[data-theme="cyber"] { --vortex-canvas: #07111b; }
 
@@ -64,13 +64,13 @@ html[data-theme="cyber"] .vortex-cosmic-backdrop {
   background-size: auto, auto, auto, 26px 26px, 52px 52px, 52px 52px;
 }
 
-html[data-theme="spider"] .vortex-cosmic-backdrop {
-  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .24), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(29 78 216 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
+html[data-theme="amazing"] .vortex-cosmic-backdrop {
+  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .25), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(37 99 235 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
   background-size: auto, auto, 30px 30px;
 }
 
 .spider-tech-backdrop {
-  background-color: #071430;
+  background-color: #06122E;
 }
 
 [data-theme="cyber"] header,
@@ -79,16 +79,16 @@ html[data-theme="spider"] .vortex-cosmic-backdrop {
   box-shadow: 0 0 28px rgb(6 182 212 / 0.06);
 }
 
-html[data-theme="spider"] [data-testid="kanban-app"] header { background-color: rgb(10 25 58 / .96); }
-html[data-theme="spider"] [data-testid^="column-"] { background-color: rgb(10 25 58 / .85); border-color: rgb(125 211 252 / .2); }
-html[data-theme="spider"] [data-testid="column-col-backlog"] [data-testid^="card-"]::after,
-html[data-theme="spider"] [data-testid="column-col-progress"] [data-testid^="card-"]::after,
-html[data-theme="spider"] [data-testid="column-col-done"] [data-testid^="card-"]::after { background-image: linear-gradient(90deg, transparent, rgb(59 130 246 / .75), transparent) !important; }
-html[data-theme="spider"] [data-testid="column-col-todo"] [data-testid^="card-"]::after,
-html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-"]::after { background-image: linear-gradient(90deg, transparent, rgb(239 68 68 / .68), transparent) !important; }
+html[data-theme="amazing"] [data-testid="kanban-app"] header { background-color: rgb(11 30 72 / .9); }
+html[data-theme="amazing"] [data-testid^="column-"] { background-color: rgb(11 30 72 / .85); border-color: rgb(125 211 252 / .2); }
+html[data-theme="amazing"] [data-testid="column-col-backlog"] [data-testid^="card-"] .spider-card-surface::after,
+html[data-theme="amazing"] [data-testid="column-col-progress"] [data-testid^="card-"] .spider-card-surface::after,
+html[data-theme="amazing"] [data-testid="column-col-done"] [data-testid^="card-"] .spider-card-surface::after { background-image: linear-gradient(90deg, transparent, rgb(59 130 246 / .75), transparent) !important; }
+html[data-theme="amazing"] [data-testid="column-col-todo"] [data-testid^="card-"] .spider-card-surface::after,
+html[data-theme="amazing"] [data-testid="column-col-review"] [data-testid^="card-"] .spider-card-surface::after { background-image: linear-gradient(90deg, transparent, rgb(239 68 68 / .68), transparent) !important; }
 
 .spider-tech-backdrop {
-  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .24), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(29 78 216 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
+  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .25), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(37 99 235 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
   background-size: auto, auto, 30px 30px;
 }
 
@@ -102,14 +102,17 @@ html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-
   isolation: isolate;
   background-color: #060B19 !important;
   background-image:
-    radial-gradient(ellipse at 18% 100%, rgb(239 68 68 / 0.18), transparent 40%),
-    radial-gradient(ellipse at 88% 12%, rgb(59 130 246 / 0.21), transparent 38%),
+    radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / 0.25), transparent 42%),
+    radial-gradient(ellipse at 100% 48%, rgb(29 78 216 / 0.3), transparent 44%),
     radial-gradient(ellipse at center, transparent 18%, rgb(3 7 18 / 0.38) 72%, #060B19 112%),
     radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.1) 0.7px, transparent 0.9px);
   background-size: auto, auto, auto, 28px 28px;
 }
 
-.spider-web-backdrop { z-index: 1; color: #CBD5E1; opacity: 0.08; }
+.spider-web-backdrop { z-index: 1; color: #CBD5E1; opacity: 1; }
+.auth-spider-emblem { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(28vw, 360px); height: min(44vh, 420px); transform: translateY(-50%); color: #fff; opacity: .04; pointer-events: none; }
+.spider-signature-badge { border: 1px solid rgb(239 68 68 / .4); background: rgb(11 30 72 / .9); box-shadow: 0 0 16px rgb(230 36 41 / .28), inset 0 1px rgb(255 255 255 / .08); color: #fff; }
+.spider-signature-badge:hover { border-color: rgb(248 113 113 / .72); box-shadow: 0 0 20px rgb(230 36 41 / .38), 0 0 16px rgb(37 99 235 / .16), inset 0 1px rgb(255 255 255 / .1); }
 
 .auth-landing::before,
 .auth-landing::after {
@@ -128,7 +131,7 @@ html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-
 .auth-landing::before {
   top: -20rem;
   right: 2%;
-  background: radial-gradient(circle, rgb(59 130 246 / 0.38), rgb(37 99 235 / 0.13) 42%, transparent 70%);
+  background: radial-gradient(circle, rgb(29 78 216 / 0.38), rgb(29 78 216 / 0.13) 42%, transparent 70%);
 }
 
 .auth-landing::after {
@@ -284,13 +287,13 @@ html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-
   .auth-shimmer::after { transition: none; }
 }
 
-[data-theme="spider"] header,
-[data-theme="spider"] [data-testid^="column-"] {
+[data-theme="amazing"] header,
+[data-theme="amazing"] [data-testid^="column-"] {
   border-color: rgb(148 163 184 / 0.14);
 }
 
-[data-theme="spider"] [data-testid="kanban-app"] h1,
-[data-theme="spider"] [data-testid="kanban-app"] h2 {
+[data-theme="amazing"] [data-testid="kanban-app"] h1,
+[data-theme="amazing"] [data-testid="kanban-app"] h2 {
   text-shadow: 0 0 18px rgb(59 130 246 / 0.12);
 }
 
@@ -313,12 +316,27 @@ html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-
   background: rgba(100, 116, 139, 0.45);
 }
 
-.spider-web-workspace { position: fixed; inset: 0; z-index: -5; width: 100%; height: 100%; color: rgb(255 255 255 / .10); pointer-events: none; }
-.spider-emblem-watermark { position: fixed; z-index: -4; top: 50%; left: 50%; width: min(54vw, 680px); height: min(70vh, 680px); transform: translate(-50%, -50%); color: #fff; opacity: .04; pointer-events: none; }
-html[data-theme="spider"] [data-testid^="card-"] { background-color: rgb(16 38 84 / .9); border-color: rgb(255 255 255 / .15); }
-html[data-theme="spider"] [data-testid^="card-"]:hover { border-color: #E62429; box-shadow: 0 0 25px rgb(230 36 41 / .45); }
-html[data-theme="spider"] [data-testid^="card-"] > p { color: #E2E8F0; }
-html[data-theme="spider"] [data-testid="kanban-app"] [data-testid^="card-"]::before { position: absolute; z-index: 2; top: 16px; bottom: 16px; left: 0; width: 3px; border-radius: 0 999px 999px 0; background: #E62429; box-shadow: 0 0 12px rgb(230 36 41 / .5); content: ""; pointer-events: none; }
-html[data-theme="spider"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div { position: relative; overflow: hidden; border-color: rgb(255 255 255 / .15); background-color: rgb(13 33 77 / .85); }
-html[data-theme="spider"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { position: absolute; top: 0; left: 12px; right: 12px; height: 2px; border-radius: 999px; background: #E62429; content: ""; }
-html[data-theme="spider"] .spider-kpi-value { background-image: linear-gradient(110deg, #fff, #e2e8f0) !important; }
+.spider-web-workspace { position: fixed; inset: 0; z-index: -5; width: 100%; height: 100%; color: rgb(255 255 255 / .11); pointer-events: none; }
+.spider-emblem-watermark { position: fixed; z-index: -4; top: 50%; left: 50%; width: min(54vw, 680px); height: min(70vh, 680px); transform: translate(-50%, -50%); color: #fff; opacity: .05; pointer-events: none; }
+html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface { background-color: rgb(15 39 92 / .9); border-color: rgb(255 255 255 / .15); }
+html[data-theme="amazing"] [data-testid^="card-"]:hover .spider-card-surface { border-color: #E62429; box-shadow: 0 0 28px rgb(230 36 41 / .45); transform: translateY(-.25rem); }
+html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface > p { color: #E2E8F0; }
+html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface > button.text-left { color: #fff; }
+html[data-theme="amazing"] [data-testid^="column-"] h2 { color: #fff; }
+html[data-theme="amazing"] [data-testid="kanban-app"] [data-testid^="card-"] .spider-card-surface::before { position: absolute; z-index: 2; top: 16px; bottom: 16px; left: 0; width: 3px; border-radius: 0 999px 999px 0; background: #E62429; box-shadow: 0 0 12px rgb(230 36 41 / .5); content: ""; pointer-events: none; }
+html[data-theme="amazing"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div { position: relative; overflow: hidden; border-color: rgb(255 255 255 / .15); background-color: rgb(11 30 72 / .85); }
+html[data-theme="amazing"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { position: absolute; top: 0; left: 12px; right: 12px; height: 2px; border-radius: 999px; background: #E62429; content: ""; }
+html[data-theme="amazing"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div > div > span > span:first-child { color: #fff; }
+html[data-theme="amazing"] .spider-kpi-value { background-image: linear-gradient(110deg, #fff, #e2e8f0) !important; }
+
+html[data-theme="amazing"] [data-testid^="column-"] > div:first-child { background-image: linear-gradient(90deg, transparent, #E62429 15%, #E62429 80%, transparent) !important; }
+html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface .spider-card-ticks { position: absolute; inset: 8px; z-index: 1; background: linear-gradient(#E62429,#E62429) left top/14px 1px, linear-gradient(#E62429,#E62429) left top/1px 14px, linear-gradient(#1D4ED8,#1D4ED8) right top/14px 1px, linear-gradient(#1D4ED8,#1D4ED8) right top/1px 14px, linear-gradient(#1D4ED8,#1D4ED8) left bottom/14px 1px, linear-gradient(#1D4ED8,#1D4ED8) left bottom/1px 14px, linear-gradient(#E62429,#E62429) right bottom/14px 1px, linear-gradient(#E62429,#E62429) right bottom/1px 14px; background-repeat: no-repeat; opacity: .7; pointer-events: none; }
+.spider-boot-screen { isolation: isolate; background: radial-gradient(ellipse at 15% 15%, rgb(230 36 41 / .17), transparent 38%), radial-gradient(ellipse at 85% 80%, rgb(37 99 235 / .24), transparent 42%), #06112B; }
+.spider-boot-web { z-index: -1; opacity: .22; background-image: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 14.7deg, rgb(255 255 255 / .16) 14.8deg 15deg), radial-gradient(circle at center, transparent 0 80px, rgb(255 255 255 / .12) 81px 82px, transparent 83px 160px, rgb(255 255 255 / .1) 161px 162px, transparent 163px 260px); mask-image: radial-gradient(ellipse at center, #000 4%, transparent 75%); }
+.spider-boot-orbit { background: radial-gradient(circle, rgb(6 17 43 / .8) 52%, transparent 54%); }
+.spider-boot-ring { background: conic-gradient(from 0deg, transparent 0 10%, #E62429 23%, #38BDF8 54%, #1D4ED8 72%, transparent 88% 100%); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: spider-boot-spin 3.4s linear infinite; }
+.spider-boot-laser { background: linear-gradient(90deg, #E62429, #EF4444 35%, #38BDF8 72%, #1D4ED8); box-shadow: 0 0 12px rgb(56 189 248 / .75); animation: spider-boot-progress 1.8s ease-in-out infinite; }
+.spider-boot-track { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+@keyframes spider-boot-spin { to { transform: rotate(360deg); } }
+@keyframes spider-boot-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .spider-boot-ring, .spider-boot-laser { animation: none; } }

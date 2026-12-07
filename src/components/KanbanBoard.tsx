@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { BadgeCheck, CalendarDays, CheckCircle2, Clock3, Command, Download, FileText, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Command, Download, FileText, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -40,7 +40,7 @@ import { AiProjectBuilder } from "./AiProjectBuilder";
 import { CommandPalette } from "./CommandPalette";
 import { ExecutiveAnalytics } from "./ExecutiveAnalytics";
 import { CardDetailsDrawer } from "./CardDetailsDrawer";
-import { VortexWordmark } from "./VortexMark";
+import { CraftedByBadge, VortexLogo, VortexWordmark } from "./VortexMark";
 import { AmbientSoundStudio } from "./AmbientSoundStudio";
 import { ExecutiveBriefing } from "./ExecutiveBriefing";
 import { TimelineView } from "./TimelineView";
@@ -66,10 +66,10 @@ type WorkspaceBoard = { id: string; name: string; columns: Column[] };
 type WorkspaceView = "board" | "analytics" | "timeline";
 type FocusFilter = "all" | "high" | "mine";
 
-const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
+const STARTER_WORKSPACES = ["Rohan's Workspace", "Marketing Sprint", "Personal Goals"];
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
-  const [theme, setTheme] = useState<ThemeMode>("spider");
+  const [theme, setTheme] = useState<ThemeMode>("amazing");
   const [themeReady, setThemeReady] = useState(false);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
@@ -113,6 +113,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       return updated;
     });
   };
+  const updateTheme = (nextTheme: ThemeMode) => {
+    window.localStorage.setItem("vortex-theme-explicit", "true");
+    setTheme(nextTheme);
+  };
 
   useEffect(() => {
     if (loading || subtasksHydrated.current || !columns.length) return;
@@ -150,14 +154,22 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("cadence-theme");
-    if (savedTheme === "gold" || savedTheme === "stealth") setTheme("spider");
-    else if (savedTheme && ["daylight", "midnight", "cyber", "spider"].includes(savedTheme)) setTheme(savedTheme as ThemeMode);
+    const hasExplicitTheme = window.localStorage.getItem("vortex-theme-explicit") === "true";
+    if (hasExplicitTheme && savedTheme && ["daylight", "midnight", "cyber", "amazing"].includes(savedTheme)) setTheme(savedTheme as ThemeMode);
+    else setTheme("amazing");
     setThemeReady(true);
     const savedWorkspaces = window.localStorage.getItem(`cadence-workspaces-${userId ?? "guest"}`) ?? window.localStorage.getItem("cadence-workspaces");
     if (savedWorkspaces) {
       try {
         const parsed = JSON.parse(savedWorkspaces) as WorkspaceBoard[];
-        if (parsed.length) { setWorkspaces(parsed); setActiveWorkspaceId(parsed[0].id); return; }
+        if (parsed.length) {
+          const normalized = parsed.map((workspace, index) => index === 0 && workspace.name === "Product Launch" && (workspace.id === "workspace-0" || workspace.id === `workspace-${userId}-0`)
+            ? { ...workspace, name: "Rohan's Workspace" }
+            : workspace);
+          setWorkspaces(normalized);
+          setActiveWorkspaceId(normalized[0].id);
+          return;
+        }
       } catch { window.localStorage.removeItem("cadence-workspaces"); }
     }
     if (!userId && !guestMode) {
@@ -248,7 +260,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   const detailLocation = detailCardId ? findColumnByCardId(columns, detailCardId) : null;
   const detailCard = detailLocation?.column.cards.find((card) => card.id === detailCardId) ?? null;
 
-  if (loading) return <main className="p-10 text-center text-sm text-slate-500">Loading your board…</main>;
+  if (loading) return <SpiderBootScreen />;
   if (error) return <main role="alert" className="p-10 text-center text-sm text-red-600">{error}</main>;
 
   const handleDragStart = (event: DragStartEvent) => {
@@ -404,8 +416,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         <div className="mx-auto max-w-[1600px] overflow-visible rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-3 shadow-[0_16px_45px_-34px_rgba(15,23,42,0.55)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#0A1124]/95 dark:shadow-[0_18px_50px_-32px_rgba(0,0,0,0.9)] sm:px-4">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
               <div className="flex min-w-0 items-center gap-3">
-                <VortexWordmark markClassName="h-11 w-11" />
-                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300/70 bg-white/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition hover:-translate-y-0.5 hover:border-rose-300/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck className="h-3.5 w-3.5 text-sky-400"/></a>
+                <VortexWordmark markClassName="h-11 w-11" subtitle="Spider-Tech Command Center" />
+                <CraftedByBadge />
               </div>
               <div role="group" aria-label="Workspace view" className="flex shrink-0 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
                 {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${view === id ? "bg-[#E62429] text-white shadow-sm shadow-red-950/30 dark:bg-[#E62429] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"}`}>{label}</button>)}
@@ -415,7 +427,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                 <button type="button" onClick={() => setNotesOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-600 transition hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.07]"><FileText className="h-3.5 w-3.5"/>Notes</button>
                 <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-violet-300/40 bg-violet-50/70 px-2 py-2 text-[11px] font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-300/15 dark:bg-violet-400/[0.06] dark:text-violet-200"><Sparkles className="h-3.5 w-3.5"/>Builder</button>
                 <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command palette" className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-500 shadow-sm hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Command className="h-3.5 w-3.5"/><span>Ctrl K</span></button>
-                <ThemeToggle theme={theme} onChange={setTheme} />
+                <ThemeToggle theme={theme} onChange={updateTheme} />
                 {(userId || guestMode) && <button type="button" onClick={() => guestMode ? onExitGuest?.() : void supabase?.auth.signOut()} className="shrink-0 rounded-xl border border-slate-200 px-2.5 py-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]">{guestMode ? "Exit" : "Sign out"}</button>}
               </div>
           </div>
@@ -424,7 +436,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
               <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                 <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/70 px-2 py-1.5 dark:border-white/10 dark:bg-white/[0.04]">
                   <select aria-label="Switch workspace" value={activeWorkspaceId} onChange={(event) => setActiveWorkspaceId(event.target.value)} className="max-w-36 bg-transparent text-xs font-semibold text-slate-700 outline-none dark:text-slate-200">
-                    {(workspaces.length ? workspaces : [{ id: "default", name: "Product Launch" }]).map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
+                    {(workspaces.length ? workspaces : [{ id: "default", name: "Rohan's Workspace" }]).map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
                   </select>
                   <button type="button" aria-label="Create workspace" onClick={() => setWorkspaceName("New Workspace")} className="rounded-md px-1.5 text-sm font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-white/10">+</button>
                 </div>
@@ -525,18 +537,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       {notesOpen && <NotesDrawer notes={notes} onChange={setNotes} onClose={() => setNotesOpen(false)} onConvert={convertNoteToTask} />}
       {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-gradient-to-r from-rose-600 to-blue-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => updateTheme(theme === "daylight" ? "amazing" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
       <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-500">
         <span>© 2026 Vortex OS</span><span className="mx-2 text-slate-300 dark:text-slate-700">•</span>
-        <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/footer inline-flex items-center gap-1.5 rounded-full p-px align-middle transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
-          <span className="rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-px shadow-[0_0_14px_rgba(139,92,246,0.2)] transition-shadow group-hover/footer:shadow-[0_0_18px_rgba(139,92,246,0.4)] dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm dark:bg-[#0A1124]">
-              <span className="text-slate-500 dark:text-slate-400">Crafted by</span>
-              <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-sm font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
-              <BadgeCheck aria-hidden="true" className="h-4 w-4 text-violet-500 dark:text-cyan-300" />
-            </span>
-          </span>
-        </a>
+        <CraftedByBadge size="comfortable" />
       </footer>
     </div>
   );
@@ -574,4 +578,19 @@ function SpiderEmblemWatermark() {
     <path d="M120 116 78 72 30 52 59 104 20 117 79 137 52 180 96 162M120 116 162 72 210 52 181 104 220 117 161 137 188 180 144 162M95 165 76 208 45 231 96 228 120 270 144 228 195 231 164 208 145 165" stroke="currentColor" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"/>
     <path d="M92 129Q120 111 148 129L142 167Q120 190 98 167Z" fill="currentColor"/><path d="M105 112Q120 91 135 112L131 128H109Z" fill="currentColor"/>
   </svg>;
+}
+
+export function SpiderBootScreen() {
+  return <main role="status" aria-live="polite" className="spider-boot-screen relative flex min-h-screen items-center justify-center overflow-hidden px-5 text-white">
+    <div aria-hidden="true" className="spider-boot-web absolute inset-0" />
+    <div className="relative z-10 flex w-full max-w-sm flex-col items-center text-center">
+      <div className="spider-boot-orbit relative mb-8 grid h-28 w-28 place-items-center rounded-full">
+        <span className="spider-boot-ring absolute inset-0 rounded-full" />
+        <VortexLogo className="relative z-10 h-16 w-16 rounded-[1.25rem]" />
+      </div>
+      <p className="font-mono text-[11px] font-semibold tracking-[0.13em] text-slate-200 sm:text-xs">SYNCHRONIZING SPIDER-HUD • LOADING ROHAN&apos;S WORKSPACE...</p>
+      <div className="spider-boot-track mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><span className="spider-boot-laser block h-full w-2/5 rounded-full" /></div>
+      <span className="mt-3 font-mono text-[9px] tracking-[0.22em] text-slate-500">SECURE MISSION LINK</span>
+    </div>
+  </main>;
 }

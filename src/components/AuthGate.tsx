@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import { KanbanBoard } from "./KanbanBoard";
-import { VortexWordmark } from "./VortexMark";
-import { AudioLines, BarChart3, BadgeCheck, Eye, EyeOff, LockKeyhole, Mail, Sparkles, Zap } from "lucide-react";
+import { KanbanBoard, SpiderBootScreen } from "./KanbanBoard";
+import { CraftedByBadge, VortexWordmark } from "./VortexMark";
+import { AudioLines, BarChart3, Eye, EyeOff, LockKeyhole, Mail, Sparkles, Zap } from "lucide-react";
 
 export function AuthGate() {
   const [session, setSession] = useState<Session | null>(null);
@@ -37,6 +37,7 @@ export function AuthGate() {
     return (
       <main data-vortex-backdrop className="auth-landing relative flex min-h-screen flex-col overflow-hidden px-5 py-5 text-slate-100 sm:px-8 lg:px-12">
         <SpiderWebBackdrop />
+        <AuthSpiderWatermark />
         <LandingNav />
         <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <HeroShowcase onLaunch={() => setGuestMode(true)} />
@@ -56,7 +57,7 @@ export function AuthGate() {
   }
 
   if (loading) {
-    return <main className="p-10 text-center text-sm text-slate-500">Loading your workspace…</main>;
+    return <SpiderBootScreen />;
   }
 
   if (session) return <KanbanBoard userId={session.user.id} email={session.user.email ?? ""} />;
@@ -77,6 +78,7 @@ export function AuthGate() {
   return (
     <main data-vortex-backdrop className="auth-landing relative flex min-h-screen flex-col overflow-hidden px-5 py-5 text-slate-100 sm:px-8 lg:px-12">
       <SpiderWebBackdrop />
+      <AuthSpiderWatermark />
       <LandingNav />
       <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <HeroShowcase onLaunch={() => setGuestMode(true)} />
@@ -110,7 +112,7 @@ function LandingNav() {
   return <header className="auth-nav relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
     <a href="#top" className="flex items-center" aria-label="Vortex OS home"><VortexWordmark markClassName="h-11 w-11" /></a>
     <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-[11px] font-medium tracking-wide text-slate-300 sm:flex"><span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />System Online <span className="text-slate-600">•</span><span className="text-slate-400">AI Engine v2.4</span></div>
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300" /></a>
+    <CraftedByBadge size="compact" className="px-3 py-2 text-[11px]" />
   </header>;
 }
 
@@ -178,16 +180,23 @@ function FeaturePill({ icon, label }: { icon: React.ReactNode; label: string }) 
 
 function CreatorCredit() {
   return <footer className="relative z-10 mx-auto mt-8 w-full max-w-7xl border-t border-white/[0.07] pt-5 text-center">
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-sky-300/25 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-sky-300"/></a>
+    <CraftedByBadge size="comfortable" />
   </footer>;
 }
 
 function SpiderWebBackdrop() {
   return <svg aria-hidden="true" className="spider-web-backdrop pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-    <g fill="none" stroke="currentColor" strokeWidth="1">
+    <g fill="none" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1">
       <circle cx="170" cy="250" r="90"/><circle cx="170" cy="250" r="180"/><circle cx="170" cy="250" r="270"/><circle cx="170" cy="250" r="370"/>
       <path d="M170 250 0 0M170 250 170 0M170 250 420 0M170 250 620 40M170 250 920 100M170 250 1200 250M170 250 1100 560M170 250 800 800M170 250 420 800M170 250 0 650M170 250 0 300"/>
       <path d="M77 178Q170 195 263 178M4 106Q170 151 336 106M0 32Q170 104 370 37M5 324Q170 298 335 324M0 398Q170 345 370 396M0 475Q170 390 430 475"/>
     </g>
+  </svg>;
+}
+
+function AuthSpiderWatermark() {
+  return <svg aria-hidden="true" className="auth-spider-emblem" viewBox="0 0 240 300" fill="none">
+    <path d="M120 116 78 72 30 52 59 104 20 117 79 137 52 180 96 162M120 116 162 72 210 52 181 104 220 117 161 137 188 180 144 162M95 165 76 208 45 231 96 228 120 270 144 228 195 231 164 208 145 165" stroke="currentColor" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"/>
+    <path d="M92 129Q120 111 148 129L142 167Q120 190 98 167Z" fill="currentColor"/><path d="M105 112Q120 91 135 112L131 128H109Z" fill="currentColor"/>
   </svg>;
 }
