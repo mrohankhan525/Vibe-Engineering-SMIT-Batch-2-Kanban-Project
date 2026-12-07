@@ -84,10 +84,11 @@ export function CardSurface({
       }`}
     >
       <span aria-hidden="true" className="spider-card-ticks" />
+      <SpiderCardWebAccent />
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-gradient-to-b from-rose-200 via-rose-500 to-rose-950 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-gradient-to-b from-orange-100 via-orange-400 to-rose-900 shadow-[0_0_12px_rgba(251,146,60,0.5)]" : "bg-gradient-to-b from-emerald-100 via-emerald-400 to-cyan-900 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
       <div className="relative z-[1] flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}>
+          <span className={`spider-priority-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}>
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${priorityStyle.dotClass}`} />
             {priorityStyle.label}
           </span>
@@ -169,6 +170,14 @@ export function CardSurface({
       {card.subtasks && card.subtasks.length > 0 && <div className="relative z-[1] flex items-center gap-2 pt-1"><CheckSquare className="h-3 w-3 text-slate-400" /><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-rose-500 to-cyan-400 transition-all" style={{ width: `${(card.subtasks.filter((subtask) => subtask.completed).length / card.subtasks.length) * 100}%` }} /></div><span className="text-[10px] tabular-nums text-slate-500">{card.subtasks.filter((subtask) => subtask.completed).length}/{card.subtasks.length}</span></div>}
     </div>
   );
+}
+
+function SpiderCardWebAccent() {
+  return <svg aria-hidden="true" viewBox="0 0 100 100" className="spider-card-web-accent">
+    <g fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeLinejoin="round">
+      <path d="M100 0H0v100M100 20H20v80M100 40H40v60M100 60H60v40M0 0l100 100M20 0l80 80M40 0l60 60M60 0l40 40M0 20l80 80M0 40l60 60M0 60l40 40"/>
+    </g>
+  </svg>;
 }
 
 interface KanbanCardProps {

@@ -565,10 +565,19 @@ function Kpi({ icon, label, subtitle, value, tint, children }: { icon: React.Rea
 }
 
 function SpiderWorkspaceWeb() {
+  const center = { x: 800, y: 500 };
+  const rings = [120, 230, 350, 490, 650, 820];
+  const spokes = Array.from({ length: 16 }, (_, index) => {
+    const angle = (Math.PI * 2 * index) / 16;
+    return `${center.x},${center.y} ${center.x + Math.cos(angle) * 1200},${center.y + Math.sin(angle) * 900}`;
+  });
   return <svg aria-hidden="true" className="spider-web-workspace" viewBox="0 0 1600 1000" preserveAspectRatio="none">
-    <g fill="none" stroke="currentColor" strokeWidth="1.2">
-      <circle cx="800" cy="500" r="130"/><circle cx="800" cy="500" r="250"/><circle cx="800" cy="500" r="370"/><circle cx="800" cy="500" r="500"/><circle cx="800" cy="500" r="700"/>
-      <path d="M800 500 0 0M800 500 400 0M800 500 800 0M800 500 1200 0M800 500 1600 0M800 500 1600 250M800 500 1600 500M800 500 1600 750M800 500 1600 1000M800 500 1200 1000M800 500 800 1000M800 500 400 1000M800 500 0 1000M800 500 0 750M800 500 0 500M800 500 0 250"/>
+    <g fill="none" stroke="rgba(255, 255, 255, 0.18)" strokeWidth="1.2" strokeLinejoin="round">
+      {rings.map((radius) => <polygon key={radius} points={Array.from({ length: 8 }, (_, index) => {
+        const angle = (Math.PI * 2 * index) / 8 - Math.PI / 8;
+        return `${center.x + Math.cos(angle) * radius},${center.y + Math.sin(angle) * radius}`;
+      }).join(" ")} />)}
+      {spokes.map((points, index) => <polyline key={index} points={points} />)}
     </g>
   </svg>;
 }
@@ -582,15 +591,38 @@ function SpiderEmblemWatermark() {
 
 export function SpiderBootScreen() {
   return <main role="status" aria-live="polite" className="spider-boot-screen relative flex min-h-screen items-center justify-center overflow-hidden px-5 text-white">
-    <div aria-hidden="true" className="spider-boot-web absolute inset-0" />
+    <SpiderBootWeb />
     <div className="relative z-10 flex w-full max-w-sm flex-col items-center text-center">
       <div className="spider-boot-orbit relative mb-8 grid h-28 w-28 place-items-center rounded-full">
-        <span className="spider-boot-ring absolute inset-0 rounded-full" />
+        <span aria-hidden="true" className="spider-boot-ring spider-boot-ring-red absolute inset-0 rounded-full" />
+        <span aria-hidden="true" className="spider-boot-ring spider-boot-ring-blue absolute inset-2 rounded-full" />
+        <span aria-hidden="true" className="spider-boot-radar-ping animate-ping absolute inset-1 rounded-full" />
+        <svg aria-hidden="true" viewBox="0 0 100 100" className="spider-boot-crosshair absolute inset-0 h-full w-full">
+          <g fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth=".8"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="26"/><path d="M50 4v92M4 50h92M18 18l64 64m0-64L18 82M33 5l34 90m0-90L33 95M5 33l90 34m-90 0 90-34"/></g>
+        </svg>
         <VortexLogo className="relative z-10 h-16 w-16 rounded-[1.25rem]" />
       </div>
-      <p className="font-mono text-[11px] font-semibold tracking-[0.13em] text-slate-200 sm:text-xs">SYNCHRONIZING SPIDER-HUD • LOADING ROHAN&apos;S WORKSPACE...</p>
+      <p className="font-mono text-[11px] font-semibold tracking-[0.13em] text-slate-200 sm:text-xs">INITIALIZING SPIDER-TECH OS • LOADING ROHAN&apos;S WORKSPACE...</p>
       <div className="spider-boot-track mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><span className="spider-boot-laser block h-full w-2/5 rounded-full" /></div>
       <span className="mt-3 font-mono text-[9px] tracking-[0.22em] text-slate-500">SECURE MISSION LINK</span>
     </div>
   </main>;
+}
+
+function SpiderBootWeb() {
+  const center = { x: 500, y: 500 };
+  const rings = [90, 170, 260, 365, 475, 590];
+  const spokes = Array.from({ length: 16 }, (_, index) => {
+    const angle = (Math.PI * 2 * index) / 16;
+    return `${center.x},${center.y} ${center.x + Math.cos(angle) * 850},${center.y + Math.sin(angle) * 850}`;
+  });
+  return <svg aria-hidden="true" className="spider-boot-web absolute inset-0 h-full w-full" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeLinejoin="round">
+      {rings.map((radius) => <polygon key={radius} points={Array.from({ length: 8 }, (_, index) => {
+        const angle = (Math.PI * 2 * index) / 8 - Math.PI / 8;
+        return `${center.x + Math.cos(angle) * radius},${center.y + Math.sin(angle) * radius}`;
+      }).join(" ")} />)}
+      {spokes.map((points, index) => <polyline key={index} points={points} />)}
+    </g>
+  </svg>;
 }

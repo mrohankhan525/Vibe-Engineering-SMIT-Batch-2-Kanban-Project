@@ -185,11 +185,19 @@ function CreatorCredit() {
 }
 
 function SpiderWebBackdrop() {
+  const center = { x: 340, y: 400 };
+  const rings = [90, 165, 250, 350, 470, 600];
+  const spokes = Array.from({ length: 16 }, (_, index) => {
+    const angle = (Math.PI * 2 * index) / 16;
+    return `${center.x},${center.y} ${center.x + Math.cos(angle) * 1100},${center.y + Math.sin(angle) * 850}`;
+  });
   return <svg aria-hidden="true" className="spider-web-backdrop pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-    <g fill="none" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1">
-      <circle cx="170" cy="250" r="90"/><circle cx="170" cy="250" r="180"/><circle cx="170" cy="250" r="270"/><circle cx="170" cy="250" r="370"/>
-      <path d="M170 250 0 0M170 250 170 0M170 250 420 0M170 250 620 40M170 250 920 100M170 250 1200 250M170 250 1100 560M170 250 800 800M170 250 420 800M170 250 0 650M170 250 0 300"/>
-      <path d="M77 178Q170 195 263 178M4 106Q170 151 336 106M0 32Q170 104 370 37M5 324Q170 298 335 324M0 398Q170 345 370 396M0 475Q170 390 430 475"/>
+    <g fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1.2" strokeLinejoin="round">
+      {rings.map((radius) => <polygon key={radius} points={Array.from({ length: 8 }, (_, index) => {
+        const angle = (Math.PI * 2 * index) / 8 - Math.PI / 8;
+        return `${center.x + Math.cos(angle) * radius},${center.y + Math.sin(angle) * radius}`;
+      }).join(" ")} />)}
+      {spokes.map((points, index) => <polyline key={index} points={points} />)}
     </g>
   </svg>;
 }
