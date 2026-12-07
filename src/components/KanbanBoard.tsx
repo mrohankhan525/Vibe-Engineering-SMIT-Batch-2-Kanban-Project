@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { CheckCircle2, Clock3, Command, Download, Headphones, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
+import { BadgeCheck, CheckCircle2, Clock3, Command, Download, Headphones, Layers, Mic, Pause, Play, RotateCcw, Search, Sparkles, Target, Users, X } from "lucide-react";
 import {
   addCard,
   deleteCard,
@@ -417,8 +417,15 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                   <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"/><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"/></span>
                   System Online
                 </span>
-                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border border-indigo-200/70 bg-white/55 px-2.5 py-1 text-[10px] font-semibold text-slate-600 shadow-sm transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300">
-                  Built by Mohammad Rohan
+                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/founder relative inline-flex items-center gap-1.5 rounded-full p-px text-[10px] transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
+                  <span aria-hidden="true" className="absolute -inset-px rounded-full bg-gradient-to-r from-cyan-400/75 via-violet-500/75 to-fuchsia-400/75 opacity-70 blur-[3px] transition-opacity group-hover/founder:opacity-100 data-[theme=gold]:from-amber-400/80 data-[theme=gold]:via-yellow-300/80 data-[theme=gold]:to-orange-500/80" />
+                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 p-px dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 dark:bg-[#0b1020]">
+                      <span className="text-slate-500 dark:text-slate-400">Built by</span>
+                      <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text font-extrabold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
+                      <BadgeCheck aria-hidden="true" className="h-3 w-3 text-violet-500 dark:text-cyan-300" />
+                    </span>
+                  </span>
                 </a>
               </div>
               <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
@@ -610,7 +617,18 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       {workspaceName && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"><form onSubmit={(event) => { event.preventDefault(); const name = workspaceName.trim(); if (name) { const workspace = { id: `workspace-${crypto.randomUUID()}`, name, columns: emptyWorkspaceColumns() }; setWorkspaces((current) => [...current, workspace]); setActiveWorkspaceId(workspace.id); } setWorkspaceName(""); }} className="w-full max-w-sm rounded-2xl border border-white/10 bg-white p-5 shadow-2xl dark:bg-slate-900"><label className="block text-sm font-bold">Create workspace<input autoFocus value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-white/10 dark:bg-slate-950" /></label><div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => setWorkspaceName("")} className="rounded-lg px-3 py-2 text-xs text-slate-500">Cancel</button><button className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Create</button></div></form></div>}
       {detailCard && <CardDetailsDrawer card={detailCard} onClose={() => setDetailCardId(null)} onUpdate={updateSubtasks} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onCreateTask={() => setModalState({ mode: "create", columnId: columns[0]?.id ?? "" })} onPopulateDemo={() => void handlePopulateDemo()} onToggleTheme={() => setTheme((current) => current === "daylight" ? "midnight" : "daylight")} onStartTimer={() => setTimerRunning(true)} />
-      <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-500">© 2026 Vortex OS <span className="mx-1.5 text-slate-300 dark:text-slate-700">•</span> Created by <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-300">Mohammad Rohan</a></footer>
+      <footer className="mt-auto border-t border-slate-200/70 px-4 py-5 text-center text-[11px] font-medium tracking-wide text-slate-400 dark:border-white/[0.06] dark:text-slate-500">
+        <span>© 2026 Vortex OS</span><span className="mx-2 text-slate-300 dark:text-slate-700">•</span>
+        <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/footer inline-flex items-center gap-1.5 rounded-full p-px align-middle transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
+          <span className="rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-px shadow-[0_0_14px_rgba(139,92,246,0.2)] transition-shadow group-hover/footer:shadow-[0_0_18px_rgba(139,92,246,0.4)] dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 dark:bg-[#0b1020]">
+              <span className="text-slate-500 dark:text-slate-400">Created by</span>
+              <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
+              <BadgeCheck aria-hidden="true" className="h-3 w-3 text-violet-500 dark:text-cyan-300" />
+            </span>
+          </span>
+        </a>
+      </footer>
     </div>
   );
 }
