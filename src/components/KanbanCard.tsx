@@ -143,7 +143,7 @@ export function CardSurface({
             aria-hidden="true"
             className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-tight ${AVATAR_STYLES[accent]}`}
           >
-            <span className="flex h-full w-full items-center justify-center rounded-full bg-white/85 dark:bg-slate-950/85">{initials}</span>
+            <span className="flex h-full w-full items-center justify-center rounded-full bg-white/85 text-slate-800 dark:bg-slate-950/85 dark:text-white">{initials}</span>
           </span>
           <span className="truncate text-xs font-medium text-slate-700 dark:text-slate-300">
             {card.assignee}

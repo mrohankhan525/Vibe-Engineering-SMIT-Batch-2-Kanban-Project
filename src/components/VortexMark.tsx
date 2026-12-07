@@ -1,21 +1,21 @@
+import { useId } from "react";
+
 export function VortexLogo({ className = "h-11 w-11" }: { className?: string }) {
+  const gradientId = useId().replaceAll(":", "");
   return (
-    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#122A5F] via-[#0A193A] to-[#07132D] shadow-[0_8px_28px_-8px_rgba(37,99,235,0.42),inset_0_1px_rgba(255,255,255,0.2)] ${className}`}>
+    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-2xl border ${className}`}>
       <svg aria-hidden="true" viewBox="0 0 64 64" className="h-full w-full">
-        <g fill="none" stroke="#38BDF8" strokeOpacity=".42" strokeWidth=".65">
-          <polygon points="32,9 48,16 55,32 48,48 32,55 16,48 9,32 16,16"/>
-          <polygon points="32,17 42,21 47,32 42,43 32,47 22,43 17,32 22,21"/>
-          <path d="M32 7v50M7 32h50M14.3 14.3l35.4 35.4m0-35.4L14.3 49.7M22.4 9.7l19.2 44.6m0-44.6L22.4 54.3M9.7 22.4l44.6 19.2m-44.6 0 44.6-19.2"/>
+        <defs><linearGradient id={`vortex-blade-${gradientId}`} x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop stopColor="var(--vortex-blade-start, #E62429)"/><stop offset="1" stopColor="var(--vortex-blade-end, #38BDF8)"/></linearGradient><radialGradient id={`vortex-core-${gradientId}`}><stop stopColor="white"/><stop offset=".35" stopColor="var(--vortex-blade-end, #38BDF8)"/><stop offset="1" stopColor="var(--vortex-blade-end, #38BDF8)" stopOpacity="0"/></radialGradient></defs>
+        <g fill={`url(#vortex-blade-${gradientId})`} stroke="rgba(255,255,255,.35)" strokeWidth=".7" strokeLinejoin="round">
+          <path d="M31 7C42 8 51 16 53 27c1 7-3 13-10 17 2-8-1-15-7-18-6-3-13-1-18 5-2-10 3-20 13-24Z"/>
+          <path d="M57 31C56 42 48 51 37 53c-7 1-13-3-17-10 8 2 15-1 18-7 3-6 1-13-5-18 10-2 20 3 24 13Z"/>
+          <path d="M33 57C22 56 13 48 11 37c-1-7 3-13 10-17-2 8 1 15 7 18 6 3 13 1 18-5 2 10-3 20-13 24Z"/>
+          <path d="M7 33C8 22 16 13 27 11c7-1 13 3 17 10-8-2-15 1-18 7-3 6-1 13 5 18-10 2-20-3-24-13Z"/>
         </g>
-        <g fill="none" strokeLinecap="square" strokeLinejoin="miter" strokeWidth="2.1">
-          <path d="m27 25-5-5-8-2-5-6M25 29l-8-3-8 2-5-3M25 34l-8 1-7 5-6 1M27 39l-5 6-7 3-3 6" stroke="#FFFFFF"/>
-          <path d="m37 25 5-5 8-2 5-6M39 29l8-3 8 2 5-3M39 34l8 1 7 5 6 1M37 39l5 6 7 3 3 6" stroke="#38BDF8"/>
-        </g>
-        <path d="m32 21 7 8-7 6-7-6 7-8Z" fill="#E62429" stroke="#FFFFFF" strokeWidth=".9"/>
-        <path d="m32 34 8 9-8 12-8-12 8-9Z" fill="#E62429" stroke="#FFFFFF" strokeWidth=".9"/>
-        <path d="m32 24 2 5-2 4-2-4 2-5Z" fill="#FFFFFF"/>
+        <circle cx="32" cy="32" r="7.5" fill={`url(#vortex-core-${gradientId})`} className="vortex-core-pulse"/>
+        <circle cx="32" cy="32" r="2.1" fill="white"/>
       </svg>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_50%_50%,rgba(230,36,41,0.2),transparent_52%)]"/>
+      <span aria-hidden="true" className="vortex-logo-aura pointer-events-none absolute inset-0 rounded-2xl"/>
     </span>
   );
 }
@@ -28,8 +28,8 @@ export function VortexWordmark({ markClassName = "h-11 w-11", className = "", su
       <VortexLogo className={markClassName}/>
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <span className="whitespace-nowrap bg-gradient-to-r from-white via-white to-[#EF4444] bg-clip-text text-lg font-black tracking-tight text-transparent drop-shadow-[0_0_10px_rgba(230,36,41,0.2)]">Vortex OS</span>
-          <span className="rounded-md border border-blue-400/30 bg-[#2563EB]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide text-blue-200 shadow-[0_0_10px_rgba(37,99,235,0.22)]">v2.4</span>
+          <span className="vortex-wordmark-title whitespace-nowrap bg-clip-text text-lg font-black tracking-tight text-transparent">Vortex OS</span>
+          <span className="vortex-version-badge rounded-md px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide">v2.4</span>
         </div>
         <p className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">{subtitle}</p>
       </div>

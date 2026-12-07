@@ -14,13 +14,13 @@ body {
 }
 
 html {
-  --vortex-canvas: #06122E;
+  --vortex-canvas: #071536;
   color-scheme: light;
   background-color: var(--vortex-canvas) !important;
 }
 
 html.dark {
-  --vortex-canvas: #06122E;
+  --vortex-canvas: #071536;
   color-scheme: dark;
 }
 
@@ -30,10 +30,10 @@ body {
   background-color: var(--vortex-canvas) !important;
 }
 
-html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
-html[data-theme="amazing"] { --vortex-canvas: #091B42; }
-html[data-theme="midnight"] { --vortex-canvas: #060609; }
-html[data-theme="cyber"] { --vortex-canvas: #07111b; }
+html[data-theme="daylight"] { --vortex-canvas: #F1F5F9; --vortex-blade-start: #4F46E5; --vortex-blade-end: #2563EB; --vortex-wordmark-start: #0F172A; --vortex-wordmark-end: #2563EB; }
+html[data-theme="amazing"] { --vortex-canvas: #071536; --vortex-blade-start: #E62429; --vortex-blade-end: #38BDF8; --vortex-wordmark-start: #FFFFFF; --vortex-wordmark-end: #EF4444; }
+html[data-theme="midnight"] { --vortex-canvas: #050508; --vortex-blade-start: #F59E0B; --vortex-blade-end: #FFFFFF; --vortex-wordmark-start: #FFFFFF; --vortex-wordmark-end: #FBBF24; }
+html[data-theme="cyber"] { --vortex-canvas: #0A041C; --vortex-blade-start: #00F5D4; --vortex-blade-end: #FF2A85; --vortex-wordmark-start: #FFFFFF; --vortex-wordmark-end: #00F5D4; }
 
 [data-testid="kanban-app"] {
   position: relative;
@@ -70,7 +70,7 @@ html[data-theme="amazing"] .vortex-cosmic-backdrop {
 }
 
 .spider-tech-backdrop {
-  background-color: #091B42;
+  background-color: var(--vortex-canvas);
 }
 
 [data-theme="cyber"] header,
@@ -343,6 +343,60 @@ html[data-theme="amazing"] [data-testid^="card-"] .spider-card-surface .spider-c
 .spider-boot-track { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
 html[data-theme="amazing"] .spider-priority-pill { border-color: rgb(255 255 255 / .22); background: #E62429; color: #fff; box-shadow: 0 0 12px rgb(230 36 41 / .3); }
 html[data-theme="amazing"] .spider-card-web-accent { position: absolute; z-index: 0; top: 0; right: 0; width: 76px; height: 76px; opacity: .25; mask-image: linear-gradient(135deg, #000 5%, transparent 82%); pointer-events: none; }
+
+/* Theme-specific surfaces and readable typography. */
+.vortex-logo { background: #0A193A; border-color: rgb(255 255 255 / .22); box-shadow: inset 0 1px rgb(255 255 255 / .18), 0 8px 22px rgb(0 0 0 / .35); }
+.vortex-logo-aura { background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--vortex-blade-end) 25%, transparent), transparent 70%); }
+.vortex-wordmark-title { background-image: linear-gradient(100deg, var(--vortex-wordmark-start, #fff), var(--vortex-wordmark-end, #38bdf8)); }
+.vortex-version-badge { color: var(--vortex-blade-end, #38bdf8); border: 1px solid color-mix(in srgb, var(--vortex-blade-end, #38bdf8) 38%, transparent); background: color-mix(in srgb, var(--vortex-blade-end, #38bdf8) 10%, transparent); }
+.auth-landing .vortex-logo { --vortex-blade-start: #E62429; --vortex-blade-end: #38BDF8; background: #0A193A; }
+.auth-landing .vortex-wordmark-title { --vortex-wordmark-start: #fff; --vortex-wordmark-end: #EF4444; }
+
+html[data-theme="daylight"] .vortex-cosmic-backdrop,
+html[data-theme="daylight"] .spider-tech-backdrop { background-color: #F1F5F9; background-image: radial-gradient(ellipse at 18% 8%, rgb(37 99 235 / .09), transparent 38%), radial-gradient(circle at 1px 1px, rgb(71 85 105 / .08) .7px, transparent .9px); }
+html[data-theme="daylight"] .spider-web-workspace,
+html[data-theme="daylight"] .spider-emblem-watermark,
+html[data-theme="midnight"] .spider-web-workspace,
+html[data-theme="midnight"] .spider-emblem-watermark,
+html[data-theme="cyber"] .spider-web-workspace,
+html[data-theme="cyber"] .spider-emblem-watermark { display: none; }
+
+html[data-theme="daylight"] [data-testid="kanban-app"] header,
+html[data-theme="daylight"] [data-testid^="column-"],
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface,
+html[data-theme="daylight"] section[aria-label="Project progress"] > div { background-color: #fff !important; border-color: #CBD5E1 !important; color: #0F172A; box-shadow: 0 4px 16px rgb(15 23 42 / .05); }
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > button.text-left { color: #0F172A !important; }
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > p,
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface .text-slate-300,
+html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface .text-slate-400 { color: #475569 !important; }
+html[data-theme="daylight"] [data-testid^="column-"] h2,
+html[data-theme="daylight"] section[aria-label="Project progress"] { color: #0F172A; }
+html[data-theme="daylight"] .spider-kpi-value { color: #0F172A !important; background-image: none !important; -webkit-text-fill-color: #0F172A; }
+html[data-theme="daylight"] .vortex-logo { background: #fff; border-color: #CBD5E1; }
+html[data-theme="daylight"] .vortex-logo-aura { opacity: .35; }
+
+html[data-theme="midnight"] .vortex-cosmic-backdrop,
+html[data-theme="midnight"] .spider-tech-backdrop { background-color: #050508; background-image: radial-gradient(ellipse at 85% 5%, rgb(245 158 11 / .07), transparent 38%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .035) .7px, transparent .9px); }
+html[data-theme="midnight"] [data-testid="kanban-app"] header,
+html[data-theme="midnight"] [data-testid^="column-"],
+html[data-theme="midnight"] [data-testid^="card-"] .spider-card-surface,
+html[data-theme="midnight"] section[aria-label="Project progress"] > div { background-color: #0E0F14 !important; border-color: rgb(203 213 225 / .16) !important; color: #F8FAFC; }
+html[data-theme="midnight"] [data-testid^="column-"] > div:first-child { background-image: linear-gradient(90deg, transparent, #F59E0B 20%, #CBD5E1 80%, transparent) !important; }
+html[data-theme="midnight"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { background: linear-gradient(90deg, #F59E0B, #F8FAFC); }
+html[data-theme="midnight"] .spider-kpi-value { background-image: linear-gradient(110deg, #fff, #FBBF24) !important; }
+html[data-theme="midnight"] .vortex-logo { background: #0E0F14; border-color: rgb(245 158 11 / .3); }
+
+html[data-theme="cyber"] .vortex-cosmic-backdrop,
+html[data-theme="cyber"] .spider-tech-backdrop { background-color: #0A041C; background-image: radial-gradient(ellipse at 15% 10%, rgb(0 245 212 / .13), transparent 38%), radial-gradient(ellipse at 88% 80%, rgb(255 42 133 / .13), transparent 42%); }
+html[data-theme="cyber"] [data-testid="kanban-app"] header,
+html[data-theme="cyber"] [data-testid^="column-"],
+html[data-theme="cyber"] [data-testid^="card-"] .spider-card-surface,
+html[data-theme="cyber"] section[aria-label="Project progress"] > div { background-color: #13092E !important; border-color: rgb(0 245 212 / .28) !important; color: #F8FAFC; }
+html[data-theme="cyber"] [data-testid^="column-"] > div:first-child { background-image: linear-gradient(90deg, transparent, #00F5D4 20%, #FF2A85 80%, transparent) !important; }
+html[data-theme="cyber"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { background: linear-gradient(90deg, #00F5D4, #FF2A85); }
+html[data-theme="cyber"] .spider-kpi-value { background-image: linear-gradient(110deg, #00F5D4, #FF2A85) !important; }
+html[data-theme="cyber"] .vortex-logo { background: #13092E; border-color: rgb(0 245 212 / .4); }
+
 @keyframes spider-boot-spin { to { transform: rotate(360deg); } }
 @keyframes spider-boot-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) { .spider-boot-ring, .spider-boot-radar-ping, .spider-boot-crosshair, .spider-boot-laser { animation: none; } }
