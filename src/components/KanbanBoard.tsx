@@ -63,7 +63,7 @@ type WorkspaceBoard = { id: string; name: string; columns: Column[] };
 const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
-  const [theme, setTheme] = useState<ThemeMode>("daylight");
+  const [theme, setTheme] = useState<ThemeMode>("midnight");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -544,13 +544,13 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         {audioError && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{audioError}</p>}
         {voiceMessage && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
-        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.035] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
+        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
           <Kpi icon={<Layers className="h-4 w-4" />} label="Total tasks" value={totalCards} tint="indigo" />
           <Kpi icon={<Target className="h-4 w-4" />} label="High priority" value={highPriorityTasks} tint="rose" />
           <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="Completed" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
-          <div className="rounded-2xl bg-slate-50/80 p-3.5 dark:bg-white/[0.035]">
+          <div className="rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 dark:border-white/[0.06] dark:bg-white/[0.035]">
             <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Completion</span><span className="text-sm font-bold tabular-nums">{completion}%</span></div>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div>
+            <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="vortex-progress h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-300 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div>
           </div>
         </section>}
         {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
@@ -641,6 +641,7 @@ const DEMO_GUEST_COLUMNS: Column[] = [
 ];
 
 function Kpi({ icon, label, value, tint }: { icon: React.ReactNode; label: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" }) {
-  const colors = { indigo: "bg-indigo-500/10 text-indigo-500", rose: "bg-rose-500/10 text-rose-500", emerald: "bg-emerald-500/10 text-emerald-500" };
-  return <div className="flex items-center gap-3 rounded-2xl bg-slate-50/80 p-3.5 dark:bg-white/[0.035]"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span><span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span><span className="mt-0.5 block text-lg font-bold tracking-tight">{value}</span></span></div>;
+  const colors = { indigo: "bg-indigo-500/10 text-indigo-500 dark:bg-indigo-400/10 dark:text-indigo-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300" };
+  const values = { indigo: "dark:text-indigo-100", rose: "dark:text-rose-100", emerald: "dark:text-emerald-100" };
+  return <div className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 dark:border-white/[0.06] dark:bg-white/[0.035]"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span><span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block text-lg font-bold tracking-tight ${values[tint]}`}>{value}</span></span></div>;
 }

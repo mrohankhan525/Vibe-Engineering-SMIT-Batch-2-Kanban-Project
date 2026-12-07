@@ -31,7 +31,7 @@ body {
 }
 
 html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
-html[data-theme="midnight"] { --vortex-canvas: #090b13; }
+html[data-theme="midnight"] { --vortex-canvas: #05050a; }
 html[data-theme="cyber"] { --vortex-canvas: #07111b; }
 html[data-theme="gold"] { --vortex-canvas: #100d09; }
 
@@ -85,10 +85,11 @@ html[data-theme="gold"] .vortex-cosmic-backdrop {
   isolation: isolate;
   background-color: #05050a !important;
   background-image:
+    radial-gradient(ellipse at center, transparent 18%, rgb(3 3 8 / 0.42) 72%, #030308 112%),
     radial-gradient(ellipse at 18% 18%, rgb(91 33 182 / 0.12), transparent 36%),
     radial-gradient(ellipse at 82% 28%, rgb(49 46 129 / 0.13), transparent 34%),
     radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.13) 0.7px, transparent 0.9px);
-  background-size: auto, auto, 28px 28px;
+  background-size: auto, auto, auto, 28px 28px;
 }
 
 .auth-landing::before,
@@ -141,6 +142,11 @@ html[data-theme="gold"] .vortex-cosmic-backdrop {
   box-shadow: 0 20px 55px -35px rgb(0 0 0 / 0.95), inset 0 1px rgb(255 255 255 / 0.055);
 }
 
+.vortex-progress {
+  background-size: 220% 100%;
+  animation: vortex-progress-sheen 5s ease-in-out infinite alternate;
+}
+
 .auth-preview-task {
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
@@ -183,10 +189,16 @@ html[data-theme="gold"] .vortex-cosmic-backdrop {
   to { background-position: 0 0, 100% 65%; }
 }
 
+@keyframes vortex-progress-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auth-landing::before,
   .auth-landing::after { animation: none; }
   .auth-glass { animation: none; }
+  .vortex-progress { animation: none; }
   .auth-preview-task,
   .auth-cta,
   .auth-shimmer::after { transition: none; }

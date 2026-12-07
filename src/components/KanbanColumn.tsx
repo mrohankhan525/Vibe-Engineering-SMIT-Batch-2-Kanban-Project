@@ -106,10 +106,10 @@ export function KanbanColumn({
     <section
       aria-label={column.title}
       data-testid={`column-${column.id}`}
-      className={`relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-2xl border transition-[border-color,background-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white/90 after:to-transparent after:content-[''] ${
+      className={`relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-2xl border transition-[border-color,background-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white/90 after:to-transparent after:content-[''] dark:backdrop-blur-xl ${
         isOver
           ? "border-indigo-400/70 bg-indigo-50/55 shadow-[0_18px_48px_-24px_rgba(99,102,241,0.55)] ring-2 ring-indigo-500/20 dark:border-indigo-400/50 dark:bg-indigo-950/35"
-          : "border-white/80 bg-white/40 shadow-[0_12px_34px_-28px_rgba(15,23,42,0.6)] hover:border-indigo-200 dark:border-white/[0.09] dark:bg-[#0a101d]/90 dark:shadow-[0_14px_38px_-28px_rgba(0,0,0,0.9)] dark:hover:border-cyan-300/35"
+          : "border-white/80 bg-white/40 shadow-[0_12px_34px_-28px_rgba(15,23,42,0.6)] hover:border-indigo-200 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-[0_14px_38px_-28px_rgba(0,0,0,0.9)] dark:hover:border-cyan-300/35"
       }`}
     >
       <div aria-hidden="true" className={`h-[2px] w-full bg-gradient-to-r ${COLUMN_BEAMS[column.id] ?? ACCENT_TOP_BAR[column.accent]}`} />

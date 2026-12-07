@@ -27,19 +27,19 @@ const PRIORITY_STYLES: Record<
   low: {
     label: "Low",
     badgeClass:
-      "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30",
+      "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/40 dark:shadow-[0_0_12px_rgba(16,185,129,0.16)]",
     dotClass: "bg-emerald-500 dark:bg-emerald-400",
   },
   medium: {
     label: "Medium",
     badgeClass:
-      "bg-amber-50 text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30",
+      "bg-amber-50 text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/40 dark:shadow-[0_0_12px_rgba(251,191,36,0.16)]",
     dotClass: "bg-amber-500 dark:bg-amber-400",
   },
   high: {
     label: "High",
     badgeClass:
-      "bg-rose-50 text-rose-700 ring-1 ring-rose-200/90 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30",
+      "bg-rose-50 text-rose-700 ring-1 ring-rose-200/90 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/40 dark:shadow-[0_0_12px_rgba(244,63,94,0.18)]",
     dotClass: "bg-rose-500 dark:bg-rose-400",
   },
 };
@@ -67,10 +67,10 @@ export function CardSurface({
   const formattedDate = formatDueDate(card.dueDate);
   return (
     <div
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-[transform,border-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-white/[0.12] dark:bg-[#0d1424] dark:ring-white/[0.05] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
+      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-[transform,background-color,border-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-white/[0.1] dark:bg-[#0D0E1A]/90 dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:border-cyan-300/60 dark:hover:ring-cyan-300/25"
+          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:border-cyan-300/50 dark:hover:bg-[#131526] dark:hover:ring-cyan-300/20"
       }`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
