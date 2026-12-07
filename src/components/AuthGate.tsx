@@ -90,7 +90,7 @@ export function AuthGate() {
           <label className="mb-5 block text-sm font-medium text-slate-200">Password
             <span className="relative mt-1.5 block"><LockKeyhole aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input name="password" type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} placeholder="••••••••" className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-400/15" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 transition-colors hover:text-slate-200"><EyeOrEyeOff show={showPassword} /></button></span>
           </label>
-          {message && <p role="status" className="mb-4 text-sm text-amber-300">{message}</p>}
+          {message && <p role="status" className="mb-4 text-sm text-rose-300">{message}</p>}
           <button disabled={busy} className="auth-cta w-full rounded-xl px-4 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-60">
             {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
           </button>
@@ -116,11 +116,11 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
   return (
     <section id="top" className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
       <div className="relative">
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-amber-100/90">
+        <div className="inline-flex items-center gap-2 rounded-full border border-rose-300/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-rose-100/90">
           <Sparkles className="h-3.5 w-3.5 text-cyan-300" /> VORTEX OS <span className="text-slate-600">•</span> EXECUTIVE AI WORKSPACE
         </div>
         <h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
-          Command Your Vision.<br /><span className="bg-gradient-to-r from-[#FFF8E7] via-[#FBBF24] to-[#E9D5FF] bg-clip-text text-transparent">Ship With Precision.</span>
+          Command Your Vision.<br /><span className="bg-gradient-to-r from-[#EF4444] via-[#E11D48] to-[#38BDF8] bg-clip-text text-transparent">Ship With Precision.</span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
           An AI-native executive command center engineered for founders and builders—combining neural task orchestration, deep-focus soundscapes, and real-time velocity analytics.
@@ -143,7 +143,7 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
 function MiniBoardPreview() {
   return <div className="auth-preview relative overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5" aria-label="Preview of the Vortex OS executive Kanban workspace">
     <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
-      <div className="flex items-center gap-2"><span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400/80"/><i className="h-1.5 w-1.5 rounded-full bg-amber-300/80"/><i className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"/></span><span className="ml-1 text-[10px] font-semibold text-slate-300">Product Launch</span></div>
+      <div className="flex items-center gap-2"><span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400/80"/><i className="h-1.5 w-1.5 rounded-full bg-sky-300/80"/><i className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"/></span><span className="ml-1 text-[10px] font-semibold text-slate-300">Product Launch</span></div>
       <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[9px] font-semibold text-emerald-300"><span className="h-1 w-1 rounded-full bg-emerald-400"/>AI Co-Pilot Active</span>
     </div>
     <div className="grid grid-cols-3 gap-2.5 pt-3">
@@ -176,6 +176,6 @@ function FeaturePill({ icon, label }: { icon: React.ReactNode; label: string }) 
 
 function CreatorCredit() {
   return <footer className="relative z-10 mx-auto mt-8 w-full max-w-7xl border-t border-white/[0.07] pt-5 text-center">
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-amber-200/25 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-amber-300"/></a>
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-sky-300/25 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-sky-300"/></a>
   </footer>;
 }

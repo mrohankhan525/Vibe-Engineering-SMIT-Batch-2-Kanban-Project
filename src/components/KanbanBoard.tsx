@@ -69,7 +69,8 @@ type FocusFilter = "all" | "high" | "mine";
 const STARTER_WORKSPACES = ["Product Launch", "Marketing Sprint", "Personal Goals"];
 
 export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest }: KanbanBoardProps = {}) {
-  const [theme, setTheme] = useState<ThemeMode>("midnight");
+  const [theme, setTheme] = useState<ThemeMode>("stealth");
+  const [themeReady, setThemeReady] = useState(false);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -141,14 +142,17 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
   }, []);
 
   useEffect(() => {
+    if (!themeReady) return;
     document.documentElement.classList.toggle("dark", theme !== "daylight");
     document.documentElement.dataset.theme = theme;
     if (typeof window !== "undefined") window.localStorage.setItem("cadence-theme", theme);
-  }, [theme]);
+  }, [theme, themeReady]);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("cadence-theme") as ThemeMode | null;
-    if (savedTheme && ["daylight", "midnight", "cyber", "gold"].includes(savedTheme)) setTheme(savedTheme);
+    const savedTheme = window.localStorage.getItem("cadence-theme");
+    if (savedTheme === "gold") setTheme("stealth");
+    else if (savedTheme && ["daylight", "midnight", "cyber", "stealth"].includes(savedTheme)) setTheme(savedTheme as ThemeMode);
+    setThemeReady(true);
     const savedWorkspaces = window.localStorage.getItem(`cadence-workspaces-${userId ?? "guest"}`) ?? window.localStorage.getItem("cadence-workspaces");
     if (savedWorkspaces) {
       try {
@@ -399,13 +403,13 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
               <div className="flex min-w-0 items-center gap-3">
                 <VortexWordmark markClassName="h-11 w-11" />
-                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300/70 bg-white/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition hover:-translate-y-0.5 hover:border-amber-300/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck className="h-3.5 w-3.5 text-amber-400"/></a>
+                <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300/70 bg-white/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition hover:-translate-y-0.5 hover:border-rose-300/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck className="h-3.5 w-3.5 text-sky-400"/></a>
               </div>
               <div role="group" aria-label="Workspace view" className="flex shrink-0 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
-                {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${view === id ? "bg-white text-amber-700 shadow-sm dark:bg-white/[0.09] dark:text-amber-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"}`}>{label}</button>)}
+                {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${view === id ? "bg-white text-rose-700 shadow-sm dark:bg-rose-500/15 dark:text-rose-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"}`}>{label}</button>)}
               </div>
               <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 xl:flex-nowrap">
-                <button type="button" onClick={() => setBriefingOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-amber-300/40 bg-amber-50/70 px-2 py-2 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-300/15 dark:bg-amber-400/[0.06] dark:text-amber-200 dark:hover:bg-amber-400/10"><Sparkles className="h-3.5 w-3.5"/>Briefing</button>
+                <button type="button" onClick={() => setBriefingOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-300/35 bg-rose-50/70 px-2 py-2 text-[11px] font-semibold text-rose-800 transition hover:bg-rose-100 dark:border-rose-300/15 dark:bg-rose-400/[0.06] dark:text-rose-200 dark:hover:bg-rose-400/10"><Sparkles className="h-3.5 w-3.5"/>Briefing</button>
                 <button type="button" onClick={() => setNotesOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-600 transition hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.07]"><FileText className="h-3.5 w-3.5"/>Notes</button>
                 <button type="button" onClick={() => setBuilderOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-violet-300/40 bg-violet-50/70 px-2 py-2 text-[11px] font-bold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-violet-300/15 dark:bg-violet-400/[0.06] dark:text-violet-200"><Sparkles className="h-3.5 w-3.5"/>Builder</button>
                 <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command palette" className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-500 shadow-sm hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Command className="h-3.5 w-3.5"/><span>Ctrl K</span></button>
@@ -420,46 +424,46 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                   <select aria-label="Switch workspace" value={activeWorkspaceId} onChange={(event) => setActiveWorkspaceId(event.target.value)} className="max-w-36 bg-transparent text-xs font-semibold text-slate-700 outline-none dark:text-slate-200">
                     {(workspaces.length ? workspaces : [{ id: "default", name: "Product Launch" }]).map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}
                   </select>
-                  <button type="button" aria-label="Create workspace" onClick={() => setWorkspaceName("New Workspace")} className="rounded-md px-1.5 text-sm font-bold text-amber-600 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-white/10">+</button>
+                  <button type="button" aria-label="Create workspace" onClick={() => setWorkspaceName("New Workspace")} className="rounded-md px-1.5 text-sm font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-white/10">+</button>
                 </div>
                 <AmbientSoundStudio />
                 <div className="flex shrink-0 items-center gap-1 rounded-xl border border-slate-200/80 bg-white/70 px-1.5 py-1 text-xs shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
-                  <Clock3 className="mr-1 h-3.5 w-3.5 text-amber-500" />
+                  <Clock3 className="mr-1 h-3.5 w-3.5 text-sky-400" />
                   <span className="min-w-[38px] font-mono font-semibold tabular-nums">{String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:{String(secondsLeft % 60).padStart(2, "0")}</span>
                   <button type="button" aria-label={timerRunning ? "Pause focus timer" : "Start focus timer"} onClick={() => setTimerRunning((running) => !running)} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10">{timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}</button>
                   <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
                 </div>
                 <div role="group" aria-label="Quick focus filters" className="flex shrink-0 items-center rounded-xl border border-slate-200 bg-white/60 p-1 dark:border-white/10 dark:bg-white/[0.035]">
-                  {([["all", "All"], ["high", "High"], ["mine", "Mine"]] as const).map(([id, label]) => <button key={id} type="button" title={id === "high" ? "High priority" : id === "mine" ? "My focus" : "All tasks"} onClick={() => setFocusFilter(id)} aria-pressed={focusFilter === id} className={`rounded-lg px-2 py-1.5 text-[10px] font-semibold transition ${focusFilter === id ? "bg-white text-amber-700 shadow-sm dark:bg-white/10 dark:text-amber-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"}`}>{label}</button>)}
+                  {([["all", "All"], ["high", "High"], ["mine", "Mine"]] as const).map(([id, label]) => <button key={id} type="button" title={id === "high" ? "High priority" : id === "mine" ? "My focus" : "All tasks"} onClick={() => setFocusFilter(id)} aria-pressed={focusFilter === id} className={`rounded-lg px-2 py-1.5 text-[10px] font-semibold transition ${focusFilter === id ? "bg-white text-rose-700 shadow-sm dark:bg-rose-500/15 dark:text-rose-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"}`}>{label}</button>)}
                 </div>
               </div>
               <div className="flex min-w-0 flex-wrap items-center gap-1.5 xl:justify-end">
                 {!guestMode && email && <span className="hidden max-w-32 truncate text-[10px] text-slate-500 2xl:block" title={email}>{email}</span>}
                 <div className="relative">
                   <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"/>
-                  <input type="search" aria-label="Search cards" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search" className="w-28 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100 dark:placeholder:text-slate-500 sm:w-36"/>
+                  <input type="search" aria-label="Search cards" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search" className="w-28 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100 dark:placeholder:text-slate-500 sm:w-36"/>
                   {searchQuery && <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"><X className="h-3 w-3" aria-hidden="true"/></button>}
                 </div>
-                <div className="relative flex items-center"><Users aria-hidden="true" className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-slate-400"/><select aria-label="Filter by responsible person" value={assigneeFilter} onChange={(event) => setAssigneeFilter(event.target.value)} className="max-w-32 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-7 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"><option value="all">All owners</option>{assignees.map((name) => <option key={name} value={name}>{name}</option>)}</select></div>
-                {isFiltering && <button type="button" onClick={handleClearFilters} className="shrink-0 rounded-lg border border-amber-400/20 bg-amber-400/[0.06] px-2.5 py-2 text-[10px] font-semibold text-amber-700 dark:text-amber-200">Reset</button>}
+                <div className="relative flex items-center"><Users aria-hidden="true" className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-slate-400"/><select aria-label="Filter by responsible person" value={assigneeFilter} onChange={(event) => setAssigneeFilter(event.target.value)} className="max-w-32 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-7 text-xs font-medium text-slate-700 focus:border-sky-500 focus:outline-none dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-200"><option value="all">All owners</option>{assignees.map((name) => <option key={name} value={name}>{name}</option>)}</select></div>
+                {isFiltering && <button type="button" onClick={handleClearFilters} className="shrink-0 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[10px] font-semibold text-rose-700 dark:text-rose-200">Reset</button>}
                 <button type="button" onClick={startVoiceTask} aria-label={isListening ? "Listening for a task" : "Create task by voice"} className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition ${isListening ? "animate-pulse border-rose-400 bg-rose-500/10 text-rose-600" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Mic className="h-3.5 w-3.5"/>{isListening ? "Listening" : "Voice task"}</button>
                 <button type="button" onClick={exportCsv} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Download className="h-3.5 w-3.5"/>Export CSV</button>
-                <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-2 py-2 text-[11px] font-semibold text-white shadow-lg shadow-amber-500/15 transition hover:-translate-y-0.5 hover:shadow-amber-500/25 disabled:cursor-not-allowed disabled:opacity-50"><Sparkles className="h-3.5 w-3.5"/>{demoBusy ? "Adding" : "Populate Demo"}</button>
+                <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-2 py-2 text-[11px] font-semibold text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 hover:shadow-rose-500/30 disabled:cursor-not-allowed disabled:opacity-50"><Sparkles className="h-3.5 w-3.5"/>{demoBusy ? "Adding" : "Populate Demo"}</button>
               </div>
           </div>
         </div>
       </header>
 
       <main className="relative mx-auto flex w-full max-w-full flex-1 flex-col overflow-x-hidden px-4 py-6 sm:max-w-[1600px] sm:px-6">
-        {voiceMessage && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{voiceMessage}</p>}
+        {voiceMessage && <p role="status" className="mb-3 text-xs text-rose-700 dark:text-rose-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
-        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl transition-all duration-300 sm:grid-cols-2 lg:grid-cols-4 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0B0D18]/75 dark:backdrop-blur-2xl dark:shadow-[0_20px_80px_-35px_rgba(245,158,11,0.13)]">
+        {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl transition-all duration-300 sm:grid-cols-2 lg:grid-cols-4 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0E1017]/90 dark:backdrop-blur-2xl dark:shadow-[0_20px_80px_-35px_rgba(56,189,248,0.1)]">
           <Kpi icon={<Layers className="h-4 w-4" />} label="ACTIVE MISSIONS" subtitle="Across 5 execution stages" value={totalCards} tint="indigo" />
           <Kpi icon={<Target className="h-4 w-4" />} label="CRITICAL FOCUS" subtitle="Requires immediate attention" value={highPriorityTasks} tint="rose" />
           <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="SHIPPED & DONE" subtitle="Verified deliverables" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
-          <Kpi icon={<Clock3 className="h-4 w-4" />} label="VELOCITY SCORE" subtitle="Real-time execution momentum" value={`${completion}%`} tint="cyan"><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="vortex-progress h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-violet-400 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div></Kpi>
+          <Kpi icon={<Clock3 className="h-4 w-4" />} label="VELOCITY SCORE" subtitle="Real-time execution momentum" value={`${completion}%`} tint="cyan"><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="vortex-progress h-full rounded-full bg-gradient-to-r from-red-500 via-rose-500 to-cyan-400 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div></Kpi>
         </section>}
-        {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
+        {demoMessage && <p role="status" className="mb-3 text-sm text-rose-700 dark:text-rose-300">{demoMessage}</p>}
         {view === "analytics" ? <ExecutiveAnalytics columns={columns} onExport={exportCsv} /> : view === "timeline" ? <TimelineView columns={columns} onOpenCard={(card) => setDetailCardId(card.id)} /> : <DndContext
           id="cadence-board-dnd"
           sensors={sensors}
@@ -549,7 +553,7 @@ const DEMO_GUEST_COLUMNS: Column[] = [
 ];
 
 function Kpi({ icon, label, subtitle, value, tint, children }: { icon: React.ReactNode; label: string; subtitle: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" | "cyan"; children?: React.ReactNode }) {
-  const colors = { indigo: "bg-amber-500/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300", cyan: "bg-amber-500/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-300" };
-  const values = { indigo: "from-amber-600 to-orange-500 dark:from-amber-200 dark:to-yellow-100", rose: "from-rose-600 to-amber-500 dark:from-rose-200 dark:to-amber-100", emerald: "from-emerald-600 to-cyan-500 dark:from-emerald-200 dark:to-cyan-100", cyan: "from-amber-600 to-orange-400 dark:from-amber-100 dark:to-yellow-200" };
-  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0B0D18]/75 dark:backdrop-blur-2xl dark:hover:border-amber-300/20 dark:hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.18)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
+  const colors = { indigo: "bg-rose-500/10 text-rose-600 dark:bg-rose-400/10 dark:text-rose-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300", cyan: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300" };
+  const values = { indigo: "from-red-500 to-rose-600 dark:from-rose-200 dark:to-red-100", rose: "from-rose-600 to-red-500 dark:from-rose-200 dark:to-cyan-100", emerald: "from-emerald-600 to-cyan-500 dark:from-emerald-200 dark:to-cyan-100", cyan: "from-sky-600 to-cyan-500 dark:from-sky-100 dark:to-cyan-200" };
+  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0E1017]/90 dark:backdrop-blur-2xl dark:hover:border-sky-300/25 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.16)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
 }

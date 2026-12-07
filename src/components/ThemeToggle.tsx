@@ -1,14 +1,14 @@
 "use client";
 
-import { Crown, Moon, Sun, Zap } from "lucide-react";
+import { Moon, Sun, Zap } from "lucide-react";
 
-export type ThemeMode = "daylight" | "midnight" | "cyber" | "gold";
+export type ThemeMode = "stealth" | "daylight" | "midnight" | "cyber";
 
 const THEMES: { id: ThemeMode; label: string; icon: typeof Sun; accent: string }[] = [
-  { id: "daylight", label: "Daylight", icon: Sun, accent: "text-amber-500" },
-  { id: "midnight", label: "Midnight Obsidian", icon: Moon, accent: "text-amber-400" },
+  { id: "stealth", label: "Spider Stealth", icon: Moon, accent: "text-rose-400" },
+  { id: "midnight", label: "Midnight Obsidian", icon: Moon, accent: "text-slate-300" },
   { id: "cyber", label: "Cyber Neon", icon: Zap, accent: "text-cyan-400" },
-  { id: "gold", label: "Royal Gold", icon: Crown, accent: "text-yellow-500" },
+  { id: "daylight", label: "Daylight", icon: Sun, accent: "text-sky-600" },
 ];
 
 interface ThemeToggleProps {
