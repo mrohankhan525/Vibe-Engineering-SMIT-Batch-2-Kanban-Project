@@ -5,7 +5,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { KanbanBoard } from "./KanbanBoard";
 import { VortexMark } from "./VortexMark";
-import { AudioLines, BarChart3, Sparkles, Zap } from "lucide-react";
+import { AudioLines, BarChart3, BadgeCheck, Eye, EyeOff, LockKeyhole, Mail, Sparkles, Zap } from "lucide-react";
 
 export function AuthGate() {
   const [session, setSession] = useState<Session | null>(null);
@@ -14,6 +14,7 @@ export function AuthGate() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [guestMode, setGuestMode] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -34,17 +35,21 @@ export function AuthGate() {
 
   if (!supabase) {
     return (
-      <main data-vortex-backdrop className="relative flex min-h-screen flex-col overflow-hidden px-6 py-8 text-slate-900 dark:text-slate-100 sm:px-10 lg:px-16">
-        <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <main data-vortex-backdrop className="auth-landing relative flex min-h-screen flex-col overflow-hidden px-5 py-5 text-slate-100 sm:px-8 lg:px-12">
+        <LandingNav />
+        <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <HeroShowcase onLaunch={() => setGuestMode(true)} />
-          <section className="relative z-10 w-full max-w-md justify-self-center rounded-3xl border border-slate-200/80 bg-white/90 p-7 shadow-[0_28px_80px_-36px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#0b1020]/90 sm:p-9">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-cyan-300">Executive AI Command Center</p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight">Connect your workspace</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Add your Supabase project details to enable secure sign in and cloud sync.</p>
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-5 text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
-              Set <code className="font-semibold text-indigo-600 dark:text-cyan-300">NEXT_PUBLIC_SUPABASE_URL</code> and <code className="font-semibold text-indigo-600 dark:text-cyan-300">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> in <code>frontend/.env.local</code>, then restart the development server.
+          <section className="auth-glass relative z-10 w-full max-w-md justify-self-center rounded-3xl p-7 sm:p-9">
+            <div className="mb-7 flex items-center gap-3">
+              <VortexMark className="h-11 w-11" />
+              <div><p className="text-lg font-bold tracking-tight text-white">Vortex OS</p><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Executive AI Command Center</p></div>
             </div>
-            <button type="button" onClick={() => setGuestMode(true)} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-12px_rgba(99,102,241,0.65)] transition hover:-translate-y-0.5"><Zap className="h-4 w-4" />Launch Guest Demo</button>
+            <h2 className="text-2xl font-bold tracking-tight text-white">Connect your workspace</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-400">Add your Supabase project details to enable secure sign in and cloud sync.</p>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-black/20 p-4 text-xs leading-5 text-slate-300">
+              Set <code className="font-semibold text-cyan-200">NEXT_PUBLIC_SUPABASE_URL</code> and <code className="font-semibold text-cyan-200">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> in <code>frontend/.env.local</code>, then restart the development server.
+            </div>
+            <button type="button" onClick={() => setGuestMode(true)} className="auth-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"><Zap className="h-4 w-4" />Launch Live Demo (No Sign Up)</button>
           </section>
         </section>
         <CreatorCredit />
@@ -55,8 +60,6 @@ export function AuthGate() {
   if (loading) {
     return <main className="p-10 text-center text-sm text-slate-500">Loading your workspace…</main>;
   }
-
-  if (guestMode) return <KanbanBoard guestMode onExitGuest={() => setGuestMode(false)} />;
 
   if (session) return <KanbanBoard userId={session.user.id} email={session.user.email ?? ""} />;
 
@@ -74,26 +77,27 @@ export function AuthGate() {
   }
 
   return (
-    <main data-vortex-backdrop className="relative flex min-h-screen flex-col overflow-hidden px-6 py-8 text-slate-900 dark:text-slate-100 sm:px-10 lg:px-16">
-      <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+    <main data-vortex-backdrop className="auth-landing relative flex min-h-screen flex-col overflow-hidden px-5 py-5 text-slate-100 sm:px-8 lg:px-12">
+      <LandingNav />
+      <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <HeroShowcase onLaunch={() => setGuestMode(true)} />
-        <form action={submit} className="relative z-10 w-full max-w-md justify-self-center rounded-3xl border border-slate-200/80 bg-white/90 p-7 shadow-[0_28px_80px_-36px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#0b1020]/90 sm:p-9">
+        <form action={submit} className="auth-glass relative z-10 w-full max-w-md justify-self-center rounded-3xl p-7 sm:p-9">
           <div className="mb-7">
             <div className="mb-5 flex items-center gap-3">
               <VortexMark className="h-11 w-11" />
-              <div><p className="text-lg font-bold tracking-tight">Vortex OS</p><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Executive AI Command Center</p></div>
+              <div><p className="text-lg font-bold tracking-tight text-white">Vortex OS</p><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Executive AI Command Center</p></div>
             </div>
-            <h2 className="mt-2 text-2xl font-bold">{mode === "signin" ? "Welcome back" : "Create your account"}</h2>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{mode === "signin" ? "Sign in to open your private executive workspace." : "Create an account to save your workspace to the cloud."}</p>
+            <h2 className="mt-2 text-2xl font-bold text-white">{mode === "signin" ? "Welcome back" : "Create your account"}</h2>
+            <p className="mt-2 text-sm text-slate-400">{mode === "signin" ? "Sign in to open your private executive workspace." : "Create an account to save your workspace to the cloud."}</p>
           </div>
-          <label className="mb-4 block text-sm font-medium">Email
-            <input name="email" type="email" required autoComplete="email" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950" />
+          <label className="mb-4 block text-sm font-medium text-slate-200">Email
+            <span className="relative mt-1.5 block"><Mail aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-400/15" /></span>
           </label>
-          <label className="mb-5 block text-sm font-medium">Password
-            <input name="password" type="password" required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950" />
+          <label className="mb-5 block text-sm font-medium text-slate-200">Password
+            <span className="relative mt-1.5 block"><LockKeyhole aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input name="password" type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} placeholder="••••••••" className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pl-10 pr-11 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-400/15" /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 transition-colors hover:text-slate-200"><EyeOrEyeOff show={showPassword} /></button></span>
           </label>
-          {message && <p role="status" className="mb-4 text-sm text-amber-700 dark:text-amber-300">{message}</p>}
-          <button disabled={busy} className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60">
+          {message && <p role="status" className="mb-4 text-sm text-amber-300">{message}</p>}
+          <button disabled={busy} className="auth-cta w-full rounded-xl px-4 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-60">
             {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
           </button>
           <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setMessage(""); }} className="mt-4 w-full text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-300">
@@ -106,23 +110,33 @@ export function AuthGate() {
   );
 }
 
+function LandingNav() {
+  return <header className="auth-nav relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
+    <a href="#top" className="flex items-center gap-2.5" aria-label="Vortex OS home"><VortexMark className="h-9 w-9" /><span className="text-sm font-bold tracking-tight text-white">Vortex OS</span></a>
+    <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-[11px] font-medium tracking-wide text-slate-300 sm:flex"><span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />System Online <span className="text-slate-600">•</span><span className="text-slate-400">AI Engine v2.4</span></div>
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"><span className="text-slate-500">Built by</span> Mohammad Rohan <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300" /></a>
+  </header>;
+}
+
 function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
   return (
-    <section className="relative z-10 mx-auto w-full max-w-xl lg:mx-0">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-12 h-56 w-56 rounded-full bg-cyan-400/10" />
+    <section id="top" className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
       <div className="relative">
-        <VortexMark className="mb-8 h-16 w-16" />
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/70 px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-indigo-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-cyan-200">
-          <Sparkles className="h-3.5 w-3.5" /> VORTEX OS <span className="text-slate-400">•</span> EXECUTIVE AI WORKSPACE
+        <div className="inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-violet-200">
+          <Sparkles className="h-3.5 w-3.5 text-cyan-300" /> VORTEX OS <span className="text-slate-600">•</span> EXECUTIVE AI WORKSPACE
         </div>
-        <h1 className="mt-6 max-w-xl text-5xl font-black leading-[1.04] tracking-[-0.055em] text-slate-950 dark:text-white sm:text-6xl">
-          Turn Vision <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-indigo-300">Into Execution.</span>
+        <h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
+          Turn Vision <span className="bg-gradient-to-r from-slate-100 via-violet-200 to-indigo-300 bg-clip-text text-transparent">Into Execution.</span>
         </h1>
-        <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
-          Shape ambitious goals into clear work with the AI Project Builder, capture ideas with Voice-to-Task, and follow progress in real-time analytics.
+        <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+          Turn ambitious goals into clear, coordinated work. Build project plans with AI, capture tasks by voice, and track team progress through live executive analytics.
         </p>
-        <button type="button" onClick={onLaunch} className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-bold text-white shadow-[0_12px_32px_-14px_rgba(99,102,241,0.65)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-14px_rgba(99,102,241,0.72)] focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 dark:focus:ring-offset-slate-950"><Zap className="h-4 w-4" />Launch Live Demo (No Sign Up)</button>
-        <div className="mt-8 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <button type="button" onClick={onLaunch} className="auth-cta auth-shimmer inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-violet-400/60"><Zap className="h-4 w-4" />Launch Live Demo (No Sign Up)</button>
+          <span className="text-xs text-slate-500">No account needed to explore</span>
+        </div>
+        <div className="mt-8"><MiniBoardPreview /></div>
+        <div className="mt-6 flex flex-wrap gap-2.5">
           <FeaturePill icon={<Sparkles className="h-3.5 w-3.5" />} label="AI Project Builder" />
           <FeaturePill icon={<AudioLines className="h-3.5 w-3.5" />} label="Voice-to-Task" />
           <FeaturePill icon={<BarChart3 className="h-3.5 w-3.5" />} label="Real-Time Analytics" />
@@ -132,12 +146,42 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
   );
 }
 
+function MiniBoardPreview() {
+  return <div className="auth-preview relative overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5" aria-label="Preview of the Vortex OS executive Kanban workspace">
+    <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
+      <div className="flex items-center gap-2"><span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400/80"/><i className="h-1.5 w-1.5 rounded-full bg-amber-300/80"/><i className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"/></span><span className="ml-1 text-[10px] font-semibold text-slate-300">Product Launch</span></div>
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[9px] font-semibold text-emerald-300"><span className="h-1 w-1 rounded-full bg-emerald-400"/>AI Co-Pilot Active</span>
+    </div>
+    <div className="grid grid-cols-3 gap-2.5 pt-3">
+      <PreviewColumn title="TO DO" color="bg-violet-400" tasks={["Launch strategy", "Review pricing"]}/>
+      <PreviewColumn title="IN PROGRESS" color="bg-cyan-400" tasks={["Product narrative", "Partner brief"]}/>
+      <PreviewColumn title="DONE" color="bg-emerald-400" tasks={["Market research", "Core roadmap"]}/>
+    </div>
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5">
+      <div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-400/10 text-violet-200"><BarChart3 className="h-3.5 w-3.5"/></span><span className="text-[10px] text-slate-400">Completion velocity</span></div>
+      <strong className="text-sm font-bold tracking-tight text-white">99.4% <span className="text-[9px] font-medium text-emerald-300">+12.8%</span></strong>
+      <div className="hidden h-6 items-end gap-1 sm:flex" aria-hidden="true">{[35, 52, 42, 68, 55, 82, 70, 100].map((height, index) => <span key={index} className="w-1.5 rounded-t-sm bg-gradient-to-t from-violet-500/50 to-cyan-300" style={{ height: `${height}%` }}/>)}</div>
+    </div>
+  </div>;
+}
+
+function PreviewColumn({ title, color, tasks }: { title: string; color: string; tasks: string[] }) {
+  return <div className="min-w-0 rounded-xl border border-white/[0.06] bg-black/15 p-2">
+    <div className="mb-2 flex items-center gap-1.5"><span className={`h-1.5 w-1.5 rounded-full ${color}`}/><span className="truncate text-[8px] font-bold tracking-[0.12em] text-slate-400">{title}</span></div>
+    <div className="space-y-1.5">{tasks.map((task, index) => <div key={task} className={`rounded-lg border border-white/[0.07] bg-white/[0.04] p-2 text-[9px] leading-3 text-slate-300 ${index === 0 ? "auth-preview-task" : ""}`}>{task}<div className="mt-1.5 h-1 w-8 rounded-full bg-gradient-to-r from-violet-400/70 to-cyan-400/70"/></div>)}</div>
+  </div>;
+}
+
+function EyeOrEyeOff({ show }: { show: boolean }) {
+  return show ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />;
+}
+
 function FeaturePill({ icon, label }: { icon: React.ReactNode; label: string }) {
-  return <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">{icon}{label}</span>;
+  return <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-300">{icon}{label}</span>;
 }
 
 function CreatorCredit() {
-  return <footer className="mx-auto mt-8 w-full max-w-6xl border-t border-slate-200/70 pt-5 text-center dark:border-white/10">
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/60 px-4 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-200">Engineered &amp; Owned by <span className="font-bold text-slate-800 dark:text-white">Mohammad Rohan</span><span className="text-slate-400">•</span>SMIT Vibe Engineering</a>
+  return <footer className="relative z-10 mx-auto mt-8 w-full max-w-7xl border-t border-white/[0.07] pt-5 text-center">
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-white/20 hover:text-slate-200">Engineered &amp; Owned by <span className="font-bold text-slate-200">Mohammad Rohan</span><span className="text-slate-400">•</span>SMIT Vibe Engineering</a>
   </footer>;
 }
