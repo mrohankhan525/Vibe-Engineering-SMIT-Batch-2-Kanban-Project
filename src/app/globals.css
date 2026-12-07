@@ -31,7 +31,7 @@ body {
 }
 
 html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
-html[data-theme="midnight"] { --vortex-canvas: #05050a; }
+html[data-theme="midnight"] { --vortex-canvas: #04040a; }
 html[data-theme="cyber"] { --vortex-canvas: #07111b; }
 html[data-theme="gold"] { --vortex-canvas: #100d09; }
 
@@ -46,8 +46,8 @@ html[data-theme="gold"] { --vortex-canvas: #100d09; }
   z-index: -1;
   background-color: var(--vortex-canvas, #f5f7fb);
   background-image:
-    radial-gradient(ellipse at 18% 8%, rgb(34 211 238 / 0.12), transparent 38%),
-    radial-gradient(ellipse at 84% 24%, rgb(139 92 246 / 0.10), transparent 34%),
+    radial-gradient(ellipse at 14% 8%, rgb(99 102 241 / 0.14), transparent 40%),
+    radial-gradient(ellipse at 86% 12%, rgb(34 211 238 / 0.105), transparent 38%),
     radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.13) 0.7px, transparent 0.9px),
     linear-gradient(rgb(148 163 184 / 0.022) 1px, transparent 1px),
     linear-gradient(90deg, rgb(148 163 184 / 0.022) 1px, transparent 1px);
@@ -147,6 +147,16 @@ html[data-theme="gold"] .vortex-cosmic-backdrop {
   animation: vortex-progress-sheen 5s ease-in-out infinite alternate;
 }
 
+.vortex-orbit-spin {
+  transform-origin: 32px 32px;
+  animation: vortex-orbit-spin 20s linear infinite;
+}
+
+.vortex-core-pulse {
+  transform-origin: center;
+  animation: vortex-core-pulse 3.2s ease-in-out infinite;
+}
+
 .sound-equalizer {
   display: inline-flex;
   height: 14px;
@@ -224,12 +234,23 @@ html[data-theme="gold"] .vortex-cosmic-backdrop {
   to { transform: scaleY(1); opacity: 1; }
 }
 
+@keyframes vortex-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vortex-core-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auth-landing::before,
   .auth-landing::after { animation: none; }
   .auth-glass { animation: none; }
   .vortex-progress { animation: none; }
   .sound-equalizer i { animation: none !important; }
+  .vortex-orbit-spin,
+  .vortex-core-pulse { animation: none; }
   .auth-preview-task,
   .auth-cta,
   .auth-shimmer::after { transition: none; }

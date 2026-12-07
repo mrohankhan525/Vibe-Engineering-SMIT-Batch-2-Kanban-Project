@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { KanbanBoard } from "./KanbanBoard";
-import { VortexMark, VortexWordmark } from "./VortexMark";
+import { VortexWordmark } from "./VortexMark";
 import { AudioLines, BarChart3, BadgeCheck, Eye, EyeOff, LockKeyhole, Mail, Sparkles, Zap } from "lucide-react";
 
 export function AuthGate() {
@@ -106,7 +106,7 @@ export function AuthGate() {
 
 function LandingNav() {
   return <header className="auth-nav relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
-    <a href="#top" className="flex items-center" aria-label="Vortex OS home"><VortexWordmark markClassName="h-9 w-9" /></a>
+    <a href="#top" className="flex items-center" aria-label="Vortex OS home"><VortexWordmark markClassName="h-11 w-11" /></a>
     <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-[11px] font-medium tracking-wide text-slate-300 sm:flex"><span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />System Online <span className="text-slate-600">•</span><span className="text-slate-400">AI Engine v2.4</span></div>
     <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300" /></a>
   </header>;

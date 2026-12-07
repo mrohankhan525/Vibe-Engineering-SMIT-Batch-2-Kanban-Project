@@ -67,13 +67,13 @@ export function CardSurface({
   const formattedDate = formatDueDate(card.dueDate);
   return (
     <div
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-[transform,background-color,border-color] duration-150 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-white/[0.1] dark:bg-[#0D0E1A]/90 dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
+      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border bg-white/85 p-4 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.7)] ring-1 ring-white/40 transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:z-10 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white after:to-transparent after:content-[''] dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0B0D18]/75 dark:backdrop-blur-2xl dark:ring-white/[0.035] dark:shadow-[0_14px_30px_-20px_rgba(0,0,0,0.9)] ${
         isOverlay
           ? "rotate-1 border-indigo-400 shadow-xl ring-2 ring-indigo-500/25 dark:border-indigo-400"
-          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:border-cyan-300/50 dark:hover:bg-[#131526] dark:hover:ring-cyan-300/20"
+          : "border-white/90 hover:-translate-y-0.5 hover:border-indigo-400 hover:ring-1 hover:ring-indigo-300/60 dark:hover:-translate-y-1 dark:hover:border-cyan-300/50 dark:hover:bg-[#131526] dark:hover:shadow-[0_12px_32px_-8px_rgba(99,102,241,0.28)] dark:hover:ring-cyan-300/20"
       }`}
     >
-      <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
+      <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-0 top-4 z-[1] w-[2px] rounded-full ${card.priority === "high" ? "bg-gradient-to-b from-rose-200 via-rose-500 to-rose-950 shadow-[0_0_12px_rgba(244,63,94,0.8)]" : card.priority === "medium" ? "bg-gradient-to-b from-amber-100 via-amber-400 to-orange-900 shadow-[0_0_12px_rgba(251,191,36,0.7)]" : "bg-gradient-to-b from-emerald-100 via-emerald-400 to-cyan-900 shadow-[0_0_12px_rgba(16,185,129,0.65)]"}`} />
       <div className="relative z-[1] flex items-center justify-between gap-2">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${priorityStyle.badgeClass}`}
