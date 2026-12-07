@@ -392,6 +392,8 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       className={`${theme !== "daylight" ? "dark" : ""} relative isolate min-h-screen max-w-full overflow-x-hidden flex flex-col bg-transparent text-slate-900 transition-colors dark:text-slate-100`}
     >
       <div aria-hidden="true" className="vortex-cosmic-backdrop spider-tech-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
+      <SpiderWorkspaceWeb />
+      <SpiderEmblemWatermark />
       {guestMode && <div className="bg-gradient-to-r from-rose-600 via-blue-700 to-blue-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-blue-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
       {saveToast && (
         <div role="status" className="fixed right-5 top-5 z-[70] max-w-sm rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm font-medium text-rose-700 shadow-xl dark:border-rose-500/30 dark:bg-slate-900 dark:text-rose-300">
@@ -406,7 +408,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                 <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300/70 bg-white/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition hover:-translate-y-0.5 hover:border-rose-300/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck className="h-3.5 w-3.5 text-sky-400"/></a>
               </div>
               <div role="group" aria-label="Workspace view" className="flex shrink-0 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
-                {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${view === id ? "bg-white text-rose-700 shadow-sm dark:bg-rose-500/15 dark:text-rose-200" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"}`}>{label}</button>)}
+                {([["board", "Board"], ["analytics", "Analytics"], ["timeline", "Timeline"]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${view === id ? "bg-[#E62429] text-white shadow-sm shadow-red-950/30 dark:bg-[#E62429] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"}`}>{label}</button>)}
               </div>
               <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 xl:flex-nowrap">
                 <button type="button" onClick={() => setBriefingOpen(true)} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-300/35 bg-rose-50/70 px-2 py-2 text-[11px] font-semibold text-rose-800 transition hover:bg-rose-100 dark:border-rose-300/15 dark:bg-rose-400/[0.06] dark:text-rose-200 dark:hover:bg-rose-400/10"><Sparkles className="h-3.5 w-3.5"/>Briefing</button>
@@ -434,7 +436,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                   <button type="button" aria-label="Restart focus session" onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }} className="rounded-md p-1 hover:bg-slate-100 dark:hover:bg-white/10"><RotateCcw className="h-3.5 w-3.5" /></button>
                 </div>
                 <div role="group" aria-label="Quick focus filters" className="flex shrink-0 items-center rounded-xl border border-slate-200 bg-white/60 p-1 dark:border-white/10 dark:bg-white/[0.035]">
-                  {([["all", "All"], ["high", "High"], ["mine", "Mine"]] as const).map(([id, label]) => <button key={id} type="button" title={id === "high" ? "High priority" : id === "mine" ? "My focus" : "All tasks"} onClick={() => setFocusFilter(id)} aria-pressed={focusFilter === id} className={`rounded-lg px-2 py-1.5 text-[10px] font-semibold transition ${focusFilter === id ? "bg-white text-rose-700 shadow-sm dark:bg-rose-500/15 dark:text-rose-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"}`}>{label}</button>)}
+                  {([["all", "All"], ["high", "High"], ["mine", "Mine"]] as const).map(([id, label]) => <button key={id} type="button" title={id === "high" ? "High priority" : id === "mine" ? "My focus" : "All tasks"} onClick={() => setFocusFilter(id)} aria-pressed={focusFilter === id} className={`rounded-lg px-2 py-1.5 text-[10px] font-semibold transition ${focusFilter === id ? "bg-[#E62429] text-white shadow-sm shadow-red-950/30 dark:bg-[#E62429] dark:text-white" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"}`}>{label}</button>)}
                 </div>
               </div>
               <div className="flex min-w-0 flex-wrap items-center gap-1.5 xl:justify-end">
@@ -448,7 +450,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
                 {isFiltering && <button type="button" onClick={handleClearFilters} className="shrink-0 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[10px] font-semibold text-rose-700 dark:text-rose-200">Reset</button>}
                 <button type="button" onClick={startVoiceTask} aria-label={isListening ? "Listening for a task" : "Create task by voice"} className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition ${isListening ? "animate-pulse border-rose-400 bg-rose-500/10 text-rose-600" : "border-slate-200 bg-white/70 text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"}`}><Mic className="h-3.5 w-3.5"/>{isListening ? "Listening" : "Voice task"}</button>
                 <button type="button" onClick={exportCsv} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2 py-2 text-[11px] font-semibold text-slate-600 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"><Download className="h-3.5 w-3.5"/>Export CSV</button>
-                <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-2 py-2 text-[11px] font-semibold text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 hover:shadow-rose-500/30 disabled:cursor-not-allowed disabled:opacity-50"><Sparkles className="h-3.5 w-3.5"/>{demoBusy ? "Adding" : "Populate Demo"}</button>
+                <button type="button" onClick={() => void handlePopulateDemo()} disabled={demoBusy || totalCards > 0} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#E62429] px-2 py-2 text-[11px] font-semibold text-white shadow-lg shadow-red-600/25 transition hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-red-500/35 disabled:cursor-not-allowed disabled:opacity-50"><Sparkles className="h-3.5 w-3.5"/>{demoBusy ? "Adding" : "Populate Demo"}</button>
               </div>
           </div>
         </div>
@@ -555,5 +557,21 @@ const DEMO_GUEST_COLUMNS: Column[] = [
 function Kpi({ icon, label, subtitle, value, tint, children }: { icon: React.ReactNode; label: string; subtitle: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" | "cyan"; children?: React.ReactNode }) {
   const colors = { indigo: "bg-rose-500/10 text-rose-600 dark:bg-rose-400/10 dark:text-rose-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300", cyan: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300" };
   const values = { indigo: "from-red-500 to-rose-600 dark:from-rose-200 dark:to-red-100", rose: "from-rose-600 to-red-500 dark:from-rose-200 dark:to-cyan-100", emerald: "from-emerald-600 to-cyan-500 dark:from-emerald-200 dark:to-cyan-100", cyan: "from-sky-600 to-cyan-500 dark:from-sky-100 dark:to-cyan-200" };
-  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0A1124]/90 dark:backdrop-blur-2xl dark:hover:border-sky-300/25 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.16)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
+  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/60 dark:border-x-white/[0.07] dark:border-b-white/[0.04] dark:border-t-white/15 dark:bg-[#0D214D]/85 dark:backdrop-blur-2xl dark:hover:border-red-400/40 dark:hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.16)]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`spider-kpi-value mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
+}
+
+function SpiderWorkspaceWeb() {
+  return <svg aria-hidden="true" className="spider-web-workspace" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+    <g fill="none" stroke="currentColor" strokeWidth="1.2">
+      <circle cx="800" cy="500" r="130"/><circle cx="800" cy="500" r="250"/><circle cx="800" cy="500" r="370"/><circle cx="800" cy="500" r="500"/><circle cx="800" cy="500" r="700"/>
+      <path d="M800 500 0 0M800 500 400 0M800 500 800 0M800 500 1200 0M800 500 1600 0M800 500 1600 250M800 500 1600 500M800 500 1600 750M800 500 1600 1000M800 500 1200 1000M800 500 800 1000M800 500 400 1000M800 500 0 1000M800 500 0 750M800 500 0 500M800 500 0 250"/>
+    </g>
+  </svg>;
+}
+
+function SpiderEmblemWatermark() {
+  return <svg aria-hidden="true" className="spider-emblem-watermark" viewBox="0 0 240 300" fill="none">
+    <path d="M120 116 78 72 30 52 59 104 20 117 79 137 52 180 96 162M120 116 162 72 210 52 181 104 220 117 161 137 188 180 144 162M95 165 76 208 45 231 96 228 120 270 144 228 195 231 164 208 145 165" stroke="currentColor" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"/>
+    <path d="M92 129Q120 111 148 129L142 167Q120 190 98 167Z" fill="currentColor"/><path d="M105 112Q120 91 135 112L131 128H109Z" fill="currentColor"/>
+  </svg>;
 }

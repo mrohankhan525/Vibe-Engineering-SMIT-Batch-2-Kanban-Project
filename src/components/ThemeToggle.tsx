@@ -5,7 +5,7 @@ import { Moon, Sun, Zap } from "lucide-react";
 export type ThemeMode = "spider" | "daylight" | "midnight" | "cyber";
 
 const THEMES: { id: ThemeMode; label: string; icon: typeof Sun; accent: string }[] = [
-  { id: "spider", label: "Spider-Tech HUD", icon: Moon, accent: "text-rose-400" },
+  { id: "spider", label: "Spider-Man Suit", icon: Moon, accent: "text-rose-400" },
   { id: "midnight", label: "Midnight Obsidian", icon: Moon, accent: "text-slate-300" },
   { id: "cyber", label: "Cyber Neon", icon: Zap, accent: "text-cyan-400" },
   { id: "daylight", label: "Daylight", icon: Sun, accent: "text-sky-600" },

@@ -31,7 +31,7 @@ body {
 }
 
 html[data-theme="daylight"] { --vortex-canvas: #f5f7fb; }
-html[data-theme="spider"] { --vortex-canvas: #060B19; }
+html[data-theme="spider"] { --vortex-canvas: #071430; }
 html[data-theme="midnight"] { --vortex-canvas: #060609; }
 html[data-theme="cyber"] { --vortex-canvas: #07111b; }
 
@@ -43,7 +43,7 @@ html[data-theme="cyber"] { --vortex-canvas: #07111b; }
 }
 
 .vortex-cosmic-backdrop {
-  z-index: -1;
+  z-index: -10;
   background-color: var(--vortex-canvas, #f5f7fb);
   background-image:
     radial-gradient(ellipse at 14% 8%, rgb(99 102 241 / 0.14), transparent 40%),
@@ -65,12 +65,12 @@ html[data-theme="cyber"] .vortex-cosmic-backdrop {
 }
 
 html[data-theme="spider"] .vortex-cosmic-backdrop {
-  background-image: radial-gradient(ellipse at 10% 88%, rgb(239 68 68 / 0.14), transparent 43%), radial-gradient(ellipse at 88% 12%, rgb(59 130 246 / 0.18), transparent 42%), radial-gradient(circle at 18% 24%, transparent 0 110px, rgb(203 213 225 / 0.055) 111px 112px, transparent 113px 220px, rgb(203 213 225 / 0.04) 221px 222px, transparent 223px), repeating-conic-gradient(from 0deg at 18% 24%, transparent 0deg 29.7deg, rgb(203 213 225 / 0.045) 29.8deg 30deg), radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.09) 0.7px, transparent 0.9px);
-  background-size: auto, auto, auto, auto, 30px 30px;
+  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .24), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(29 78 216 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
+  background-size: auto, auto, 30px 30px;
 }
 
 .spider-tech-backdrop {
-  background-color: #060B19;
+  background-color: #071430;
 }
 
 [data-theme="cyber"] header,
@@ -79,8 +79,8 @@ html[data-theme="spider"] .vortex-cosmic-backdrop {
   box-shadow: 0 0 28px rgb(6 182 212 / 0.06);
 }
 
-html[data-theme="spider"] [data-testid="kanban-app"] header { background-color: rgb(10 17 36 / .96); }
-html[data-theme="spider"] [data-testid^="column-"] { background-color: rgb(10 17 36 / .92); }
+html[data-theme="spider"] [data-testid="kanban-app"] header { background-color: rgb(10 25 58 / .96); }
+html[data-theme="spider"] [data-testid^="column-"] { background-color: rgb(10 25 58 / .85); border-color: rgb(125 211 252 / .2); }
 html[data-theme="spider"] [data-testid="column-col-backlog"] [data-testid^="card-"]::after,
 html[data-theme="spider"] [data-testid="column-col-progress"] [data-testid^="card-"]::after,
 html[data-theme="spider"] [data-testid="column-col-done"] [data-testid^="card-"]::after { background-image: linear-gradient(90deg, transparent, rgb(59 130 246 / .75), transparent) !important; }
@@ -88,8 +88,8 @@ html[data-theme="spider"] [data-testid="column-col-todo"] [data-testid^="card-"]
 html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-"]::after { background-image: linear-gradient(90deg, transparent, rgb(239 68 68 / .68), transparent) !important; }
 
 .spider-tech-backdrop {
-  background-image: radial-gradient(ellipse at 15% 92%, rgb(239 68 68 / .14), transparent 42%), radial-gradient(ellipse at 88% 10%, rgb(59 130 246 / .18), transparent 40%), radial-gradient(circle at 18% 24%, transparent 0 110px, rgb(203 213 225 / .045) 111px 112px, transparent 113px 220px, rgb(203 213 225 / .03) 221px 222px, transparent 223px), repeating-conic-gradient(from 0deg at 18% 24%, transparent 0deg 29.7deg, rgb(203 213 225 / .035) 29.8deg 30deg), radial-gradient(circle at 1px 1px, rgb(148 163 184 / .07) .7px, transparent .9px);
-  background-size: auto, auto, auto, auto, 30px 30px;
+  background-image: radial-gradient(ellipse at 0% 0%, rgb(230 36 41 / .24), transparent 42%), radial-gradient(ellipse at 100% 100%, rgb(29 78 216 / .3), transparent 44%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .06) .7px, transparent .9px);
+  background-size: auto, auto, 30px 30px;
 }
 
 [data-vortex-backdrop] {
@@ -312,3 +312,13 @@ html[data-theme="spider"] [data-testid="column-col-review"] [data-testid^="card-
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.45);
 }
+
+.spider-web-workspace { position: fixed; inset: 0; z-index: -5; width: 100%; height: 100%; color: rgb(255 255 255 / .10); pointer-events: none; }
+.spider-emblem-watermark { position: fixed; z-index: -4; top: 50%; left: 50%; width: min(54vw, 680px); height: min(70vh, 680px); transform: translate(-50%, -50%); color: #fff; opacity: .04; pointer-events: none; }
+html[data-theme="spider"] [data-testid^="card-"] { background-color: rgb(16 38 84 / .9); border-color: rgb(255 255 255 / .15); }
+html[data-theme="spider"] [data-testid^="card-"]:hover { border-color: #E62429; box-shadow: 0 0 25px rgb(230 36 41 / .45); }
+html[data-theme="spider"] [data-testid^="card-"] > p { color: #E2E8F0; }
+html[data-theme="spider"] [data-testid="kanban-app"] [data-testid^="card-"]::before { position: absolute; z-index: 2; top: 16px; bottom: 16px; left: 0; width: 3px; border-radius: 0 999px 999px 0; background: #E62429; box-shadow: 0 0 12px rgb(230 36 41 / .5); content: ""; pointer-events: none; }
+html[data-theme="spider"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div { position: relative; overflow: hidden; border-color: rgb(255 255 255 / .15); background-color: rgb(13 33 77 / .85); }
+html[data-theme="spider"] [data-testid="kanban-app"] section[aria-label="Project progress"] > div::before { position: absolute; top: 0; left: 12px; right: 12px; height: 2px; border-radius: 999px; background: #E62429; content: ""; }
+html[data-theme="spider"] .spider-kpi-value { background-image: linear-gradient(110deg, #fff, #e2e8f0) !important; }
