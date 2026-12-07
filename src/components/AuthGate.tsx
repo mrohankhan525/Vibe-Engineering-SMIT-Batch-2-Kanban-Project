@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { KanbanBoard } from "./KanbanBoard";
-import { VortexMark } from "./VortexMark";
+import { VortexMark, VortexWordmark } from "./VortexMark";
 import { AudioLines, BarChart3, BadgeCheck, Eye, EyeOff, LockKeyhole, Mail, Sparkles, Zap } from "lucide-react";
 
 export function AuthGate() {
@@ -40,16 +40,13 @@ export function AuthGate() {
         <section className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <HeroShowcase onLaunch={() => setGuestMode(true)} />
           <section className="auth-glass relative z-10 w-full max-w-md justify-self-center rounded-3xl p-7 sm:p-9">
-            <div className="mb-7 flex items-center gap-3">
-              <VortexMark className="h-11 w-11" />
-              <div><p className="text-lg font-bold tracking-tight text-white">Vortex OS</p><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Executive AI Command Center</p></div>
-            </div>
+            <VortexWordmark markClassName="h-11 w-11" />
             <h2 className="text-2xl font-bold tracking-tight text-white">Connect your workspace</h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">Add your Supabase project details to enable secure sign in and cloud sync.</p>
             <div className="mt-6 rounded-2xl border border-white/10 bg-black/20 p-4 text-xs leading-5 text-slate-300">
               Set <code className="font-semibold text-cyan-200">NEXT_PUBLIC_SUPABASE_URL</code> and <code className="font-semibold text-cyan-200">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> in <code>frontend/.env.local</code>, then restart the development server.
             </div>
-            <button type="button" onClick={() => setGuestMode(true)} className="auth-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"><Zap className="h-4 w-4" />Launch Live Demo (No Sign Up)</button>
+          <button type="button" onClick={() => setGuestMode(true)} className="auth-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"><Zap className="h-4 w-4" />Experience Live Workspace</button>
           </section>
         </section>
         <CreatorCredit />
@@ -83,12 +80,9 @@ export function AuthGate() {
         <HeroShowcase onLaunch={() => setGuestMode(true)} />
         <form action={submit} className="auth-glass relative z-10 w-full max-w-md justify-self-center rounded-3xl p-7 sm:p-9">
           <div className="mb-7">
-            <div className="mb-5 flex items-center gap-3">
-              <VortexMark className="h-11 w-11" />
-              <div><p className="text-lg font-bold tracking-tight text-white">Vortex OS</p><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Executive AI Command Center</p></div>
-            </div>
+            <div className="mb-5"><VortexWordmark markClassName="h-11 w-11" /></div>
             <h2 className="mt-2 text-2xl font-bold text-white">{mode === "signin" ? "Welcome back" : "Create your account"}</h2>
-            <p className="mt-2 text-sm text-slate-400">{mode === "signin" ? "Sign in to open your private executive workspace." : "Create an account to save your workspace to the cloud."}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{mode === "signin" ? "Enter your credentials to access your private command center." : "Create your credentials to access and save your private command center."}</p>
           </div>
           <label className="mb-4 block text-sm font-medium text-slate-200">Email
             <span className="relative mt-1.5 block"><Mail aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" /><input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pl-10 pr-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-400/15" /></span>
@@ -112,9 +106,9 @@ export function AuthGate() {
 
 function LandingNav() {
   return <header className="auth-nav relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
-    <a href="#top" className="flex items-center gap-2.5" aria-label="Vortex OS home"><VortexMark className="h-9 w-9" /><span className="text-sm font-bold tracking-tight text-white">Vortex OS</span></a>
+    <a href="#top" className="flex items-center" aria-label="Vortex OS home"><VortexWordmark markClassName="h-9 w-9" /></a>
     <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-[11px] font-medium tracking-wide text-slate-300 sm:flex"><span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />System Online <span className="text-slate-600">•</span><span className="text-slate-400">AI Engine v2.4</span></div>
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"><span className="text-slate-500">Built by</span> Mohammad Rohan <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300" /></a>
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"><span className="text-slate-500">Crafted by</span> Mohammad Rohan <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300" /></a>
   </header>;
 }
 
@@ -126,13 +120,13 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
           <Sparkles className="h-3.5 w-3.5 text-cyan-300" /> VORTEX OS <span className="text-slate-600">•</span> EXECUTIVE AI WORKSPACE
         </div>
         <h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
-          Turn Vision <span className="bg-gradient-to-r from-slate-100 via-violet-200 to-indigo-300 bg-clip-text text-transparent">Into Execution.</span>
+          Command Your Vision.<br /><span className="bg-gradient-to-r from-slate-100 via-violet-200 to-cyan-200 bg-clip-text text-transparent">Ship With Precision.</span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
-          Turn ambitious goals into clear, coordinated work. Build project plans with AI, capture tasks by voice, and track team progress through live executive analytics.
+          An AI-native executive command center engineered for founders and builders—combining neural task orchestration, deep-focus soundscapes, and real-time velocity analytics.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <button type="button" onClick={onLaunch} className="auth-cta auth-shimmer inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-violet-400/60"><Zap className="h-4 w-4" />Launch Live Demo (No Sign Up)</button>
+          <button type="button" onClick={onLaunch} className="auth-cta auth-shimmer inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-violet-400/60"><Zap className="h-4 w-4" />Experience Live Workspace</button>
           <span className="text-xs text-slate-500">No account needed to explore</span>
         </div>
         <div className="mt-8"><MiniBoardPreview /></div>
@@ -182,6 +176,6 @@ function FeaturePill({ icon, label }: { icon: React.ReactNode; label: string }) 
 
 function CreatorCredit() {
   return <footer className="relative z-10 mx-auto mt-8 w-full max-w-7xl border-t border-white/[0.07] pt-5 text-center">
-    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-white/20 hover:text-slate-200">Engineered &amp; Owned by <span className="font-bold text-slate-200">Mohammad Rohan</span><span className="text-slate-400">•</span>SMIT Vibe Engineering</a>
+    <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-white/20 hover:text-slate-200">Crafted by <span className="font-bold text-slate-200">Mohammad Rohan</span><BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-cyan-300"/></a>
   </footer>;
 }

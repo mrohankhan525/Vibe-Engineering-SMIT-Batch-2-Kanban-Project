@@ -400,21 +400,21 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
             <VortexMark className="h-11 w-11" />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="bg-gradient-to-r from-slate-800 via-indigo-700 to-cyan-700 bg-clip-text text-2xl font-black tracking-[-0.045em] text-transparent dark:from-white dark:via-cyan-100 dark:to-violet-300 sm:text-3xl">
-                  Vortex OS
+                <h1 className="flex items-center gap-2 bg-gradient-to-r from-slate-800 via-indigo-700 to-cyan-700 bg-clip-text text-2xl font-black tracking-tight text-transparent dark:from-white dark:via-cyan-100 dark:to-violet-300 sm:text-3xl">
+                  Vortex OS <span className="rounded-md border border-slate-300/70 bg-white/60 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-normal text-slate-500 dark:border-white/10 dark:bg-white/[0.045] dark:text-slate-400">v2.4</span>
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 shadow-sm dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300">
                   <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70"/><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"/></span>
                   System Online
                 </span>
                 <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/founder inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/75 px-3 py-1.5 text-sm shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 dark:border-white/15 dark:bg-white/[0.05] dark:hover:border-white/25 dark:hover:bg-white/[0.08]">
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Built by</span>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Crafted by</span>
                   <span className="font-bold tracking-tight text-slate-700 dark:text-slate-100">Mohammad Rohan</span>
                   <BadgeCheck aria-hidden="true" className="h-4 w-4 text-slate-500 dark:text-slate-300" />
                 </a>
               </div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
-                Executive AI Command Center
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+                Neural Executive Workspace
               </p>
             </div>
           </div>
@@ -538,13 +538,10 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         {voiceMessage && <p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{voiceMessage}</p>}
         {celebration && <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center"><div className="animate-bounce rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-500/30">Task complete. Nice work!</div></div>}
         {view === "board" && <section aria-label="Project progress" className="mb-6 grid gap-3 rounded-3xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.025] dark:shadow-[0_20px_80px_-35px_rgba(99,102,241,0.24)]">
-          <Kpi icon={<Layers className="h-4 w-4" />} label="Total tasks" value={totalCards} tint="indigo" />
-          <Kpi icon={<Target className="h-4 w-4" />} label="High priority" value={highPriorityTasks} tint="rose" />
-          <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="Completed" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
-          <div className="rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 dark:border-white/[0.06] dark:bg-white/[0.035]">
-            <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Completion</span><span className="text-sm font-bold tabular-nums">{completion}%</span></div>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="vortex-progress h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-300 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div>
-          </div>
+          <Kpi icon={<Layers className="h-4 w-4" />} label="ACTIVE MISSIONS" subtitle="Across 5 execution stages" value={totalCards} tint="indigo" />
+          <Kpi icon={<Target className="h-4 w-4" />} label="CRITICAL FOCUS" subtitle="Requires immediate attention" value={highPriorityTasks} tint="rose" />
+          <Kpi icon={<CheckCircle2 className="h-4 w-4" />} label="SHIPPED & DONE" subtitle="Verified deliverables" value={`${completedTasks} / ${totalCards}`} tint="emerald" />
+          <Kpi icon={<Clock3 className="h-4 w-4" />} label="VELOCITY SCORE" subtitle="Real-time execution momentum" value={`${completion}%`} tint="cyan"><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="vortex-progress h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-300 transition-[width] duration-700 ease-out" style={{ width: `${completion}%` }} /></div></Kpi>
         </section>}
         {demoMessage && <p role="status" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{demoMessage}</p>}
         {view === "analytics" ? <ExecutiveAnalytics columns={columns} onExport={exportCsv} /> : view === "timeline" ? <TimelineView columns={columns} onOpenCard={(card) => setDetailCardId(card.id)} /> : <DndContext
@@ -612,7 +609,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className="group/footer inline-flex items-center gap-1.5 rounded-full p-px align-middle transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70">
           <span className="rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 p-px shadow-[0_0_14px_rgba(139,92,246,0.2)] transition-shadow group-hover/footer:shadow-[0_0_18px_rgba(139,92,246,0.4)] dark:from-cyan-400 dark:via-violet-400 dark:to-fuchsia-400">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm dark:bg-[#0b1020]">
-              <span className="text-slate-500 dark:text-slate-400">Created by</span>
+              <span className="text-slate-500 dark:text-slate-400">Crafted by</span>
               <span className="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-sm font-bold text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-fuchsia-300">Mohammad Rohan</span>
               <BadgeCheck aria-hidden="true" className="h-4 w-4 text-violet-500 dark:text-cyan-300" />
             </span>
@@ -635,8 +632,8 @@ const DEMO_GUEST_COLUMNS: Column[] = [
   { id: "guest-done", title: "Done", accent: "teal", cards: [{ id: `guest-${crypto.randomUUID()}`, title: "Set up CI checks", details: "Run lint, type checks, and unit tests on every pull request.", assignee: "Sam Rivera", priority: "low", dueDate: "" }] },
 ];
 
-function Kpi({ icon, label, value, tint }: { icon: React.ReactNode; label: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" }) {
-  const colors = { indigo: "bg-indigo-500/10 text-indigo-500 dark:bg-indigo-400/10 dark:text-indigo-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300" };
-  const values = { indigo: "dark:text-indigo-100", rose: "dark:text-rose-100", emerald: "dark:text-emerald-100" };
-  return <div className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 dark:border-white/[0.06] dark:bg-white/[0.035]"><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span><span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block text-lg font-bold tracking-tight ${values[tint]}`}>{value}</span></span></div>;
+function Kpi({ icon, label, subtitle, value, tint, children }: { icon: React.ReactNode; label: string; subtitle: string; value: React.ReactNode; tint: "indigo" | "rose" | "emerald" | "cyan"; children?: React.ReactNode }) {
+  const colors = { indigo: "bg-indigo-500/10 text-indigo-500 dark:bg-indigo-400/10 dark:text-indigo-300", rose: "bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-300", emerald: "bg-emerald-500/10 text-emerald-500 dark:bg-emerald-400/10 dark:text-emerald-300", cyan: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300" };
+  const values = { indigo: "from-indigo-600 to-cyan-500 dark:from-indigo-200 dark:to-cyan-100", rose: "from-rose-600 to-amber-500 dark:from-rose-200 dark:to-amber-100", emerald: "from-emerald-600 to-cyan-500 dark:from-emerald-200 dark:to-cyan-100", cyan: "from-violet-600 to-cyan-500 dark:from-violet-200 dark:to-cyan-100" };
+  return <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-3.5 transition-colors hover:border-indigo-300/60 dark:border-white/[0.06] dark:bg-white/[0.035] dark:hover:border-white/[0.12]"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${colors[tint]}`}>{icon}</span><span className="min-w-0"><span className="block text-[9px] font-bold tracking-[0.15em] text-slate-500 dark:text-slate-400">{label}</span><span className={`mt-0.5 block bg-gradient-to-r bg-clip-text text-xl font-black tracking-tight text-transparent tabular-nums ${values[tint]}`}>{value}</span><span className="mt-0.5 block truncate text-[10px] text-slate-500 dark:text-slate-500">{subtitle}</span></span></div>{children}</div>;
 }
