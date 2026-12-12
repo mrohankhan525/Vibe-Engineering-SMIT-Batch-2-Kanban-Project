@@ -121,13 +121,13 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
     <section id="top" className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
       <div className="relative">
         <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] text-slate-100/90">
-          <span className="flex items-center gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(239,68,68,0.8)]"/><i className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.8)]"/></span> BRAND NEW DAY <span className="text-slate-600">•</span> SPIDER-TECH OS v2.4
+          <span className="flex items-center gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(239,68,68,0.8)]"/><i className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.8)]"/></span> BRAND NEW DAY <span className="text-slate-600">•</span> VORTEX OS v2.4
         </div>
         <h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
           A Brand New Day.<br /><span className="bg-gradient-to-r from-[#EF4444] via-[#3B82F6] to-[#38BDF8] bg-clip-text text-transparent">Swing Into Focus.</span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
-          Your AI-native Spider-Tech command center—engineered to turn complex missions into effortless daily momentum.
+          Your AI-native workspace command center—engineered to turn complex missions into effortless daily momentum.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <button type="button" onClick={onLaunch} className="auth-cta auth-shimmer inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-rose-400/60"><Zap className="h-4 w-4" />Experience Live Workspace</button>
@@ -145,7 +145,7 @@ function HeroShowcase({ onLaunch }: { onLaunch: () => void }) {
 }
 
 function MiniBoardPreview() {
-  return <div className="auth-preview spider-hud relative overflow-hidden rounded-2xl border border-sky-200/15 p-4 sm:p-5" aria-label="Spider-Tech mission telemetry preview">
+  return <div className="auth-preview spider-hud relative overflow-hidden rounded-2xl border border-sky-200/15 p-4 sm:p-5" aria-label="VORTEX OS mission telemetry preview">
     <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
       <div className="flex items-center gap-2"><span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-rose-400/80"/><i className="h-1.5 w-1.5 rounded-full bg-sky-300/80"/><i className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"/></span><span className="ml-1 text-[10px] font-semibold text-slate-300">Product Launch</span></div>
       <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-1 text-[9px] font-semibold text-emerald-300"><span className="h-1 w-1 rounded-full bg-emerald-400"/>AI Co-Pilot Active</span>

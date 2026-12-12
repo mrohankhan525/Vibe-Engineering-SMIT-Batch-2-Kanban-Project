@@ -403,7 +403,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
       data-theme={theme}
       className={`${theme !== "daylight" ? "dark" : ""} relative isolate min-h-screen max-w-full overflow-x-hidden flex flex-col bg-transparent text-slate-900 transition-colors dark:text-slate-100`}
     >
-      <div aria-hidden="true" className="vortex-cosmic-backdrop spider-tech-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
+      <div aria-hidden="true" className="vortex-cosmic-backdrop VORTEX OS-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
       <SpiderWorkspaceWeb />
       <SpiderEmblemWatermark />
       {guestMode && <div className="bg-gradient-to-r from-rose-600 via-blue-700 to-blue-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg shadow-blue-500/20">Guest Preview Mode — Sign Up to Save to Cloud <button type="button" onClick={onExitGuest} className="ml-3 rounded-full bg-white/15 px-2.5 py-1 font-bold hover:bg-white/25">Sign up</button></div>}
@@ -416,7 +416,7 @@ export function KanbanBoard({ userId, email = "", guestMode = false, onExitGuest
         <div className="mx-auto max-w-[1600px] overflow-visible rounded-2xl border border-slate-200/80 bg-white/85 px-3 py-3 shadow-[0_16px_45px_-34px_rgba(15,23,42,0.55)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#0A1124]/95 dark:shadow-[0_18px_50px_-32px_rgba(0,0,0,0.9)] sm:px-4">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
               <div className="flex min-w-0 items-center gap-3">
-                <VortexWordmark markClassName="h-11 w-11" subtitle="Spider-Tech Command Center" />
+                <VortexWordmark markClassName="h-11 w-11" subtitle="VORTEX OS Command Center" />
                 <CraftedByBadge />
               </div>
               <div role="group" aria-label="Workspace view" className="flex shrink-0 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]">
@@ -602,7 +602,7 @@ export function SpiderBootScreen() {
         </svg>
         <VortexLogo className="relative z-10 h-16 w-16 rounded-[1.25rem]" />
       </div>
-      <p className="font-mono text-[11px] font-semibold tracking-[0.13em] text-slate-200 sm:text-xs">INITIALIZING SPIDER-TECH OS • LOADING ROHAN&apos;S WORKSPACE...</p>
+      <p className="font-mono text-[11px] font-semibold tracking-[0.13em] text-slate-200 sm:text-xs">INITIALIZING VORTEX OS • LOADING ROHAN&apos;S WORKSPACE...</p>
       <div className="spider-boot-track mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><span className="spider-boot-laser block h-full w-2/5 rounded-full" /></div>
       <span className="mt-3 font-mono text-[9px] tracking-[0.22em] text-slate-500">SECURE MISSION LINK</span>
     </div>

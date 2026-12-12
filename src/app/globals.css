@@ -69,7 +69,7 @@ html[data-theme="amazing"] .vortex-cosmic-backdrop {
   background-size: auto, auto, 30px 30px;
 }
 
-.spider-tech-backdrop {
+.VORTEX OS-backdrop {
   background-color: var(--vortex-canvas);
 }
 
@@ -353,7 +353,7 @@ html[data-theme="amazing"] .spider-card-web-accent { position: absolute; z-index
 .auth-landing .vortex-wordmark-title { --vortex-wordmark-start: #fff; --vortex-wordmark-end: #EF4444; }
 
 html[data-theme="daylight"] .vortex-cosmic-backdrop,
-html[data-theme="daylight"] .spider-tech-backdrop { background-color: #F1F5F9; background-image: radial-gradient(ellipse at 18% 8%, rgb(37 99 235 / .09), transparent 38%), radial-gradient(circle at 1px 1px, rgb(71 85 105 / .08) .7px, transparent .9px); }
+html[data-theme="daylight"] .VORTEX OS-backdrop { background-color: #F1F5F9; background-image: radial-gradient(ellipse at 18% 8%, rgb(37 99 235 / .09), transparent 38%), radial-gradient(circle at 1px 1px, rgb(71 85 105 / .08) .7px, transparent .9px); }
 html[data-theme="daylight"] .spider-web-workspace,
 html[data-theme="daylight"] .spider-emblem-watermark,
 html[data-theme="midnight"] .spider-web-workspace,
@@ -378,7 +378,7 @@ html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > button
 html[data-theme="daylight"] [data-testid^="card-"] .spider-card-surface > p { color: #475569 !important; }
 
 html[data-theme="midnight"] .vortex-cosmic-backdrop,
-html[data-theme="midnight"] .spider-tech-backdrop { background-color: #050508; background-image: radial-gradient(ellipse at 85% 5%, rgb(245 158 11 / .07), transparent 38%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .035) .7px, transparent .9px); }
+html[data-theme="midnight"] .VORTEX OS-backdrop { background-color: #050508; background-image: radial-gradient(ellipse at 85% 5%, rgb(245 158 11 / .07), transparent 38%), radial-gradient(circle at 1px 1px, rgb(255 255 255 / .035) .7px, transparent .9px); }
 html[data-theme="midnight"] [data-testid="kanban-app"] header,
 html[data-theme="midnight"] [data-testid^="column-"],
 html[data-theme="midnight"] [data-testid^="card-"] .spider-card-surface,
@@ -389,7 +389,7 @@ html[data-theme="midnight"] .spider-kpi-value { background-image: linear-gradien
 html[data-theme="midnight"] .vortex-logo { background: #0E0F14; border-color: rgb(245 158 11 / .3); }
 
 html[data-theme="cyber"] .vortex-cosmic-backdrop,
-html[data-theme="cyber"] .spider-tech-backdrop { background-color: #0A041C; background-image: radial-gradient(ellipse at 15% 10%, rgb(0 245 212 / .13), transparent 38%), radial-gradient(ellipse at 88% 80%, rgb(255 42 133 / .13), transparent 42%); }
+html[data-theme="cyber"] .VORTEX OS-backdrop { background-color: #0A041C; background-image: radial-gradient(ellipse at 15% 10%, rgb(0 245 212 / .13), transparent 38%), radial-gradient(ellipse at 88% 80%, rgb(255 42 133 / .13), transparent 42%); }
 html[data-theme="cyber"] [data-testid="kanban-app"] header,
 html[data-theme="cyber"] [data-testid^="column-"],
 html[data-theme="cyber"] [data-testid^="card-"] .spider-card-surface,

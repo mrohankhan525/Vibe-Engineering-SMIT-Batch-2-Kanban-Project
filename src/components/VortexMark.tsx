@@ -45,17 +45,29 @@ export function VortexWordmark({ markClassName = "h-11 w-11", className = "", su
 }
 
 export function CraftedByBadge({ size = "compact", className = "" }: { size?: "compact" | "comfortable"; className?: string }) {
-  const sizing = size === "comfortable" ? "gap-2 px-4 py-2 text-xs" : "gap-1.5 px-2.5 py-1.5 text-[10px]";
-  return <a href="https://github.com/mrohankhan525" target="_blank" rel="noreferrer" className={`spider-signature-badge inline-flex shrink-0 items-center rounded-full font-semibold transition duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 ${sizing} ${className}`}>
-    <SpiderBadgeMark />
-    <span className="text-slate-300">Crafted by</span>
-    <span className="bg-gradient-to-r from-white via-white to-cyan-300 bg-clip-text font-extrabold text-transparent">Mohammad Rohan</span>
-  </a>;
+  const sizing = size === "comfortable" ? "gap-2 px-4 py-2 text-xs" : "gap-1.5 px-3 py-1 text-[11px]";
+  return (
+    <a
+      href="https://github.com"
+      target="_blank"
+      rel="noreferrer"
+      className={`inline-flex items-center rounded-full border border-cyan-400/30 bg-slate-900/80 font-medium shadow-sm transition hover:border-cyan-400/60 ${sizing} ${className}`}
+    >
+      <CrownBadgeMark />
+      <span className="text-slate-300">Owned &amp; Built by</span>
+      <span className="bg-gradient-to-r from-white via-white to-cyan-300 bg-clip-text font-semibold text-transparent">
+        Mohammad Rohan
+      </span>
+    </a>
+  );
 }
 
-function SpiderBadgeMark() {
-  return <svg aria-hidden="true" viewBox="0 0 32 32" className="h-4 w-4 shrink-0 drop-shadow-[0_0_6px_rgba(37,99,235,0.75)]">
-    <path d="M16 13 10 7 3 4l4 7-5 2 7 3-3 6 6-3M16 13l6-6 7-3-4 7 5 2-7 3 3 6-6-3M12 20l-3 6-5 3 7-1 5 4 5-4 7 1-4-3-3-6" fill="none" stroke="#60A5FA" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>
-    <path d="M12 14q4-3 8 0l-1 5q-3 3-6 0zM14 11q2-3 4 0v3h-4z" fill="#EF4444"/>
-  </svg>;
+
+function CrownBadgeMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 text-amber-400" fill="currentColor">
+      <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+    </svg>
+  );
 }
+
