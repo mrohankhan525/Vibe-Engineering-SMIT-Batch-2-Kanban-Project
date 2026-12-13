@@ -1,28 +1,11 @@
 export function VortexLogo({ className = "h-11 w-11" }: { className?: string }) {
   return (
-    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-400/40 bg-slate-950 shadow-[0_0_15px_rgba(56,189,248,0.3)] ${className}`}>
-      <svg viewBox="0 0 48 48" className="h-full w-full p-1" fill="none" xmlns="http://w3.org">
-        <defs>
-          <linearGradient id="vortexMetalLeft" x1="6" y1="8" x2="24" y2="42" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F8FAFC" />
-            <stop offset="50%" stopColor="#94A3B8" />
-            <stop offset="100%" stopColor="#38BDF8" />
-          </linearGradient>
-          <linearGradient id="vortexMetalRight" x1="42" y1="8" x2="24" y2="42" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E2E8F0" />
-            <stop offset="50%" stopColor="#64748B" />
-            <stop offset="100%" stopColor="#EF4444" />
-          </linearGradient>
-          <linearGradient id="vortexCore" x1="24" y1="12" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#EF4444" />
-          </linearGradient>
-        </defs>
-        <path d="M5 10L15 12L24 33L21 40L5 10Z" fill="url(#vortexMetalLeft)" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="0.7" />
-        <path d="M43 10L33 12L24 33L27 40L43 10Z" fill="url(#vortexMetalRight)" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="0.7" />
-        <path d="M16 14L24 31L32 14L24 22L16 14Z" fill="url(#vortexCore)" opacity="0.9" />
-        <path d="M21 40L24 33L27 40L24 44L21 40Z" fill="#38BDF8" />
-      </svg>
+    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-400/40 bg-slate-950 shadow-[0_0_15px_rgba(56,189,248,0.35)] ${className}`}>
+      <img
+        src="/logo.jpg"
+        alt="Vortex OS"
+        className="h-full w-full object-cover"
+      />
     </span>
   );
 }
