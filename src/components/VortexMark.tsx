@@ -1,10 +1,10 @@
-export function VortexLogo({ className = "h-11 w-11" }: { className?: string }) {
+export function VortexLogo({ className = "h-14 w-14" }: { className?: string }) {
   return (
-    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-400/40 bg-slate-950 shadow-[0_0_15px_rgba(56,189,248,0.35)] ${className}`}>
+    <span className={`vortex-logo relative inline-grid shrink-0 place-items-center overflow-hidden rounded-2xl border border-cyan-400/50 bg-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.45)] ${className}`}>
       <img
         src="/logo.jpg"
         alt="Vortex OS"
-        className="h-full w-full object-cover"
+        className="h-full w-full scale-110 object-cover"
       />
     </span>
   );
@@ -13,7 +13,7 @@ export function VortexLogo({ className = "h-11 w-11" }: { className?: string }) 
 export const VortexMark = VortexLogo;
 
 export function VortexWordmark({
-  markClassName = "h-11 w-11",
+  markClassName = "h-14 w-14",
   className = "",
   subtitle = "VORTEX OS COMMAND CENTER",
 }: {
@@ -22,11 +22,11 @@ export function VortexWordmark({
   subtitle?: string;
 }) {
   return (
-    <div className={`flex min-w-0 items-center gap-2.5 ${className}`}>
+    <div className={`flex min-w-0 items-center gap-3 ${className}`}>
       <VortexLogo className={markClassName} />
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <span className="vortex-wordmark-title whitespace-nowrap bg-clip-text text-lg font-black tracking-tight text-transparent">
+          <span className="vortex-wordmark-title whitespace-nowrap bg-clip-text text-xl font-black tracking-tight text-transparent">
             Vortex OS
           </span>
           <span className="vortex-version-badge rounded-md px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide">
